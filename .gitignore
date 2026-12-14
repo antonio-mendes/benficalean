@@ -1,0 +1,14 @@
+# Lean / Lake build artifacts
+.lake/
+
+# Raw downloaded official PDFs/HTMLs (reproducible via `make fetch`)
+data/raw/
+data/text/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# macOS
+.DS_Store

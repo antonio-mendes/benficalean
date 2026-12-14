@@ -1,0 +1,6 @@
+name = "benficalean"
+version = "0.1.0"
+defaultTargets = ["BenficaLean"]
+
+[[lean_lib]]
+name = "BenficaLean"
