@@ -6,26 +6,18 @@
   <title>benficalean — Auditoria Formal aos Estatutos e Regulamentos do SL Benfica</title>
   <style>
     :root {
-      --slb-red: #D4001A;
-      --slb-red-dark: #8B0010;
-      --slb-red-deep: #5A000A;
-      --slb-gold: #C9A23F;
-      --slb-gold-soft: #F7F1DF;
-      --slb-ink: #171416;
-      --slb-muted: #5C5559;
-      --slb-surface: #FFFFFF;
-      --slb-surface-2: #FBF9F7;
-      --slb-border: #E8E1DF;
-      --slb-ok: #137333;
-      --slb-ok-bg: #E6F4EA;
-      --slb-warn: #8A5A00;
-      --slb-warn-bg: #FEF6E0;
-      --slb-err-bg: #FDECEE;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --slb-red: #E30613;
+      --slb-red-ink: color-mix(in srgb, #E30613 84%, var(--foreground, #161414) 16%);
+      --slb-gold: color-mix(in srgb, #C4972F 85%, var(--foreground, #161414) 15%);
+      --ink: var(--foreground, #161414);
+      --ink-2: var(--muted-foreground, #5A5452);
+      --line: var(--border, #E3DCD8);
+      --surface: var(--card, #F7F4F1);
+      --surface-alt: var(--secondary, #F0ECE8);
+      --ok: var(--success, #1A7F37);
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --font-sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+      --font-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
     }
 
     * { box-sizing: border-box; }
@@ -34,1239 +26,1157 @@
       margin: 0;
       padding: 0;
       font-family: var(--font-sans);
-      color: var(--slb-ink);
-      line-height: 1.55;
+      color: var(--ink);
+      line-height: 1.58;
       -webkit-font-smoothing: antialiased;
     }
 
-    .page {
-      max-width: 980px;
+    .wrap {
+      max-width: 920px;
       margin: 0 auto;
-      padding: 8px 0 28px;
+      padding: 4px 0 28px;
     }
 
-    /* ===== HERO ===== */
-    .hero {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--slb-red) 0%, var(--slb-red-dark) 58%, var(--slb-red-deep) 100%);
-      color: #FFFFFF;
-      border-radius: var(--radius-lg);
-      padding: 26px 26px 22px;
-      border-bottom: 4px solid var(--slb-gold);
-      box-shadow: 0 10px 28px rgba(139, 0, 16, 0.22);
+    /* ===== MASTHEAD ===== */
+    .masthead {
+      border-top: 3px solid var(--slb-red);
+      padding-top: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .hero-top {
+    .masthead-row {
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: nowrap;
+      align-items: center;
+      gap: 18px;
     }
 
-    .hero-copy {
+    .crest {
+      width: 68px;
+      height: auto;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .masthead-copy {
       min-width: 0;
       flex: 1;
     }
 
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .eyebrow {
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: #F8E5A8;
-      margin-bottom: 8px;
+      color: var(--slb-red-ink);
+      margin-bottom: 4px;
     }
 
-    .hero-eyebrow .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--slb-gold);
-      display: inline-block;
-    }
-
-    .hero h1 {
-      margin: 0 0 8px;
-      font-family: var(--font-serif);
-      font-size: clamp(24px, 4vw, 34px);
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      color: #FFFFFF;
-    }
-
-    .hero-lead {
+    .masthead h1 {
       margin: 0;
-      max-width: 650px;
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3.8vw, 34px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .dek {
+      margin: 6px 0 0;
       font-size: 14.5px;
-      color: rgba(255, 255, 255, 0.92);
+      color: var(--ink-2);
+      max-width: 680px;
     }
 
-    .shield-mark {
-      flex-shrink: 0;
-      width: 58px;
-      height: 66px;
-      opacity: 0.95;
-    }
-
-    .kpi-grid {
+    /* ===== METRICS STRIP ===== */
+    .metrics {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 20px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .kpi-card {
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: var(--radius-md);
-      padding: 12px 13px;
-      backdrop-filter: blur(4px);
+    .metric {
+      padding: 14px 12px 14px 0;
+      border-right: 1px solid var(--line);
     }
 
-    .kpi-num {
+    .metric:not(:first-child) {
+      padding-left: 14px;
+    }
+
+    .metric:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .metric-val {
       font-family: var(--font-serif);
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 700;
       line-height: 1.1;
-      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
     }
 
-    .kpi-num.gold { color: #FCE49C; }
+    .metric-val.accent {
+      color: var(--slb-red-ink);
+    }
 
-    .kpi-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.95);
+    .metric-lbl {
       margin-top: 3px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
     }
 
-    .kpi-sub {
+    .metric-sub {
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.74);
-      margin-top: 2px;
+      color: var(--ink-2);
+      margin-top: 1px;
     }
 
-    /* ===== SECTIONS ===== */
-    .section {
-      margin-top: 20px;
-      background: var(--slb-surface);
-      border: 1px solid var(--slb-border);
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
+    /* ===== EDITORIAL INTRO ===== */
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
     }
 
-    .section-head {
+    .intro-grid h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .intro-grid p {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .intro-grid p:last-child { margin-bottom: 0; }
+
+    .takeaway {
+      border-left: 2px solid var(--slb-red);
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .takeaway-item {
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .takeaway-item strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-bottom: 1px;
+    }
+
+    /* ===== SECTION HEADINGS ===== */
+    .sec {
+      padding-top: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sec-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #F2ECEA;
     }
 
-    .section-head h2 {
+    .sec-head h2 {
       margin: 0;
       font-family: var(--font-serif);
       font-size: 20px;
-      color: var(--slb-ink);
-      display: flex;
-      align-items: center;
-      gap: 9px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
-    .section-head h2::before {
-      content: "";
-      width: 4px;
-      height: 18px;
-      border-radius: 2px;
-      background: var(--slb-red);
-      display: inline-block;
-    }
-
-    .section-kicker {
+    .sec-note {
       font-size: 12px;
-      color: var(--slb-muted);
+      color: var(--ink-2);
     }
 
-    /* ===== PLAIN EXPLAINER ===== */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .step-box {
-      background: var(--slb-surface-2);
-      border: 1px solid var(--slb-border);
-      border-top: 3px solid var(--slb-gold);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
-    }
-
-    .step-num {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--slb-red-dark);
+    /* ===== UNDERLINE TABS ===== */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
       margin-bottom: 4px;
     }
 
-    .step-box h3 {
-      margin: 0 0 5px;
-      font-size: 14.5px;
-      color: var(--slb-ink);
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      padding: 8px 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .step-box p {
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      color: var(--slb-red-ink);
+      border-bottom-color: var(--slb-red);
+    }
+
+    /* ===== FINDINGS LIST ===== */
+    .finding {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 14px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .finding:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .finding.hidden { display: none; }
+
+    .finding-num {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--slb-red-ink);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .finding-kicker {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+      margin-bottom: 5px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-red { background: var(--slb-red); }
+    .dot-gold { background: var(--slb-gold); }
+    .dot-green { background: var(--ok); }
+    .dot-muted { background: var(--ink-2); }
+
+    .finding-kind {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }
+
+    .sep { color: var(--ink-2); }
+
+    .finding-cit {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+    }
+
+    .finding h3 {
+      margin: 0 0 7px;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .finding-body {
+      margin: 0 0 11px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .excerpt {
+      margin: 0 0 10px;
+      padding: 8px 0 8px 14px;
+      border-left: 2px solid var(--slb-red);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13.2px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .excerpt mark {
+      background: rgba(227, 6, 19, 0.14);
+      color: inherit;
+      padding: 1px 3px;
+      border-radius: 2px;
+      font-style: normal;
+      font-weight: 600;
+    }
+
+    .finding-fix {
       margin: 0;
       font-size: 13px;
-      color: var(--slb-muted);
+      color: var(--ink);
     }
 
-    /* ===== FILTERS & FINDINGS ===== */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 14px;
+    .proof-details {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--ink-2);
     }
 
-    .filter-btn {
-      appearance: none;
-      border: 1px solid var(--slb-border);
-      background: var(--slb-surface-2);
-      color: var(--slb-ink);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
+    .proof-details summary {
       cursor: pointer;
-      transition: all 0.15s ease;
+      user-select: none;
+      display: inline-block;
+      font-weight: 600;
     }
 
-    .filter-btn:hover {
-      border-color: var(--slb-red);
+    .proof-details summary:hover {
       color: var(--slb-red);
     }
 
-    .filter-btn.active {
-      background: var(--slb-red);
-      border-color: var(--slb-red);
-      color: #FFFFFF;
-    }
-
-    .findings-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .finding-card {
-      background: var(--slb-surface-2);
-      border: 1px solid var(--slb-border);
-      border-left: 4px solid var(--slb-red);
-      border-radius: var(--radius-md);
-      padding: 15px 16px;
-    }
-
-    .finding-card[data-category="lacunas"] {
-      border-left-color: var(--slb-gold);
-    }
-
-    .finding-card[data-category="repub2021"] {
-      border-left-color: #3A3438;
-    }
-
-    .finding-card.hidden { display: none; }
-
-    .finding-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 7px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .badge-red { background: var(--slb-err-bg); color: var(--slb-red-dark); }
-    .badge-gold { background: var(--slb-warn-bg); color: var(--slb-warn); }
-    .badge-dark { background: #ECE9EB; color: #2B2629; }
-
-    .finding-doc {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--slb-muted);
-    }
-
-    .finding-card h3 {
-      margin: 0 0 6px;
-      font-size: 15.5px;
-      line-height: 1.3;
-      color: var(--slb-ink);
-    }
-
-    .finding-plain {
-      margin: 0 0 11px;
-      font-size: 13.5px;
-      color: #352F33;
-    }
-
-    .compare-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 10px;
-    }
-
-    .quote-box {
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-    }
-
-    .quote-bad {
-      background: #FFFFFF;
-      border: 1px solid #F0C9CE;
-    }
-
-    .quote-fix {
-      background: var(--slb-gold-soft);
-      border: 1px solid #E5D4A1;
-    }
-
-    .quote-label {
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 5px;
-      color: var(--slb-red-dark);
-    }
-
-    .quote-fix .quote-label { color: #745300; }
-
-    .quote-box pre {
-      margin: 0;
-      white-space: pre-wrap;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 12.5px;
-      color: #2B2528;
-      line-height: 1.45;
-    }
-
-    .quote-box p {
-      margin: 0;
-      color: #2B2528;
-    }
-
-    .lean-foot {
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 11.5px;
-      color: var(--slb-muted);
-    }
-
-    .lean-pill {
-      background: var(--slb-ok-bg);
-      color: var(--slb-ok);
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 10.5px;
-    }
-
-    .lean-foot code {
+    .proof-details code {
+      display: block;
+      margin-top: 5px;
       font-family: var(--font-mono);
       font-size: 11px;
-      background: #F1ECEB;
-      padding: 2px 6px;
-      border-radius: 5px;
-      color: #3D3539;
+      padding: 6px 9px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius, 4px);
+      color: var(--ink);
       word-break: break-all;
     }
 
-    /* ===== CORPUS CHART ===== */
-    .corpus-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    /* ===== CORPUS TABLE ===== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
     }
 
-    .doc-row {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 14px;
-      align-items: center;
-      padding: 9px 11px;
-      border-radius: 8px;
-      background: var(--slb-surface-2);
-      border: 1px solid #EFEAE8;
+    table.corpus {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
     }
 
-    .doc-title-line {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      font-weight: 600;
+    table.corpus th {
+      text-align: left;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-2);
+      padding: 8px 6px 8px 0;
+      border-bottom: 2px solid var(--ink);
     }
 
-    .doc-title-line a {
-      color: var(--slb-ink);
+    table.corpus th.num,
+    table.corpus td.num {
+      text-align: right;
+      white-space: nowrap;
+      padding-left: 6px;
+      padding-right: 6px;
+    }
+
+    table.corpus td {
+      padding: 10px 6px 10px 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+
+    table.corpus tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-doc a {
+      color: var(--ink);
       text-decoration: none;
+      font-weight: 500;
     }
 
-    .doc-title-line a:hover {
+    .col-doc a:hover {
       color: var(--slb-red);
       text-decoration: underline;
     }
 
-    .ent-tag {
+    .entity-label {
       font-size: 10px;
       font-weight: 800;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 2px 6px;
-      border-radius: 4px;
+      margin-right: 7px;
+      vertical-align: 1px;
     }
 
-    .ent-clube { background: var(--slb-red); color: #FFFFFF; }
-    .ent-sad { background: #262124; color: #F5DF98; }
+    .entity-clube { color: var(--slb-red-ink); }
+    .entity-sad { color: var(--slb-gold); }
 
-    .doc-sub {
-      font-size: 11.5px;
-      color: var(--slb-muted);
-      margin-top: 2px;
+    .mini-bar {
+      margin-top: 5px;
+      height: 3px;
+      width: 100%;
+      max-width: 240px;
+      background: var(--line);
     }
 
-    .doc-bar-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .doc-bar-track {
-      flex: 1;
-      height: 10px;
-      background: #EAE3E1;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .doc-bar-fill {
+    .mini-bar span {
+      display: block;
       height: 100%;
-      border-radius: 999px;
     }
 
-    .bar-sad { background: linear-gradient(90deg, #C9A23F, #A88022); }
-    .bar-ok { background: var(--slb-ok); }
-    .bar-warn { background: #D9822B; }
-    .bar-err { background: var(--slb-red); }
+    .fill-red { background: var(--slb-red); }
+    .fill-warn { background: var(--slb-gold); }
+    .fill-sad { background: var(--ink-2); opacity: 0.55; }
 
-    .doc-status {
-      min-width: 118px;
+    .col-status {
+      white-space: nowrap;
       text-align: right;
-      font-size: 11.5px;
-      font-weight: 700;
+      padding-right: 0 !important;
+      font-size: 12px;
+      font-weight: 600;
     }
 
-    .status-ok {
-      background: var(--slb-ok-bg);
-      color: var(--slb-ok);
-      padding: 3px 8px;
-      border-radius: 999px;
+    .col-status .status-dot { margin-right: 6px; }
+    .st-ok { color: var(--ok); }
+    .st-warn { color: var(--slb-gold); }
+    .st-err { color: var(--slb-red-ink); }
+
+    /* ===== INTERACTIVE SIMULATOR ===== */
+    .sim-shell {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius, 6px);
+      padding: 16px;
     }
 
-    .status-warn {
-      background: var(--slb-warn-bg);
-      color: var(--slb-warn);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
+    .sim-panel { display: none; padding-top: 14px; }
+    .sim-panel.active { display: block; }
 
-    .status-err {
-      background: var(--slb-err-bg);
-      color: var(--slb-red-dark);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    /* ===== INTERACTIVE SIMULATORS ===== */
-    .sim-grid {
+    .sim-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
     }
 
-    .sim-panel {
-      background: var(--slb-surface-2);
-      border: 1px solid var(--slb-border);
-      border-radius: var(--radius-md);
-      padding: 15px 16px;
-    }
-
-    .sim-panel h3 {
-      margin: 0 0 4px;
-      font-size: 15px;
-      color: var(--slb-ink);
-    }
-
-    .sim-desc {
-      margin: 0 0 12px;
+    .control-label {
       font-size: 12.5px;
-      color: var(--slb-muted);
-    }
-
-    .slider-row {
+      font-weight: 600;
+      color: var(--ink);
       display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
+      justify-content: space-between;
+      margin-bottom: 6px;
     }
 
     input[type="range"] {
-      flex: 1;
+      width: 100%;
       accent-color: var(--slb-red);
       cursor: pointer;
     }
 
-    .preset-row {
+    .presets {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .preset-btn {
-      font-size: 11.5px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--slb-border);
-      background: #FFFFFF;
-      color: var(--slb-ink);
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .preset-btn:hover {
-      border-color: var(--slb-red);
-      color: var(--slb-red);
-    }
-
-    .vote-result {
-      background: #FFFFFF;
-      border: 1px solid var(--slb-border);
-      border-left: 4px solid var(--slb-red);
-      border-radius: 8px;
-      padding: 11px 13px;
-    }
-
-    .vote-big {
-      font-family: var(--font-serif);
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--slb-red-dark);
-    }
-
-    .vote-detail {
-      font-size: 12.5px;
-      color: #352F33;
-      margin-top: 4px;
-    }
-
-    .tiers-mini {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       margin-top: 10px;
     }
 
-    .tier-chip {
-      text-align: center;
-      padding: 6px 4px;
-      border-radius: 6px;
-      background: #F1ECEB;
-      font-size: 11px;
-      color: var(--slb-muted);
-      border: 1px solid transparent;
+    .preset {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      color: var(--ink-2);
+      cursor: pointer;
     }
 
-    .tier-chip strong { display: block; font-size: 13px; color: var(--slb-ink); }
-    .tier-chip.active {
-      background: var(--slb-red);
-      color: #FFFFFF;
-      border-color: var(--slb-red-dark);
-    }
-    .tier-chip.active strong { color: #FCE49C; }
-
-    .select-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
+    .preset:hover {
+      border-color: var(--slb-red);
+      color: var(--slb-red);
     }
 
-    .select-group label {
-      font-size: 12px;
+    .sim-out {
+      border-left: 2px solid var(--slb-red);
+      padding-left: 14px;
+    }
+
+    .sim-big {
+      font-family: var(--font-serif);
+      font-size: 28px;
       font-weight: 700;
-      color: var(--slb-ink);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      line-height: 1.1;
+      color: var(--ink);
     }
 
-    .select-group select {
+    .sim-explain {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .tier-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+
+    .tier {
+      font-size: 11px;
+      color: var(--ink-2);
+      padding: 5px 6px;
+      border-top: 2px solid transparent;
+    }
+
+    .tier strong {
+      display: block;
+      font-size: 13px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tier.active {
+      border-top-color: var(--slb-red);
+    }
+
+    .tier.active strong {
+      color: var(--slb-red);
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .field select {
+      width: 100%;
       font-family: var(--font-sans);
       font-size: 13px;
       padding: 7px 9px;
-      border-radius: 7px;
-      border: 1px solid var(--slb-border);
-      background: #FFFFFF;
-      color: var(--slb-ink);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--background, #FFFFFF);
+      color: var(--ink);
     }
 
-    .term-result {
-      border-radius: 8px;
-      padding: 11px 13px;
-      font-size: 13px;
+    .verdict-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
     }
 
-    .term-blocked {
-      background: var(--slb-err-bg);
-      border: 1px solid #F0C9CE;
-      color: var(--slb-red-dark);
-    }
+    .verdict-blocked { color: var(--slb-red); }
+    .verdict-allowed { color: var(--slb-gold); }
 
-    .term-allowed {
-      background: var(--slb-warn-bg);
-      border: 1px solid #E5D4A1;
-      color: #6B4700;
-    }
-
-    /* ===== RULES GRID ===== */
-    .rules-grid {
+    /* ===== PROVED RULES SUMMARY ===== */
+    .rules-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 14px;
+      gap: 16px 24px;
+      margin-top: 18px;
     }
 
-    .rule-tile {
-      background: var(--slb-surface-2);
-      border: 1px solid var(--slb-border);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
+    .rule-item {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
     }
 
-    .rule-tile h4 {
-      margin: 0 0 5px;
-      font-size: 14px;
-      color: var(--slb-red-dark);
+    .rule-item h4 {
+      margin: 0 0 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
-    .rule-tile p {
+    .rule-item h4 span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--slb-red);
+      margin-left: 6px;
+    }
+
+    .rule-item p {
       margin: 0;
       font-size: 12.8px;
-      color: #352F33;
+      color: var(--ink-2);
     }
 
-    /* ===== FOOTER ===== */
-    .footer {
-      margin-top: 18px;
-      padding: 14px 18px;
-      border-radius: var(--radius-md);
-      background: #1B1719;
-      color: rgba(255, 255, 255, 0.85);
+    /* ===== COLOPHON ===== */
+    .colophon {
+      padding-top: 16px;
       font-size: 12px;
+      color: var(--ink-2);
       display: flex;
       justify-content: space-between;
-      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      border-top: 3px solid var(--slb-gold);
     }
 
-    .footer a {
-      color: #FCE49C;
-      text-decoration: none;
-      font-weight: 600;
+    .colophon a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--slb-red);
+      text-underline-offset: 2px;
     }
 
-    .footer a:hover { text-decoration: underline; }
-
-    @media (max-width: 520px) {
-      .hero-top { flex-wrap: wrap; }
-    }
-
-    @media (max-width: 680px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .steps-grid { grid-template-columns: 1fr; }
-      .compare-grid { grid-template-columns: 1fr; }
-      .doc-row { grid-template-columns: 1fr; }
-      .sim-grid { grid-template-columns: 1fr; }
-      .rules-grid { grid-template-columns: 1fr; }
-      .doc-status { text-align: left; }
+    @media (max-width: 640px) {
+      .masthead-row { align-items: flex-start; gap: 12px; }
+      .crest { width: 52px; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metric { border-right: none; padding: 10px 0 !important; border-bottom: 1px solid var(--line); }
+      .intro-grid { grid-template-columns: 1fr; gap: 16px; }
+      .finding { grid-template-columns: 1fr; gap: 4px; }
+      .sim-row { grid-template-columns: 1fr; }
+      .rules-list { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <!-- HERO -->
-    <header class="hero">
-      <div class="hero-top">
-        <div class="hero-copy">
-          <div class="hero-eyebrow"><span class="dot"></span> E Pluribus Unum · Auditoria Formal Independente</div>
+  <div class="wrap">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-row">
+        <img class="crest" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJMYXllcl8yIiBkYXRhLW5hbWU9IkxheWVyIDIiIHZpZXdCb3g9IjAuMCAwLjAgNTI1LjgyIDUwMS4zOCIgd2lkdGg9IjMyMy45MTA1MzIwNzE1NjY0IiBoZWlnaHQ9IjMwOC43MjcyMjU4ODA3MTE3Ij4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjZmZmOwogICAgICB9CgogICAgICAuY2xzLTIgewogICAgICAgIGZpbGw6ICNlMzA2MTM7CiAgICAgIH0KCiAgICAgIC5jbHMtMyB7CiAgICAgICAgZmlsbDogIzAwNjliNDsKICAgICAgfQoKICAgICAgLmNscy00IHsKICAgICAgICBmaWxsOiAjZWJiYzAwOwogICAgICB9CgogICAgICAuY2xzLTUgewogICAgICAgIGZpbGw6ICMwMDc3M2Q7CiAgICAgIH0KCiAgICAgIC5jbHMtNiB7CiAgICAgICAgZmlsbDogIzEzMTAwZDsKICAgICAgfQoKICAgICAgLmNscy03IHsKICAgICAgICBmaWxsOiAjYmRiY2JjOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8ZyBpZD0iTGF5ZXJfMS0yIiBkYXRhLW5hbWU9IkxheWVyIDEiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTUyNS4xOSwyMC42OGMtMS4wOS0yLjI3LTMuMzQtMy42OS01Ljg3LTMuNjktNi45NC4wNS0yMy44Ni4xNS0zMi4wMS4xNS0yMC41Ni0uMTYtNDAuOS40NC02MS40Mi4xNS0yOC4wOS42MS03OS44OC00LjYyLTk3LjM2LDIxLjQ1LTEuODYsMi44NS0zLjI5LDQuNDMtNi4wMyw1LjgyLTYuNzMsMy4yMi0xMS4zNCwxMC42Ni0xMy4zMiwxNy43Ny0uNy4zLTEuODkuNjMtMi4wOC42Ny0uNDYtLjQxLTEuMzUtMS40NS0xLjg3LTIuMDIsMi44Ny0zLjUxLTEuNzktMTAuNzctNC4zOC0xMy40Myw0LjEzLTcuODctNi42NS0xNi4wOS0xMi42Ni0xNy45My0uMTQtMy4yOS0yLjIxLTUuNTktNC43LTYuOTMuNTgtMy4wMS0zLjgxLTcuMy03LjIxLTcuOTIuNS01LjQyLTUuNzQtNy41OS05LjktNS4xNi0xMi44OC41Ny0yNC4zNi0xMy42Mi0zNy45LTcuNjUtNy43Mi0zLjM5LTE3Ljg3LTIuMzItMjQsMi43NC0yLjA3LDEuNzItNy4zMiw4LjUtNS4wMiwxMy45NiwxLjIyLDMuMDQsNC40OCw0LjU1LDcuNjUsMy44OSwyLjA5LDExLjMsOS44MSwxMC44NiwxNi40MywxNS42Ny43MywzLjEyLjUyLDcuMTEsNC40OCw5LjIxLS40NCwyLjc4LDIuMjIsNS45NCw0LjYzLDYuNDgtMy42MiwyLjI4LTYuMDcsOC4yOC0uOCwxMS42Mi00LjQ1Ljk2LTguOS04LjExLTExLjg2LTEyLjExLTQuMTEtNS45NC04LjI5LTUuNi0xMi43Ny04LjItMi40NC0yLjIyLTMuNTctNi44Mi02LjM1LTkuNDQtMTEuNzMtMTIuMy0yNi4yOS0xNC41OS00MS40My0xNi0xNi43Ny0xLjU2LTI5LjY4LTIuMjYtNDEuODctMi4yNi0xOC42Ny4xNS0zOS4zMS4wNy01OC4xOS0uMDUtMTMuMTItLjExLTI2LjI5LS4wNy0zOS42NS0uMTktNC4wNi0uMDQtMTUuNTUtLjU5LTE2LjkyLDEuMDktMTAuNjIsOC44NywxMS41MywyNS4yNSwyMy45MiwyOC4zNyw2LjIsNy4zLDkuNjEsOC44MywxNi44OCwxMS45Miw2LjA4LDYuMTcsMTIuMDksMTEuMDksMjAuODMsMTQuMzEsOS44NywxMS41NCwyNS4yMiwxOS41NSw0MC43NSwyMS44Niw4LjQxLDYuNDgsMTkuOTQsNy4yNSwyOS42OCwxMC4yMSwxLjM0LDMuMzMsNS4xOSw2LjIzLDguNDksNi44NSwxLjc3LDQuOCw1Ljg0LDcuNTcsMTEuNDksNy44MSwyLjMxLDEuOCw1LjYxLDIuMTgsOC4yNywxLjU1LDEuMDEtLjI0LDEuMTgtLjEzLDIuMTYuNDIsMS4zNC43MiwzLjM3LDEuOCw2LjE5LDEuOCwxLjE3LDAsMi43My0uMjMsMy43Mi0uMjUuMzUsMCwuODIuMDUsMi45My42NywyLjIxLjY1LDQuNTIuNjQsNi44My4xMSwzLjk3LDQuNDQsMTEuNjUsMi4xNCwxNS4zMi0xLjEsNC42NywzLjE4LDExLjkxLDIuMDYsMTUuOTMtMS43LjU0LjEyLDEuMDcuMjEsMS41OS4yOS0uNTMsMy4zNC0uMTYsNi4xLDIuMyw3Ljk1LS43NCwzLjI2LDEuMDIsNy43OCw0LjAzLDkuMTQuMDQsMi40Ni4yMSw1LjUzLjc4LDguMDUtLjM0LjA4LS42OC4xOC0xLjAxLjMtOC40OSwyLTE2Ljc0LDQuNjEtMjQuNzIsNy43Ny0uMjIuMDctLjQ1LjE1LS42Ny4yNC0xMS40LTMuMzgtMjEuMzktNC41Ny0zMi45Ny0uODctMTQuNTksMy40MS02My42NywyMy45OS0xMDYuMDQsNTIuOTMsMCwwLTEyLjM1LDcuOTYtMTIuMzUsNy45NiwxMS42NS45NywyOC40NiwyLjM4LDQwLjEzLDMuMzUtMS4xOCw5LjE3LTIuODQsMjEuOTUtNC4wMiwzMS4xLDguNDEtNS42OCwxOC40LTEyLjU5LDI2Ljc3LTE3Ljk3LDAsMCwuMDEtLjAxLjAyLS4wMi0xNS40NywyNi41NC0yNC4zNSw1Ny40LTI0LjM1LDkwLjM0LDAsOTkuMjIsODAuNDMsMTc5LjY1LDE3OS42NSwxNzkuNjVzMTc5LjY1LTgwLjQzLDE3OS42NS0xNzkuNjVjMC0zMi45OC04Ljg5LTYzLjg3LTI0LjQtOTAuNDQsOC40Myw1LjQsMTguNDksMTIuMzcsMjYuOTUsMTguMDgtMS4yMy05LjUyLTIuOC0yMS42MS00LjAyLTMxLjEsMTEuNjktLjk4LDI4LjQ4LTIuMzgsNDAuMTMtMy4zNWwtMTIuMzUtNy45NmMtNDIuNDUtMjguOTgtOTEuMzYtNDkuNDctMTA2LjA0LTUyLjkzLTExLjU5LTMuNzEtMjEuNjYtMi41LTMzLjA1LjktLjA5LS4wNC0uMTgtLjA2LS4yNy0uMDktNi4xNC0yLjQ1LTEyLjQ0LTQuNTctMTguOS02LjM0LS4yMi0uMDktLjQ0LS4xNy0uNjctLjIzLjM0LS44Mi42Mi0xLjYyLjg1LTIuNDIsNS4yNi0xLjI3LDYuNDctOC43Nyw2Ljg4LTEyLjk1LDEuODgtMS4wNiwyLjgxLTMuNTEsMy4xNS01LjQ2LDMuNzMuODgsOC4wMi4wMywxMC45LTIuMzksNC4zNywyLjcxLDExLjI1LDIuNSwxNS4zOS0uNywzLjIuNDQsNi45MS0uNyw5LjczLTIuNzksMi41MywxLjIzLDcuODMsMS4xLDEwLjQ5LjEzLjk0LS4yNSwxLjAzLS4zLDEuNjMtLjI1LDQuMzEuNjUsNy42Ny0uOTMsMTEuMzYtMiw0LjI2LS40MSw5LjM3LTQuMjMsMTAuMTMtOS4zNCwxLjQ1LS42NywzLjA0LTIuOCwzLjQ4LTQuMiw0LjE2LTEuNjgsNS4xOC0zLjY3LDEwLjQ0LTMuNjgsNi41Mi0uNDksMTcuNjMtMy4yNiwyMi43NC0xMC43NywxNS4wOC0yLjc4LDI5LjE1LTkuMDYsMzkuNS0yMS40OSw2LjkxLTMuMDMsMTQuNS04LjM3LDE5LjA2LTE0LjYsMS42Ni0yLjMyLDMuNDQtMy4yNiw1LjgtNC45NywyLjY1LTEuOTEsNS4xMi00LjI2LDcuNzctNy40LDEuNTgtMi4wNyw0LjE5LTIuNzYsNi45Ny0zLjg3LDMuOTctMS44NCwyMC42NC0xMC4zOSwxNi42LTE4LjQ1WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTMiIGQ9Ik0zNTkuOTIsMjUyLjVjLTExLjAzLDMuMzMtMjEuNzMsNi4xNC0zMi4xLDguNDRsLTEzMS42NiwxMzEuNjZjNi40OSwxMS43NSwxNC4wOSwyMy4yNywyMi43NiwzNC41NGwxNDQuMDMtMTQ0LjI5Yy0uMjEtMTIuMjQtMS41NC0yMi41My0zLjAyLTMwLjM1WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yMjguNDEsMzU3LjExYy02LjA1LTE2Ljg0LTMuNS00MS41LDkuOTMtNTQuMy0xNC44Myw1Ljk0LTI3LjUzLDIzLjcxLTI5Ljc1LDM5LjMtMS4yMSw4LjU4LDEuNjksMTYuMjQsOC4zNSwyMS43Ni4xNC4xMS4yOS4yMi40NC4zMWwyLjQzLDEuNTIsOC41OS04LjU5WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yNjIuNzQsMzIyLjc4bDIzLjIyLTIzLjIyYy0xNS44Mi0zLjA1LTI0LDkuMTYtMjMuMjIsMjMuMjJaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTI0MS4wNSwyMDcuNDRsOC45NSw0NC45N2MuNDguMDMuOTYuMDcsMS40NS4xLjQxLjAzLjgzLjA1LDEuMjQuMDguMTQsMCwuMjcuMDEuNDEuMDJsLTguODktNDQuNzJjLTEuMDQtLjE0LTIuMDktLjI5LTMuMTUtLjQ1WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yNjYuODEsMjA5LjU5Yy0uNDksMC0uOTcuMDEtMS40My4wMS0uNTEsMC0xLjAzLDAtMS41Ny0uMDJ2NDMuMzVjLjUsMCwxLC4wMiwxLjUuMDJzMS0uMDEsMS41LS4wMnYtNDMuMzVaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTIzNC4zNSwyNTAuODdjLjE2LjAyLjMyLjA0LjQ3LjA2LjYyLjA4LDEuMjUuMTUsMS44OC4yMy4zNS4wNC43MS4wOCwxLjA2LjEybC0xOS43OS00Ny43N2MtMS4xNy0uMjItMi4zNS0uNDUtMy41My0uNjhsMTkuOSw0OC4wNFoiLz4KICAgICAgPHBvbHlnb24gY2xhc3M9ImNscy00IiBwb2ludHM9IjI5Mi40NiAzNDkuMzIgMjg4LjY1IDM0NS41IDI4MC4xOSAzNTMuOTUgMjU5LjY2IDMzMy40MiAyNTUuMzEgMzM3Ljc3IDI3OS42NiAzNjIuMTIgMjkyLjQ2IDM0OS4zMiIvPgogICAgICA8Y2lyY2xlIGNsYXNzPSJjbHMtNCIgY3g9IjI2MC40NSIgY3k9IjM3Ny40NyIgcj0iMy4wNiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yMDcuMjUsMzU0LjQ5Yy0uMTEsNi41Ny45LDE0LjEsMy42MSwyMC4xN2w3LjQ1LTcuNDVjLTQuODUtMi4zNS04Ljk4LTcuODctMTEuMDYtMTIuNzJaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTI2MC44NSwzMjQuNjdjLTIuMjYtMTIuMjQsMy44Ni0yMy43NSwxNC44LTI3LjM1LTQuOTEtMi4yNC0xNi4xNS0xLjI2LTIxLjMtLjMxLTcuNDcsMS4zNy0xMy41OCw1LjU2LTE4LjA4LDExLjYyLTkuNzYsMTMuMTItMTAuNDksMzEuNDctNi4xNyw0Ni44bDMwLjc2LTMwLjc2WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0zNDEuMjksNDMyLjczbC03LjA0LTEwLjUzczAsLjAxLS4wMS4wMmMtLjYuODgtMS4yMSwxLjc2LTEuODIsMi42NGw2LjM4LDkuNTRjLjg0LS41NSwxLjY3LTEuMSwyLjQ5LTEuNjdaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTMzMi4xMSwzMDkuNjdjNi45Ny02Ljk3LDcuNDUtMTAuOTUsMi4xMy0xNi4yNy00LjUxLTQuNTEtOC4zMi0yLjM5LTEwLjExLTEuMzEsMS4xNC0yLjMxLDEuMjEtNS4yMy0xLjQ2LTcuODktNi4wMS02LjAxLTkuNi00LjE5LTE2LjU3LDIuNzhsLTQuODksNC44OSwyNC4zNSwyNC4zNiw2LjU0LTYuNTRaTTMwOS4xNSwyOTEuMDdjMy45Ny0zLjk3LDYuMDYtNS45Nyw5LjUxLTIuNTEsMy4xMiwzLjEyLS4yMiw2LjU0LTIuODIsOS4ybC02LjY5LTYuNjlaTTMyMC40NywyOTkuNjVjMi43LTIuNyw2LjIyLTUuNiw5LjQ4LTIuMzQsMy41LDMuNSwxLjkzLDUuNTktMS42Nyw5LjE5bC0xLjg1LDEuODUtNy4zMy03LjMzLDEuMzgtMS4zOFoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTI3LjY4LDMyMS43YzAtNTIuNjQsMjkuNzItOTguNDUsNzMuMjUtMTIxLjYtMy44NS0uODEtNy43NS0xLjY3LTExLjctMi41Ni00MS43MSwyNS42NS02OS42LDcxLjctNjkuNiwxMjQuMTYsMCw2Ny44Niw0Ni42NSwxMjUuMDMsMTA5LjU2LDE0MS4xNC0zLjYzLTMuODUtNy4xNC03LjczLTEwLjUzLTExLjY1LTUzLTE5LjE1LTkwLjk4LTY5Ljk2LTkwLjk4LTEyOS40OVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMjc3Ljc3LDI1Mi41OWMuNDUtLjAzLjktLjA2LDEuMzYtLjA5LjUtLjAzLjk5LS4wNywxLjQ5LS4xbDguOTQtNDQuOTRjLTEuMDYuMTYtMi4xMS4zMS0zLjE1LjQ1bC04Ljg5LDQ0LjY5Yy4wOCwwLC4xNywwLC4yNS0uMDFaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTMwNS4xMywzOTUuNjNjNS44Ny00Ljc0LDkuOTYtOS44MiwxMi4zMy0xNC41Niw0LjUxLTkuMDEsNS4zMi0xNy43MywxLjQxLTI3LjEzLTEuOTUtNC43MS00LjQxLTkuNDItNy45NC0xMy4xNC0uNjctLjctMS4wNy0xLjA4LTEuMzEtMS4yOGwtMTMuNjgsMTMuNzFjOSwxMC45LDE1LjEyLDI4Ljc5LDkuMiw0Mi40MVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMzA4LjUxLDMzMy43M2MxLjE5LTEuMTksMS4xOS0zLjEzLDAtNC4zM3MtMy4xMy0xLjE5LTQuMzMsMGMtMS4xOSwxLjE5LTEuMTksMy4xMywwLDQuMzMsMS4xOSwxLjE5LDMuMTMsMS4xOSw0LjMzLDBaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTMxOC43NiwzMzAuMzVsLTcuNiw3LjYxYzYuMjMsNi4xNywxMS4xMywxNS4zNCwxMi4xNSwyNC4wNCwyLjU1LTguNDctLjI3LTIzLjgzLTQuNTYtMzEuNjVaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTIxNC41OSwyNDcuNjljLjgxLjE2LDEuNjIuMzEsMi40NC40Ni4zNS4wNy43MS4xMywxLjA2LjJsLTI2LjMtMzkuMzdjLS44NC41NS0xLjY3LDEuMS0yLjQ5LDEuNjdsMjQuNjcsMzYuOTJjLjIxLjA0LjQyLjA4LjYzLjEyWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0xOTEuODEsNDM0LjRsNi4zOC05LjU0Yy0uNjItLjg5LTEuMjMtMS43Ny0xLjgzLTIuNjZsLTcuMDQsMTAuNTRjLjgyLjU3LDEuNjYsMS4xMiwyLjQ5LDEuNjdaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTMzOC44MiwyMDguOThsLTI2LjI1LDM5LjI5Yy4yNi0uMDUuNTItLjEuNzgtLjE0LjktLjE3LDEuNzktLjM0LDIuNjgtLjUxLjIzLS4wNC40NS0uMDkuNjgtLjEzbDI0LjYxLTM2LjgzYy0uODItLjU3LTEuNjYtMS4xMi0yLjQ5LTEuNjdaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTI5NS41NiwyNTAuOTJjLjI0LS4wMy40OC0uMDYuNzItLjFsMTkuODctNDcuOTZjLTEuMTguMjMtMi4zNi40Ni0zLjUzLjY4bC0xOS43Niw0Ny43MWMuMy0uMDQuNi0uMDcuOTEtLjExLjYtLjA3LDEuMi0uMTUsMS43OS0uMjJaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTI2OC41NCwzOTIuODNjOC4zMS00LjY1LDExLjM5LTEwLjkxLDcuMzItMTkuNTFsLTIzLjQ0LDIzLjQ5YzUuNTUtLjA0LDExLjI2LTEuMjUsMTYuMTMtMy45OFoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMzc1LjI2LDMyMy4yaDI0LjY0YzAtLjUuMDMtMSwuMDMtMS41cy0uMDEtMS0uMDItMS41aC0yNC4xNWMtLjE2LDEtLjMzLDItLjUsM1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMzcxLjIzLDM0MS45NmMtLjE5Ljc0LS4zOSwxLjQ4LS41OSwyLjIybDI2LjM5LDUuMjVjLjIxLS45OC40MS0xLjk2LjU5LTIuOTRsLTI2LjIxLTUuMjFjLS4wNi4yMy0uMTIuNDYtLjE4LjY4WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0zNzQuNTcsMjQ2Ljg4Yy4yMSwxLC40MiwyLjA2LjYyLDMuMTcsMCwwLDAsMCwwLC4wMWwyLjgzLTEuODljLS41NS0uODQtMS4xLTEuNjctMS42Ny0yLjQ5bC0xLjc4LDEuMTlaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTM5MC4yNCwyNzEuNTdjLS4zNy0uOTMtLjc2LTEuODUtMS4xNS0yLjc3bC0xMS4wNSw0LjU4czAsMCwwLDBjLjA2LDEuMDQuMTIsMi4xLjE3LDMuMTdsMTIuMDMtNC45OFoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMzk3LjY0LDI5Ni45MWMtLjE4LS45OC0uMzgtMS45Ny0uNTktMi45NGwtMTguOTIsMy43NmMtLjA1LDEuMDItLjEyLDIuMDUtLjE5LDMuMWwxOS43LTMuOTJaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTEzMi45NywyOTYuOTFsMTkuNywzLjkyYy0uMDctMS4wNC0uMTMtMi4wNy0uMTktMy4xbC0xOC45Mi0zLjc2Yy0uMjEuOTgtLjQsMS45Ni0uNTksMi45NFoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMzQ0LDI0MS4wMWMuMTQtLjA0LjI4LS4wOC40Mi0uMTEuNzMtLjIsMS40NS0uNCwyLjE1LS42MS4yNy0uMDguNTUtLjE2LjgyLS4yMy42OC0uMiwxLjM1LS4zOSwyLjAxLS41OC4xOC0uMDUuMzYtLjEuNTMtLjE2bDExLjYyLTExLjYyYy0uNy0uNzItMS40LTEuNDMtMi4xMi0yLjEybC0xNS40NCwxNS40NFoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMzU2LjQzLDI4NS44YzEuMTktMS4xOSwxLjE5LTMuMTMsMC00LjMzLTEuMTktMS4xOS0zLjEzLTEuMTktNC4zMywwLTEuMTksMS4xOS0xLjE5LDMuMTMsMCw0LjMzLDEuMTksMS4xOSwzLjEzLDEuMTksNC4zMywwWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0zNTYsMzg0LjExbDIwLjM1LDEzLjZjLjU3LS44MiwxLjExLTEuNjcsMS42NS0yLjVsLTIwLjcyLTEzLjg1Yy0uNDIuOTItLjg1LDEuODMtMS4yOCwyLjc1WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0zNDEuNDIsMTk3LjU3Yy0zLjk1Ljg5LTcuODUsMS43NS0xMS43LDIuNTYsNDMuNTEsMjMuMTUsNzMuMjEsNjguOTUsNzMuMjEsMTIxLjU3LDAsNTkuNTItMzcuOTgsMTEwLjM0LTkwLjk4LDEyOS40OS0zLjM4LDMuOTItNi44OSw3LjgtMTAuNTMsMTEuNjUsNjIuOTEtMTYuMTEsMTA5LjU2LTczLjI3LDEwOS41Ni0xNDEuMTQsMC01Mi40NC0yNy44Ny05OC40OC02OS41Ni0xMjQuMTRaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTM0Ni45OSw0MDEuNjVjLS40Ni44Mi0uOTMsMS42My0xLjQsMi40NSwwLDAsMCwwLDAsLjAxbDEzLjc3LDEzLjc3Yy43Mi0uNywxLjQzLTEuNCwyLjEzLTIuMTJsLTE0LjM1LTE0LjM1Yy0uMDQuMDgtLjA5LjE2LS4xNC4yNFoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMzY0LjI1LDM2NC4zMWwyNC44MiwxMC4yOGMuMzktLjkyLjc5LTEuODQsMS4xNy0yLjc2bC0yNC45Ni0xMC4zNGMtLjMzLjk0LS42OCwxLjg4LTEuMDMsMi44MloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTMwLjY4LDMyMS43YzAsLjUuMDIsMSwuMDMsMS41aDI0LjY0Yy0uMTctMS0uMzQtMi0uNS0zaC0yNC4xNWMwLC41LS4wMiwxLS4wMiwxLjVaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTE1OS45NywzNDQuMTljLS4yNi0uOTctLjUyLTEuOTQtLjc3LTIuOTFsLTI2LjIxLDUuMjFjLjE4Ljk5LjM5LDEuOTYuNTksMi45NGwyNi4zOS01LjI1WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yOTQuMzEsMzU0Ljg0bC0xNi43NiwxNi43OWM2LjAxLDEwLjg0LDcuODksMzQuNDItNC42Nyw0MC44MiwxMC4xOS0uMzQsMjUuMTctNi45OSwyOS41OC0xNi4xNyw2Ljg1LTE0LjI1LjA0LTI5LjQ1LTguMTUtNDEuNDRaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTE1NS40MiwyNTAuMDNjLjIxLTEuMS40MS0yLjE1LjYyLTMuMTVsLTEuNzktMS4xOWMtLjU3LjgyLTEuMTIsMS42Ni0xLjY3LDIuNDlsMi44MywxLjg5czAtLjAzLDAtLjA0WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0xNjYuMzYsMzY0LjMxYy0uMTYtLjQyLS4zMS0uODUtLjQ2LTEuMjctLjE5LS41Mi0uMzgtMS4wMy0uNTYtMS41NWwtMjQuOTcsMTAuMzRjLjM3LjkzLjc3LDEuODUsMS4xNywyLjc2bDI0LjgyLTEwLjI4WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0xNDEuNTIsMjY4LjhjLS4zOS45Mi0uNzgsMS44NC0xLjE1LDIuNzdsMTIuMDMsNC45OGMuMDUtMS4wOC4xMS0yLjEzLjE3LTMuMThsLTExLjA2LTQuNThaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTI0MC4yNiwzODguMjRjLTQuMjktNC4yOS05LjE4LTIuNjgtMTMuNTktLjk5bC0yLjc3LDEuMDJjLTMuMTksMS4wOS01LjIuNTMtNi4zMi0uNTktMS42Mi0xLjYyLS45OC00LjY2Ljc5LTYuNDQsMS42NC0xLjY0LDMuNDctMS45Nyw1LjctMS41bDEuNTEtNC43OGMtMy45NS0uOTMtNy41Ni0uNDEtMTAuNiwyLjYzLTQuMzMsNC4zMy01LjM2LDEwLjMxLTEuNDksMTQuMTgsMy42MSwzLjYxLDcuNTQsMy4xOCwxMi4wOCwxLjYzbDMuMjctMS4xM2MzLjU0LTEuMzksNS44LTEuMTksNy4xOS4yLDIuMzcsMi4zNywyLjM3LDQuOTQuMDYsNy4yNS0xLjMxLDEuMzEtMi45NCwyLjExLTQuNTgsMi4xLTEuMTIsMC0yLjY2LS4zLTMuNTEtLjk2bC0xLjg0LDVjNC41MywyLjQ3LDkuNiwxLjUsMTMuMzEtMi4yMiw0Ljk4LTQuOTgsNS4yNC0xMC45Ni43OC0xNS40MVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMjc5LjM3LDM4NS42MmMtNi4xMSw5LjEtMTUuMTYsMTIuNjktMjUuMzQsMTMuMzQtMi41Ny4xNi0zLjY5LjMyLTQuNzYsMWwtOC4wNiw4LjA4YzkuNzMsMi43OCwxOC4wNiw2Ljc2LDI4LjQxLDMuNTMsMTAuNDgtMy4yNiwxMC45MS0xNi45Miw5Ljc1LTI1Ljk1WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0xODUuMDcsNDA0LjE5cy0uMDItLjA0LS4wMy0uMDZjLS40Ni0uOC0uOTItMS42LTEuMzctMi40LS4wNC0uMDgtLjA5LS4xNi0uMTQtLjI0bC0xNC4zMywxNC4zM2MuNy43MSwxLjQxLDEuNDEsMi4xMywyLjExbDEzLjc1LTEzLjc1WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0xNzQuNjEsMzg0LjExYy0uMjItLjQ2LS40NC0uOTMtLjY1LTEuMzktLjIxLS40NS0uNDMtLjktLjYzLTEuMzZsLTIwLjcyLDEzLjg1Yy41NS44NCwxLjA5LDEuNjgsMS42NSwyLjVsMjAuMzUtMTMuNloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTg2Ljg5LDI0MS4xNmwtMTUuNjYtMTUuNjZjLS43MS43LTEuNDIsMS40MS0yLjEyLDIuMTJsMTEuODQsMTEuODRjLjE1LjA1LjMuMDkuNDYuMTQuNi4xOCwxLjIxLjM1LDEuODMuNTMuMzUuMS43LjIsMS4wNS4zLjYxLjE4LDEuMjQuMzUsMS44OC41My4yNC4wNy40OC4xMy43Mi4yWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yMjYuMjksMTc1LjMzYy4xOC0xLjk3LDEuMzUtMy41LDIuMDctNS4yOC0zLjY3LTEuOS0zLjY4LDMuMzUtMi4wNyw1LjI4WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yMTcuMDEsMTcyLjI0Yy4xOC0yLjEuNy0zLjUzLDEuODktNS4yNy0zLjI4LTMuNTItMi40OCwzLjQ2LTEuODksNS4yN1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMjE4LjI2LDE2My41OWMtLjg3LjA0LS43Ni45NC4xMSwxLjI1LDMuMTQsMS44NCwyLjQyLTEuNjEsNC4yNy0uNjlsMi4wOCwxLjNjLjQ4LTEuMzksMS4wNC0yLjgyLDEuNTYtNC0xLjgyLTEuNC01LjU3LTYtNi44NS0yLjMzLjU5LjUzLDIuMzcuNTksMi4zNy41OS0uMDguOTktMS40MSwxLjA2LTMuMywxLjgyLS4wOS43OSwxLjk5Ljg3LDEuOTkuODctLjE1Ljc1LS45NywxLjEtMi4yMywxLjE5WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yNDMuNzYsMTUzLjI1Yy0xLjQ5LTEuMS0zLjA1LTEuNDQtNC4yOSwwLDEuMzkuMzksMi44NC4yOCw0LjI5LDBaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTIzNi4yNSwxNDIuN2MtMi4xNiwwLTMuMjctMi4yMS00LjY0LTMuNjMuMTksMi40OS0uMjUsNC40Mi40NCw2Ljg1LDIuNjEtMy4zNSw0LjA2LTEuODIsNC44LjYyLjE3LjU1LjcxLDIuNjIsMS4wOSwzLjA3LjA0LjA1LjA5LjEuMTMuMTQsMS4xNi0zLjQ4LDEuNjEtNy4zOSwxLjc2LTEwLjgxLDAsMCwwLDAsMCwwLS4wNi4wNC0uMTMuMDctLjE5LjEyLTEuMjEuOTktMS44NywzLjYzLTMuNCwzLjYzWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik02Mi43LDQxLjZjMi41Ni0uMjcsNS4wNC0uNzcsNy41Ni0xLjI4LTUuNzEtMi42Ni0xMC41OS0xMC4zMy0xNC4xOS0xNS4xNiwwLDAtMzUuNDQtLjUtNDcuNTItLjUsMTAuNCwxNy40OCwzNi45NSwxOC45Miw1NC4xNSwxNi45NFoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTU3Ljk4LDgxLjI3YzUuMDYtLjMxLDkuNzQtMS42NSwxNC41OC0zLjAzLDEuOTEtLjU1LDQuMDUtMS4yOCw1Ljc0LTIuMzYsMS45OS0xLjI3LS4wNy0yLjA5LS40Mi00LjA2LTMuOTItMS44NC01LjgyLTIuMjMtOS44NC0uOTEtMy4yLDEuMDUtNi40OSwxLjc0LTkuODQsMi4xMi03LjEuOC0xNC4wNSwyLjIxLTIxLjIyLjk1LDQuMTQsNi44LDEzLjgyLDcuNzMsMjAuOTgsNy4yOVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMjM3LjQ1LDE4LjU3Yy0uNTMtLjc2LS4zMi0xLjM0LTEuNDQtMS4yOC4yOSwyLjg2LDYuMSw1LjY4LDYuMTEsMi4xNi0xLjY1LjU5LTMuNTYuNi00LjY3LS44OFoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTQwLjI4LDcxLjU1YzcuODguODgsMTYuMS0uMTIsMjMuNzgtMi4xNywxLjYtLjQzLDQuNTItLjc2LDUuMjUtMi4zNS40NC0uOTgtMi42My0yLjU4LTMuNjItMy42My0yLjM5LTIuNTItNS40OS0uNzEtOC4yLTIuNzktMy41LTIuNy01LjctLjY4LTEwLjAxLjMzLTMuMzkuOC02Ljc4LDEuNTMtMTAuMjIsMi4wOS00LjM1LjgtOC44Ljc5LTEzLjE4LjQ0LDQuNjcsNS4yLDkuMDksNy4zMSwxNi4yMSw4LjFaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTg4Ljk1LDM5LjI1YzYuMTYtLjQxLDEyLjItMS4zNCwxOC4xOS0yLjg2LDIuNjMtLjY3LDUuMjQtMS4xMiw3Ljg1LTEuOTEsMi45OS0uOTEsNC42NywxLjQ0LDEuMjYsMi4xOC0zLjMxLjcyLTcuOC4yOS01Ljg3LDQuMjIuODYsMS43NCw0LjE0LDMuNTUsNS45LDQuMTEsNS4xMSwxLjYxLDEwLjgxLDEuMTcsMTUuOC0uNzQsMi45My0xLjEyLDUuNzctMi4zOCw4LjU5LTMuNzMsMS4yNC0uNTksNS40Ni0yLjc5LDQuMjYuNTktLjQyLDEuMTgtNywzLjUxLTguMTUsMy45OS0yLjgzLDEuMTktNS44MSwyLjAzLTguNzQsMi45Myw3LjE2LDUuMDEsMTguMi45MSwyNS4wOC0yLjU4LDEuMTEtLjU2LDUuMjctMy42OSw2LjMyLTMuNTUsMy4xNC40LS4wMiwyLjgzLTEuMzUsMy43My00LjE3LDIuODItOS4zOSw0LjQxLTE0LjA0LDYuMjQsNS45Miw2Ljg5LDE1Ljk3LDIuMjUsMjIuMy0xLjU2LDMuOTgtMi40LDYuMTEtMS4yMiwxLjU5LDEuOTItMy4xLDIuMTUtNi44NCwzLjYzLTEwLjIsNS4zMyw2Ljk5LDUuMzQsMTYuMjItMi43OSwyMy4yMi0zLjg2LjIxLDMuOTYtMTAuODgsNi4zMi0xMy42LDcuNjksNC4xOCw4LjE1LDE2LjM5LTIuNzMsMjEuNTQtLjg4LTEuMSw0Ljc1LTExLjg2LDUuNjItMTUuNzQsNi4xMSw1Ljg4LDQuNjIsMTMuOTQsMi4yNSwyMC41MSwxLjI0LDUuODctLjksMi4xNiwyLjAyLTEuNSwyLjg1LTMuODcuODgtNy42MiwxLjAxLTExLjU2LDEuMTMsMi45Nyw2LjUsMTIuNCw1LjQzLDE3LjkyLDMuODcsMS40NS0uNDEsMi44Ny0xLjI0LDQuMzctMS4yNCwyLjQ2LDAsLjIxLDIuMzQtLjkyLDIuNzYtMy40MSwxLjI1LTcuMDYsMi4zLTEwLjcsMi4yMiwxLjUzLDMuNTIsNi44OSw0Ljg2LDEwLjM3LDQuODZzNy41OS0zLjg0LDEwLjY3LTIuMjljLS43OSwzLjAxLTUuNjIsMy42Ni04LjEyLDQuNjcsMi42NSw0LjMxLDguNDYsNC4yNiwxMi42OCwyLjUsMi4yMy0uOTMsMy44My0zLjU0LDUuMTctLjc1LDEuNTEsMy4xNSwzLjcyLDEuNiw1Ljc3LDMuMjksMS45OCwxLjY0LTIuMTcsMi4yMy0zLjI5LDEuODgtMS4zOS0uNDQtMy42Ny0zLjI0LTQuNTktMy00LjU2LDEuMjItOC4yNiwzLjU4LTEzLjE2LDEuNTUtMi4zNC0uOTgtMi45OC0yLjg5LTQuNzQtNC4yMS0xLjU1LTEuMTYtMy44Mi0xLjIxLTYuMTktMi4wMS0yLjMyLS43Ny00LjkxLTIuMjEtNi4xMS00LjQtMS40My0yLjU4LTIuNTItMi4yOC01LjQyLTMuMDEtNC45Ny0xLjI1LTkuMzksMi4wMS0xNC4zOSwzLjI1LTUuMDUsMS4yNS05LjcxLDEuNzYtMTQuODksMi4xOCw3LjAyLDcuNDIsMTkuODksMy4zOSwyOC4yMywxLjIyLDEuNDEtLjM3LDQuNDQtMi4yNSw1LjEzLS4yOS42NSwxLjg1LTMuNjcsMi43OC00LjkxLDMuMTYtNC42OSwxLjQzLTkuNjksMS45NC0xNC41MiwyLjcxLDUuNzMsMi42OSw5LjgzLDEuODgsMTUuOTgsMS4yLDEuNDMtLjE1LDIuNTgtMS4yLDMuOTktMS4yLDEuNTQsMCwzLjM0LDEuNTIsMS4xNiwyLjI3LTIuOTQsMS4wMS01Ljg3LDEuNjUtOC45MSwyLjI4LDQuNTcsNS43MSw5LjczLDIuNSwxNS4yNywxLjcxLDIuOTYtLjQyLDQuNjMuODgsMS4xNiwyLjQ2LTIuMzgsMS4wOC00LjkzLDIuMTgtNy41NywyLjI5LDIuMzcsNS4zOCw5LjQ4LDQuNjksMTMuNTUsMi4xLDQuNzEtMi45OSwzLjczLTEuNzQsOC42MS0uMDYsMy4xNCwxLjA4LDYuNTguODEsOS40Mi0uOSwxLjQzLS44NywxLjk1LTMuMDcsMy45OC0yLjIxLDEuNDguNjIsMy4wMi40Niw0LjU5LjU3LDIuMDguMTQuMDUsMi4wOC0xLjA0LDIuMjgtMS40MS4yNy0yLjY0LS4yNi00LS4wNi0yLjQ0LjM1LTQuMjcsMy4wOS03LjQsMy4zOS0yLjc0LjI3LTUuNTItLjA3LTguMDMtMS4yMi0zLjg0LTEuNzUtNC4zOCwxLjE2LTguMjEsMi4xNC0zLjE0LjgtNi41LDEuMDctOS40NS0uNTUtMy4yOS0xLjgtMy42OS01LjQ2LTYuOTMtNi4yNy0yLjU3LS42NC01LjE4LTIuMzMtNi40NS00LjctMS4yOC0yLjQxLTguNTYtLjU4LTEwLjM0LjM3LTEuNjYuODgtMy4zMiwxLjc3LTUuMDcsMi40MS03LjQ2LDIuNzUtMTQuMDksMy44OC0yMS43NSwzLjMsMS45MywyLjc5LDYuMDQsMS41NSw3LjQxLDMuNDUuNjkuOTUuNDUsMi4xNiwxLjA4LDMuNzUuNDcsMS4yLDEuNDksMi4wNiwyLjcyLDIuNDYsMy44NywxLjI2LDUuNTUtMS45OSw3LjY2LTQuNDcsMS44NC0yLjE2LDEuNTMsMS40OSwxLjMyLDIuMjctLjM4LDEuMzgtMi4wNywyLjczLTMuMTYsMy41NCwzLjA2LDMuMTYsNy44OS0uNywxMC4wMS0zLjA4LDQuNzEtNS4yNywyLjMyLDIuNDYtMS4yLDQuODcsMy43MiwyLjQ1LDcuNTIuMDUsMTAuNTQtMi4yOCw1LjAyLTMuODgsNC4wNS4zNy40NywzLjMsMy4yOSwyLjc4LDguNDYtLjY2LDEwLjkxLTMuMTIuOTktLjk5LDUuMTUtMy40LDMuMTQtLjE3LS42OSwxLjEtNC4yMiw0LjE4LTMuODEsNC45MiwyLjI4LDQuMTQsOS4xMy0xLjY2LDguOTktMi44My0uMS0uODQsMC0xLjcxLjcyLTIuMTUsNC0yLjQzLDMuODMsMi4zOSw2LjA1LDMuNTcsNS44NCwzLjEzLDYuMjUtMy4yMywxMC4yMy0zLjcyLDEuMzQtLjE2LDIuNzYsMS40Nyw0LjI1LDEuNjMsMS40OC4xNiwzLjI4LjIzLDQuNjUtLjQyLDIuOTktMS40Miw2LjUzLTQuMzMsOC43OS02Ljc5LDIuMzEtMi41MSwxLjY1LTYuNywyLjk0LTEwLjIxLTIuNDQsMS40NC00LjYyLDQuMTgtNC43NS0uMzQtLjA3LTIuNDcsMi4yOC01LjgyLDMuOTYtNy41LDEuMzUtMS4zNSw2Ljg0LTIuNzMsNC42OC0uODktMS45MiwxLjY1LTMuNzUsMy41Ny00LjgzLDUuODksMS4yMS0uNTksNC45NS0yLjkxLDUuNzUtMS4yNi41OSwxLjIyLTEuNCwyLjY0LTEuODQsMy44OC0uNTksMS42Ny0yLjA0LDQuNS0xLjYxLDYuMzIuNjIsMi42NCwxLjExLDEuODMsMy41NSwyLjYsMi40Ny43OC0yLjk2LDEuOTMtMy42MiwyLjQ3LTEuNDEsMS4xNC0zLjM2LDEuNDctNC44OSwyLjY4LTMuMywyLjYxLTUuNDUsNi40My02LjM3LDEwLjUyLDIuNzItMi41Nyw1LjU1LTIuMjUsNC4wNCwxLjc1LTEuMSwyLjkyLTEuODMsNS43OS0xLjY2LDguOTIsNi41OS01LjMxLDQuMTksNC43NSw4LjA0LDcuNTksNS4wNi01Ljk5LDkuODYtNC4zMywxMy43MSwyLjI5LDEuMS0zLjE0LjgtNy41OSw1LjMyLTQuMjEsMi4zMiwxLjczLDQuMzQsNS41Niw0Ljc3LDguMjksNC45MS0yLDMuODItOS43MywyLjYxLTEzLjcyLS40Mi0xLjM4LTQuNTEtNS45MS0xLjM3LTUuOTEsMi41MSwwLDMuNyw0LjQ5LDQuMTcsNi4yNSwxLjE5LDQuNCwxLjgxLDExLjg0LTIuOCwxNC42LTIuNTUsMS41My0zLjEyLDMuMjYtNS4yNS4yNC0uNy0uOTgtLjgxLTMuMzYtMS42My00LjY4LS42Ny0xLjA4LTEuNDgtMi4wOC0yLjMzLTMuMDItLjM4LDIuNzQtMS42OSw2LjY0LTQuNzcsNC43OS0uNTQsMy4zOC0uODYsNi44OS0xLjg2LDEwLjEtLjEyLjU5LS4xNywxLjE2LS4xNywxLjcyLDIuNDUsMS44LDQuNzUsMy4yOCw2LjA4LDMuOTQsMi40OCwxLjIzLDUuNDUsMy45MSw2Ljc0LDMuMzksMy4zLTEuMzQsNC42NC0zLjAzLDcuNjgsMi42OCwzLjA4LTIuNzcsNC4wMy02LjIyLDcuODktMi40NSwxLjYyLDEuNTcsNy4zNS0yLjg1LDguODQtMy44NSwxLjIxLS44MiwyLjk5LTIuMDgsNC45OC0zLjQ0LjA0LS42NS4wMi0xLjM2LS4wOS0yLjE0LS45Mi0zLjEtLjkzLTYuNDYtMS4zMS05LjcyLTEuMjYuNTUtMy41MS0xLjU2LTQuNjgtMi42OC0uMjgsMS4wMy0xLjE5LDYuNS0zLjEsNC40NC0xLjM1LTEuNDYtMi41My0zLjA1LTIuNzMtNS4wOC0uMzktMy45NC0uNjYtNy41Ni4zNi0xMS40MywxLjA5LTQuMDksNS4zLTYuMjYsMi43NS0uNDktMS4yOCwyLjg5LTEuODksOS43Ny4wMywxMi4zNy0uMDgtNC40NCw0LjI2LTEuNzIsNi4xOS0uMjQsMi45OC01Ljg3LDExLjE1LTEwLjQzLDE1LjQxLTIuNSwyLjkxLTQuNzYsNy4xMi01LjE2LDExLjAyLTEuNywxLjg2LTQuMjQuMzItNi45Ni0xLjE1LTEwLjc3LTEuODItNC43LDEuMzctMy42NCw1LjExLTEuOTItLjMyLTUuNzUtMi41LTEzLjQ0LTcuODMtMTYuNTUtMi40MS0xLjQtNS42LTEuNzUtOC4yOS0yLjQ4LTEuNzQtLjQ4LjE4LTEuODgsMS4yOC0xLjc4LDEuMjEuMTEsMi40My40MSwzLjYyLjYzLS41My0zLjMtMi4xOC02LjYzLTIuNjItOS43Ny0uMjctMS45My0xLjctMS42OS44LTIuNzEsMS4xNC0uNDYsMy4wOC43OSw0LjQyLjU4LTIuMjQtMy4xNi00LjQzLTYuMy03LjE3LTkuMDYtMy42My0zLjY3LTQuMzYtNS4xNiwxLjcyLTUuMDEtMS43OS0yLjM1LTYuNjktNC40NC03LjgtNi43LTEuNjYtMy4zOCw0LjU2LTMuMzksNy4yNS0zLjc0LTIuMTktMy4wMi00Ljk1LTYuMjMtOC4zOS03Ljg2LTYuMTEtMi45MSwxLjk0LTQuMzcsNC42NS00LjQ5LTEuOC0zLjg1LTQuNTEtNS4wMy03LjM4LTcuNzEtMy41LTMuMjYtLjc5LTQuOCwzLjM5LTUuMzUtMy41My0zLjkyLTcuMTUtNy0xMi42My03LjY4LTMuNTMtLjQ0LTkuNjUtMy41NC00LjA5LTYuOC0yLjU2LTEuMTItNS4xNC0uOTQtNy44NS0xLjI4LTIuNjYtLjMzLDIuMzctNC43NSwzLjQxLTUuMzEtMi41OC0uODgtNS41NS0xLjMyLTguMjctMS4wOS0xLjMuMTEtMy4yNC4zMy0yLjk1LTEuNTIuMi0xLjI5LDIuMjctMS4xOSwzLjM5LTIuMDQtNi41OS4xNi0xMi40NS0yLjk5LTE4LjM0LTUuNTUtMy4zOS0xLjQ4LTEzLjU2LTYuMTYtMTYuNjYtMS43MS0uNjIuODkuODksMy4yNy0uNDUsMy45OS0xLjU0LjgzLTEuNjktMS4zOC0xLjY5LTIuMjMsMC0yLjgxLTMuNTEtMy42Mi01Ljc5LTQuMDItNC4xOS0uNzQtMTUuMzQuNjctMTQuMjksNy4yNSw0LjQxLTIuOSwxMi42Ni0zLjEyLDE2LjE3LDEuNCwyLjA5LDIuNywyLjY4LDcuNDgtMS4wOCw5LjE0LTIuOTMsMS4yOS01LjE4LTEuMS03Ljk0LTEuNjksMS43NywzLjQ4LDUuNzIsNC45NCw5LjExLDYuMzgsMy45NCwxLjY4LDUuMTcsMy42NCw3LDcuMzQuNDMuODYuMjcsMy42MiwxLjQzLDMuMjMsMS4yNy0uNDMsMy4xNS0xLjk5LDQuMjMtMS41OCwyLjk0LDEuMTIsMSw2LjU3LS4xLDguNDQsMy40NCwxLjM2LDcuMy0yLjkzLDYuNDQsMy43LS40NSwzLjQ3LTMuMTUsNi41Ni01LjY2LDguOCw2LjA0LjE2LDguODgtMi4yNiwxMy4yNi01LjY4LDEuNDctMS4xNSwyLjc1LTIuODEsMy41MS40Ni4zOSwxLjY3LS4wOCwzLjY5LS40NSw1LjMzLDMuNjMtLjc1LDYuNDgtMy4zMiw2LjczLTcuMDkuMzctNS42Myw1LjMsMi41Miw1Ljg2LDQuMTUuNzctMS4yNSwxLjI1LTYuNywzLjE1LTUuNTQsMS43LDEuMDMuMiw1LjA1LS43Myw2LjMyLS44NywxLjItMy40OCw0Ljg1LTUuNDEsMy40My0xLjQ3LTEuMDcsMS4wOC0zLjgzLS42Ni01LjU4LTEuOCwzLjY1LTQuOTUsNi4yNC04Ljk0LDcuMTUtMS40My4zMi0zLjY1Ljk4LTQuNzktLjE2LS44OS0uODksMi4wMS0zLjQzLDIuMzEtNC43MS0yLjE1LDEuNzQtNi43OSwyLjY0LTcuNzUsNS4xMy0xLjU2LDUuNjItOC43MiwxMS45OS0xNC45MSw5LjgyLTYuNy0yLjM1LTkuMTMtNy43My0xMy4wNC0xMy4xNi0xLjgzLTIuNTUtMi40NC00LjAyLTYuODUtNi4wMy0yLjg1LTEuMy01LjctMS4zMS03LjYzLTMuOTMtMS41MS0yLjA1LTIuOS01LjkzLTUuMDEtOC4xOC0yLjE3LTIuMzEtMy44OS0zLjkxLTYuNDUtNS43OC0xMS43LTguNTEtNDIuNjEtOS41Ni01Ni40OS0xMC4yMi0yOS4xNy0xLjM5LTQzLjE0LDAtNzMuMDEtLjMxLDYuMzgsMTIuMDYsMTYuMDgsMTQuODgsMjkuMTEsMTQuMDJaTTI0OC45NiwyMi44NWMtMi44OC0uNjQtNC4xNy0uNDktNy4wNS0uMzQtMS44MS4xLTQuNS0uMTYtNS45MS0xLjQ5LTEuNTQtMS40NS0xLjUyLTUuNjYtNC42Ny00LjA3LDEuMTksMS45OCwzLjA2LDMuNzYsMi43Myw2LjIzLTIuMjUtLjE4LTQuNDItNC40NC00LjI1LTYuNjkuMi0yLjYxLDUuNDYtMS45Miw3LjI4LTEuMyw1LjQxLDEuODQsMTAuMjYsNi43NiwxNi4zNyw1LjgzLS4yNSwyLjQyLTIuNjEsMi4yNS00LjUxLDEuODNaTTI4NS4wMSwxMTEuMzNjLS45MiwxLjY4LTMuMzksMS43LTQuOTYsMi45My0uODEuNjMtNC42Nyw2LjE5LTQuNjcsMi43OCwwLTIuMzQuMzctNi40NSwyLjA0LTguOTQuOTUtMS41NiwyLjM2LTIuNTgsNC40My0yLjMuMjQuMjQuMDQuNjktLjM1LDEuMjYtLjUyLjg2LTEuNjYsMi4wOC0yLjU0LDMuMzUtLjU0LjgzLS45NSwxLjY4LS45NywyLjQ1LDIuMTItMS40Nyw0Ljc4LTMuMzQsNy40Ny0yLjQ3LS4wOS4zNy0uMjUuNjctLjQ0LjkzWk0zMDAuNDksMTEyLjg4Yy0uMy0xLjI2LTEuMDgtMy41Ni0uMzgtNC4zMS4wOS0uMjEuMjEtLjM4LjQyLS40NiwxLjM2LS41LDEuOTEsMi4wNiwyLjE0LDMuMTcuMjUsMS44NC0uMDgsNC42Mi0xLjAzLDUuOTUtLjY4LDEuMTctMS43NCwxLjU1LTMuMjItLjAyLTEuMTItMS4xOS0xLTMuMzgtMi40Ni00Ljc1LTEuMjQtMS4xNy0yLjU4LTEuNC0zLjE0LTMuMTcuMDgtLjAzLjE2LS4wNC4yNS0uMDYtLjAzLS4wNy0uMDYtLjEyLS4wOC0uMiwzLjE5LTEuMDIsNS4wOCwyLjcsNy41LDMuODRaTTI5My43OSw5Mi42YzEuMjEsMS45OS44OCwzLjk5LjU3LDYuMTgtLjA4LjU5LS42NSwyLjYyLTEuMzcsMy42NS0uNTUuOTItMS4yMSwxLjMzLTEuODQuMDUtMS4yLTIuNDMtMi4yNC0zLjk2LTQuMTYtNS45Ny0xLjM5LTEuNDQtMy41OC0uODktMy42NC0zLjA5LjA3LDAsLjE0LDAsLjIxLDAtLjAxLS4wOS0uMDQtLjE2LS4wNC0uMjUsMy40OS0uMjksNi41MSwxLjg4LDguNTMsNC41NS4zNS0xLjU4LS43Ni00Ljg0LS4wMy01LjQ0LjE4LS40OS42Ny0uNTIsMS43OC4zMlpNMjg5LjY2LDc4LjQzYy4xMi0uMzkuNDctLjQ3LDEuMjEuMDgsMS40OSwxLjExLDEuODIsNC4yLDEuODcsNS45NS4xMi44Mi0uMDMsMi43My0uNzksMy42LS4yOC40My0uNjQuNzItMS4xNC42OS0uNTktLjAzLTIuMTItMy4xNi0yLjQ5LTMuNjctMS41NS0yLjE1LTYuOTctNC4yMy02LjU3LTYuNTIuMDUsMCwuMTEuMDEuMTYsMCwwLS4wOS0uMDEtLjE3LDAtLjI2LDMuMjYtLjIxLDUuOTgsMi43LDguMjksNC42OS0uMi0xLjIyLTEuMi00LjEzLS41NC00LjU3Wk0yODUuMTgsNjMuMDJjLjgzLDIuMTYsMS45Nyw0LjU3LDEuNDksNi45NC0uMTEuNTQtLjI2Ljg4LS40NCwxLjA5LS45NCwxLjgyLTMuMDQtMS44My00LjE2LTIuNzItMS4wOC0uODYtNS45Ny0yLjYyLTQuODMtMy43LjA2LS4yNC4zNC0uNDYuOTMtLjY0LDEuNjYtLjUsNC41NywxLjQ4LDUuODcsMi42Mi0uMzQtMS44OS0yLjI4LTMuMzMtMS4wNC00Ljk5LDAsMCwuMDIuMDEuMDMuMDEuMDUtLjA5LjA3LS4xOC4xNC0uMjcuODIuMzMsMS41NS44OCwyLjAxLDEuNjVaTTI3My43Miw1MC44NmMuMTgtLjYxLDEuNDctLjYxLDIuMTYtLjY0LDIuMTItLjA4LDMuNzEuODgsNS42NSwxLjQ3LS42My0xLjQ2LTMuNTItNC4wMi0yLjYtNC44LjA1LS4yMi4yNC0uMzkuNjMtLjQ1LDEuOTktLjM0LDMuODIsMy4wOSw0LjM3LDQuNDIuMzcsMi4xOC4yNCwzLjM2LS4yLDMuOTItLjk4LDIuMDQtNC42Mi0xLjEzLTcuNjQtMi40My0uOTgtLjQzLTEuNjQuNjgtMi4zOS0uNTYtLjI3LS40NS0uMi0uNzMuMDItLjkyWk0yNjUuOTUsNzkuODVjLjAyLS41NC45OS0uNDIsMi45NS43LDEuOTUsMS4xMiwzLjc4LDIuNjEsNC45MSw0LjU4Ljk1LTIuNjctMS4yMi00LjM3LS44Ni02LjcxLjAzLS4xNy4wOS0uMjUuMTctLjI3LjI5LTEuNTgsMy4zNyw0LjI0LDMuMTMsNi4zLS4xNS45MS0uMjIsMy45Mi0xLjAzLDQuOTgtLjQuNzYtMS4wMy45OC0yLjAzLS4xMy0yLjEtMi4zMi0zLjA4LTQuNTMtNS41LTYuNy0xLjY5LTEuNTItMi4yNC0yLjU0LTEuNzUtMi43NlpNMjU5LjgxLDEwNy4zNGMzLjA2LTIuMjcsNi4xMiwyLjkxLDcuNDcsNS4xLjQzLDEuMjcsMS41Nyw0LjM2LjU4LDUuNjYtLjAzLjA0LS4wNy4wOC0uMS4xMi0uMDMuMDQtLjA0LjEtLjA3LjE0LTEuNzUsMi4zLTIuMzQtLjUxLTMuNDEtMS4zNy0yLjg2LTIuMjktNC42NS0zLjE0LTguMzgtMy41MS0uMDQtLjU1LjA5LS45NC4zMy0xLjIzLjk2LTEuOTgsNi4wNi0uMDMsOC4wNC44NC0uODktMi41OC0zLjA4LTMuNDQtNC42My01LjUuMDgtLjA2LjE3LS4xLjI1LS4xNS0uMDMtLjA0LS4wNi0uMDctLjA5LS4xWk0yNTAuMTIsNzIuMjNjLjk5LTEuNTYsMi40LTIuNzgsNC4wMy0yLjc3LS4xNy42My0uNDcsMS4xNi0uODMsMS42NS0uNjMuOTYtMS40OCwxLjc2LTIuMTIsMi43NC0uMy41LS41MywxLjA1LS42NSwxLjcsMi41OS0uNjgsNC43Ni0yLjQ4LDcuNjYtMi40OCwxLjE2LDAsMS4zMS4yNi45NC42NC0uMjMuODgtNS42MiwzLTUuOTYsMy4zMS01LjY5LDUuMTYtNS42Ni0xLjAyLTMuMDgtNC44Wk0yNDUuMTUsOTQuOThjLjM5LTEuMTEsMS0yLjQ3LDEuOC0zLjcsMS4xNy0xLjg3LDIuOC0zLjQ4LDQuODQtMy40N3YxLjI0Yy0uMDYuMDYtLjExLjExLS4xNy4xN3YuMDhjLTEuMjUsMS4zLTIuNDYsMi41LTMuMzgsMy45Ni0uMy41LS41NiwxLjAzLS43OCwxLjYxLDEuODYtLjg0LDMuNjctMS42MSw1LjY2LTIuMDYuOTktLjIyLDQuMTIuNDUsMy4yMiwxLjIxLS4wMS4xNi0uMTkuMzMtLjYuNTEtMi44MywxLjE4LTUuMDIuNzQtNy4zNSwzLjI1LS45NCwxLjAyLTIuNDEsNC4wNy0zLjc5LDIuMi0uNzItLjk4LjEzLTMuODEuNTUtNVpNMjQ0Ljg1LDExMC45NmMtLjA5LjA1LS4xNi4xLS4yNC4xNS4wMi4wNC4wNS4wNi4wNy4xLTEuNDMuOC0yLjQ1LDEuNzctMy4yNSwyLjkxLS43NCwxLjEzLTEuMjksMi40MS0xLjc5LDMuODgsMi4yLS42OSw3LjAxLTMuNjgsOC4yOC0uOC0uMDkuMDMtLjE4LjA2LS4yNi4wOS4wMy4wNi4wNy4xLjEuMTctMi4zOC44Mi00LjcxLDEuMy02Ljc1LDIuODktMi4wNCwxLjU4LTIuOTMsMy45OS0zLjcxLjI5LS4zMi0xLjUyLDEuMDctNC44MiwyLjc3LTcuMjYsMS43My0yLjU4LDMuODMtNC4zNCw0Ljc4LTIuNFpNMjM2LjI0LDczLjYxYzEuNTYtMi4zOCwzLjM2LTMuOTEsNC41Mi0yLjY5LS41LDEuNDEtMS4yOCwyLjY1LTIuMDksMy44OS0uMi4zMS0uNC42MS0uNi45Mi0xLDEuNTQtMS45NSwzLjEzLTIuMzgsNS4wOC45Ny0uMzUsNi44My0zLjExLDYuNjMtLjgsMCwuMDUtLjA3LjEzLS4xNy4yMiwwLC4wMSwwLC4wMiwwLC4wMy0uMDUuNTQtNS41MywzLjQ3LTYuNTgsMy44LTQuNDMsMS4zOS0yLjI2LTYuMTMuNjctMTAuNDRaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTcyLjc2LDU1LjJjNC4xMy0uMjIsMTQuNi0uMTUsMTguMDItMi42NC03LjQ5LTEuNDktMTIuOTctMy45Ny0xOC4wMi05Ljg4LTYuNC45LTEyLjkxLDEuOTItMTkuNDgsMi4xLTYuNTIuMTctMTMuMTMtLjg3LTE5LjYxLTEuNDIsNi4wNyw3Ljc0LDE3LjQ2LDExLjA3LDI2Ljk0LDExLjU1LDUuMjUuMjcsNi44OS41NywxMi4xNS4yOVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMjgwLjgxLDE3MC4zNGMtMS41OSwxLjEtMS45NSwzLjA1LTEuNDgsNC44NSwxLjA5LTEuNjksMy45MS0zLjA0LDEuNDgtNC44NVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMzA3LjM3LDE2MS41M2MuNDcsMS4xNi45OCwyLjU3LDEuNDIsMy45NGwyLjA0LTEuMjNjMS44LS44NywxLjA0LDIuNDksNC4xMS43NS44NC0uMjguOTYtMS4xNi4xMy0xLjIyLTEuMjEtLjExLTItLjQ3LTIuMTItMS4yLDAsMCwyLS4wMywxLjk0LS44MS0xLjgxLS43OC0zLjA5LS44Ny0zLjE1LTEuODQsMCwwLDEuNzItLjAzLDIuMy0uNTMtMS4xNi0zLjYxLTQuODguODEtNi42NiwyLjE1WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yOTMuNTEsMTY4LjQxYy0uNDUtLjk5LS4xOS0xLjI1LjE0LTEuNzksMi4yOSwxLjkxLDQuNjIsMS41Myw1LjM0Ljg3LjQ3LS40MywyLjIzLTEuMjIsMi4yMy0xLjIyLjM0LS4yNS44MS0uMjQsMS4xNC4wMy45NC45MSwyLjE2LDEuNTksMy40NiwxLjc4LDEuNDguMywxLjYzLTEuODguMzUtMi4zMS0xLjMyLS4xLTIuMy4zMy0yLjkxLS4xNywwLDAsMS41Mi0xLjI4LDIuNTYtMi0xLjMuMDMtMi4yMi0uMTktMi40Mi0uOTEuMzYuMDEsMi42My0uOCwxLjM1LTIuMzMtLjQ5LS41OC0xLjg5LjM0LTMuMDMsMS4xNi0xLjIzLjk4LTMuOTksMS45Ny01LjQyLDIuNjMtLjQ1LjI2LTEuMDMuMS0xLjI4LS4zNS0uMjYtLjQ2LTEuMjctMi4zNi0uODItMi42MywzLjEzLDEuNDIsNC4xNy0uMjYsNi40Ny0xLjgxLTYuODQtNS45Ni04LjQ4LTYuOTctMTAuODUsMi42OS0uMi41My0xLjAzLjkyLTEuMzEsMS40MS0uNjgsMS4yLDEuMTMsMi44NywxLjEzLDIuODcsMCwwLTEuMzcuNDYtMy4zLS45NSwwLDEuMDQuODYsMi4wNC41OSwyLjk4LTEuMzcuNi0xLjg2LjU2LTMuMDQtLjg0LTEuNjcsMy4xNywyLjM0LDQuNTYsNC42NCwzLjE3LjgyLS40OSwxLjU3LS43LDIuNDYtLjc3bC0uMDIuMDMsMi40NS0uMjRjLjgyLS40Mi4zMS0uODYuMS0xLjMyWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0zMDYuMjMsNzkuNjljMi4zOSwzLjgxLTIuMzksMi41MS00LjM4LDEuODgsMi42LDIuNjIsNC45OSw1LjUzLDYuOSw4LjcsMi45LDQuOCwyLjI5LDguMDMtMy41MSw1LjE1LjA4LjE5LjE2LjM5LjI0LjU5LjY5LDEuNjgsMS41NCw4Ljk3LDIuNzcsOS41OCwyLjY4LDEuMzMsNC42MiwyLjk4LDYuMjksNS40OCwxLjc5LDIuNjcsMi40LDcuMSw0Ljg2LDcuOC45NS4yNywyLjM1LS40MiwzLjYyLDAsMS4zMy40NCwxLjUsMS40NCwzLjMsMS41LDMuMS4xLDUuMzYtMi41MSw2LjMxLTUuMTEsMS45Ni01LjMxLDIuNDkuMTUsMy42NCwxLjkzLDEuMjMsMS44OSw4LjA0LDQuMTYsOC42Mi42Ni4xOC0xLjA3LTUuMjctNS43OS0yLjE5LTcsMS4zOC0uNTUsMi45NywzLjgyLDMuNjEsNC41MywxLjAxLDEuMTIsMi40OSwxLjU5LDMuOTcsMS44LDIuMDMuMjgsNy4xOC0xLjU5LDUuNzctNC4zLS4zOS0uNzYtMi4xOS01LjIyLTEuNzgtNS43OC43Ni0xLjAzLDIuNTYuMDIsMi43My45My41LDIuNTksMS42OCw1LjI2LDQuMTEsNi42MSwxLjIuNjcsMy44NiwxLjQsNS4xNS41LDItMS40LjUzLTEuOTEtLjQtMy45OC0uNS0xLjExLTIuMjgtOC4zMy45MS01LjM3LjYyLjU4LjcyLDMuNzgsMS40NCw0LjgyLjk5LDEuNDQsMi4wMSwyLjYxLDMuNTksMy4zOSwyLjA3LDEuMDEsNC4xNS40Miw2LjAzLS43OC0xLjItMS4wMS03LjI1LTcuNTEtNC43NS05LjUzLDEuMjctMS4wMyw0LjYzLDUuMjgsNS40Miw2LjcsMS43LDMuMDYsOC45NC0uMyw3LjEtMi42MS0zLjU1LTQuNDcsMS43Ni0yLjAyLDMuNzctNC41NC02LjMyLjg5LTEyLjc3LS4yMy0xOC4zLTMuNTItMS42My0uOTctNS41MS01Ljk3LTYuNzMtNi4yNS0xLjItLjI3LTcuNTIsMy40OS04LjgzLDQuMDgtMi43LDEuMjItNS4xLDMuMzEtOC4xNCw0LjE5LTEuMy4zOC0zLjczLjA0LTQuNzguNy0uNTguMzYtMS40LDIuNTEtMi4wOCwzLjEzLTQuNDgsNC4wOC0xMS4yMywzLjQ0LTE1LjY3LS40My0xLjkyLDIuNjktOC4xMyw3LjE2LTEwLjQ5LDEuOTktMS4zNS0yLjk1LDUuMTYtLjExLDYuODctMS4zNSwxLjYtMS4xNywxLjM5LTQuMjIsMy40OC00LjM1LjY1LS4wNCw0LjI4LDMuMjcsNS4zNSwzLjcxLDMuNTksMS40OCw3LjUyLjM2LDkuODYtMi44MS0yLjY1LS42Mi01LjMxLTEuNDgtNy4wNC0zLjY1LTIuNDEtMy4wMSwxLjA0LTEuNjcsMi4zNy0xLjE0LDUuNTQsMi4yMiw4LjIyLDIuMzksMTQuMDQuNDYtMy4zMS0uNTUtNi4zOS0xLjUzLTkuMDktMy42LS43NS0uNTctMy42MS0yLjUzLTEuNDItMy42NywxLjMyLS42OSwzLjE1LDIsNC4wOCwyLjUxLDUuNTcsMi45OCwxMi44MiwyLjksMTcuNzYtMS4yNS02LjE3LjY3LTEyLjEyLTEuODEtMTYuODktNS41Ny0zLjIzLTIuNTUtMi41MS0xLjY1LTUuNjkuNDYtMi40NiwxLjY0LTQuODksMS41LTcuNjcsMS4wMy00Ljc0LS44LTIuMi45OS01LjA4LDMuNzYtMS42OCwxLjYyLTUuNTYsMi4xOS03LjQ4LjY4LTIuNDgtMS45Ni0yLjI1LTYuNDQtLjEyLTMuMjksMS41MywyLjI3LDUuMDgsMi4wNiw2LjY4LS4xMiwxLjIxLTEuNjYtLjk4LTUuNzUuMzMtNi42LjcyLS40Niw0Ljc4LDIuODcsNi4xMywzLjI1LDEuOTkuNTYsNS44OC0uMDIsNy4yNS0xLjc1LDIuNDktMy4xMy0xLjc3LTIuOTMtNC4xOS0zLjkyLTEuMTYtLjQ3LTcuOTItMy4yMS0zLjM5LTQuMDUsMS43OS0uMzMsNi4zNiwyLjc5LDguNTgsMi45Nyw0Ljg5LjQsOS42MS0xLjk1LDExLjY4LTYuNDYtMi44LjQzLTUuOTQuNS04LjcxLS4xNS00LjA3LS45NS0zLjkxLTIuOTcuMzQtMi4xOSw1LjU3LDEuMDEsMTAuNzgtLjU2LDE0LjczLTQuNjEtMy4xNC41Mi03LjQyLjU4LTEwLjM0LS45MS0xLjAzLS41My00LjMtMS42NS00LjE0LTMuMTQuMTYtMS40NCwyLjgzLS4yNiwzLjU2LjE3LDUuMDksMy4wNiwxMi44NCwyLjAxLDE3LjAyLTItNCwuMDgtNy4xOC0xLjE3LTEwLjc0LTIuODMtLjg3LS40LTMuODQtMi43LTEuMi0zLDEuMjEtLjE0LDIuNDEsMS4wMiwzLjUzLDEuNDksNS42NCwyLjMzLDEyLjcyLDIuOTUsMTguMjgtLjA3LTMuOTEtMS4yMS03Ljc4LTIuMzMtMTEuMjItNC42LTEuOS0xLjI1LTEuMTUtMy40LjkxLTIuMjEsMS42NC45NSwzLjIyLDEuODksNC45NywyLjYxLDQuNDYsMS44MywxNC40MSw0LjIzLDE3LjkzLS4zNC0zLjM3LS43My01Ljc1LTMuNC04Ljg1LTQuNzEtMi42My0xLjExLjU3LTIuMDQsMi4wNS0xLjY0LDEuMTYuMzEsMi42MSwxLjg5LDMuODcsMi40Myw1LjcxLDIuNDQsMTUuMzUsNi42MywyMC4zNi41Mi0zLjgzLTEuNDctNy4zNC0zLjE2LTEwLjg0LTUuMzItLjc0LS40NS01LjY2LTMuMDctMi45Ni00LjIsMS40My0uNiwzLjcxLDEuODEsNC44MSwyLjUyLDcuMjQsNC42OSwxNi45LDYuOTYsMjQuMjEsMS4zNywxLjUzLTEuNDEsMy4wOC0yLjcyLDQuMzktNC4zNS0yLjkxLS43OS02LjA5LTEuMzQtOC44Ni0yLjU4LTMuMDgtMS4zOC0yLjk5LTQuMDQuMzgtMi40OSw1LjMxLDIuNDQsMTIuMDUsMi45MSwxNy44LDMuNDcsOS4zNC45MiwzMC44Ny0uMTIsMzQuODYtMTEuMS04LjM5LS4xMy0xNi43OC4wNi0yNS4xOC4xMy0yNy44OC4yNC01Ni41NC0yLjU0LTgzLjc1LDQuMDEtNi45NywxLjY4LTEzLjAxLDQuMzgtMTguNTIsOC45OS0yLjQ5LDIuMDgtNC4zNyw0Ljk3LTYuMDcsNy43LTEuODEsMi45Mi01LjIzLDQuNDUtOC4xOSw2LjI5LTYuMjgsMy45MS02LjUxLDguMjItOS4wOSwxMy43Ny0xLjQ2LDMuMTUtNC44Myw0LTguMTMsNC42Ni0yLjczLjU1LTcuMjQtLjA4LTkuNTMsMS4xNCwyLjk0LDIuMzMsNS43Nyw1LjI2LDcuNzYsOC40NFoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMzE2Ljg2LDE2MS40OGMuNDMsMS4xNi43NiwyLjA4Ljc2LDIuMDguMDUuMTkuMDkuMzkuMTQuNTgsMy4zLS40NiwxLjY4LTIuMDgtLjktMi42NloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTQ4LjY2LDU3LjY3Yy0zLjA3LS42NS02LjE4LTIuNzUtNy45NC01LjM1LTMuNTQuNzItNy4yOC44OC0xMC43Ni0uMjQtMS41LS40OC0zLjA3LTEuMTItNC4yNi0yLjE5LTEuODgtMS42OC0zLjY4LS40OC02LjA3LjA5LTcuNTksMS44Mi0xNS41NiwyLjQ3LTIzLjMzLDIuOTEsMTUuMjQsOC44OCwzNS43MiwxMC45OSw1Mi4zNSw0Ljc3WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yNTMuNjEsMTcwLjk5Yy0yLjU1LDEuOC4zNCwzLjI0LDEuNDMsNC45OS41Mi0xLjgzLjE5LTMuODMtMS40My00Ljk5WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yNDAuODQsMTQ4LjU0Yy0uOTUsMi41MSwxLjQ2LDIuMjMsMy4zMiwyLjQ1LjE5LS43OS40LTIuMTMuNDMtMi45Ny0xLjU0LS44Ni0zLjMtMS40NC0zLjc2LjUzWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yMTEuNjYsMTYyLjE3Yy0yLjEuNjMtNC4zOCwyLjM3LTQuNjMsNC42Ny4wMiwwLC4wNC0uMDIuMDYtLjAzLDEuMzItMS4xMywyLjgtMi4wOSw0LjU0LTIuMzcuMi0uNy4xNC0xLjU2LjA0LTIuMjdaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTI0NC43LDE0NS44OWMtLjI2LTEuNDgtMS45OC0xLjgxLTMuMDYtLjIzLjk3LjE3LDIuMDcuMzQsMy4wNi4yM1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMjE1LjQ2LDE2My45MWMuMDUtLjIuMS0uNC4xNi0uNTksMCwwLC4zNi0uOTMuODMtMi4xMS0yLjY4LjU0LTQuNCwyLjE3LS45OSwyLjdaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTIyNy40NCwxNjUuODJjLTEuMzQuNDEtMS4yMywyLjY0LjMxLDIuMzYsMS4zNS0uMTYsMi42My0uODQsMy42My0xLjc1LjM1LS4yNy44My0uMjcsMS4xOCwwLDAsMCwxLjguODQsMi4yOCwxLjI5LjczLjY4LDMuMTMsMS4xMiw1LjU1LS43OS4zMy41NS42LjgzLjExLDEuODMtLjIzLjQ2LS43Ni45MS4wOCwxLjM1LDEuNDUuNDMsMy41MS41NCw1LjA0LDEuMSwyLjM1LDEuNDcsNi41My4xMiw0Ljg3LTMuMTUtMS4yNSwxLjQtMS43NiwxLjQ0LTMuMTYuOC0uMjYtLjk2LjY1LTEuOTcuNjctMy4wMy0yLjA0LDEuNC0zLjQ0LjkxLTMuNDQuOTEsMCwwLDEuOTEtMS42OCwxLjI0LTIuOTItLjI3LS41LTEuMTMtLjkyLTEuMzItMS40Ny0yLjI0LTkuOTItMy45Ni04LjkyLTExLjE4LTIuOTYsMi4zNiwxLjYzLDMuMzksMy4zNyw2LjY3LDEuOTguNDYuMjgtLjYzLDIuMjEtLjkxLDIuNjctLjI4LjQ2LS44OC42MS0xLjM0LjM0LTEuNDctLjctNC4zLTEuNzctNS41Ni0yLjgtMS4xNS0uODctMi41OS0xLjgzLTMuMTEtMS4yNS0xLjM2LDEuNTQuOTgsMi40MiwxLjM1LDIuNDEtLjIzLjczLTEuMTguOTQtMi41My44OCwxLjA2Ljc2LDIuNiwyLjEsMi42LDIuMS0uNjQuNDktMS42NC4wMy0zLjAyLjExWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yNDUuODMsMTQxLjMxYy0uNjctMS4xOC0xLjk0LTEuOTEtMy4xLTIuNjItLjQ1Ljg4LTEuMSwzLjM5LS40Miw0LjI0LDEuMTksMS40OCwzLjgxLjI5LDMuNTEtMS42MloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTA3LjU1LDQwLjk2Yy0xLjgyLTMuMjUtNi42Ny0uNi05Ljk5LS4xMS03LjI3LDEuMDYtMTQuNDYsMS4zOS0yMS43OC43NS0uNiwxLjIyLDUuNjksNS41OSw3LjYyLDYuNDMsMy4xNCwxLjM2LDYuOTYsMS42NSwxMC4zMiwxLjkyLDcuMjcuNjEsMTQuOTktLjM5LDIyLjA4LTIuMDUtMy4zNC0xLjc1LTYuMzctMy41OC04LjI1LTYuOTRaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTM1Mi43NCw3NC4yMWMtMS45NCw0LjA2LTUuODUsNi4yOS0xMC4xMSw3LjI0Ljc3LDEuMSwxLjY4LDIuMTIsMi43LDMsNi45MSw3LjE3LDIxLjI1LDYuNDMsMjguNTcuNC04LjQxLS4zNS0xNi4xNi0zLjc1LTIxLjE1LTEwLjY0WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0zMjEuNDYsMTYyLjUxYy0uMTEuNjktLjE5LDEuNTMtLjAxLDIuMjIsMS42OS4zMSwzLjEzLDEuMzEsNC4zOSwyLjQ2LS4xOS0yLjI2LTIuMzYtNC4wMi00LjM4LTQuNjhaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTM2MC4wOSw2Ni4wNGMtMS40MSwyLjQtMy42MiwzLjgtNi4xMyw0Ljg3LDYuMjUsMTMuOTEsMjUuNjksMTMuNzcsMzUuNDUsNC4yMS0xMS4wNC42NC0yMC40LTIuNjQtMjkuMzItOS4wOFoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNNDUyLjY0LDM2LjU2Yy03LjQxLDIuNzUtMTYuNTIsMi4xOS0yNC4yNCwxLjQyLTIuOTYtLjI5LTEuNjctLjIxLTMuNjMsMS4yMS0xLjM0Ljk3LTIuNjksMi40Mi0zLjc2LDMuNjktMi4xMiwyLjUxLTYuMDUsMy4yNS05LjAyLDQuMjIsMTEuMTcsMy41MywyNS4wNywxLjQxLDM0LjY2LTUuNSwyLjE4LTEuNDgsNC4yOC0zLjAyLDUuOTktNS4wNFoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNNDMyLjkzLDUwLjI3Yy0zLjk0LDEuMzYtOC42OCwxLjEyLTEyLjguOTMtMy44Ny0uMTctMTIuNDktMy45Mi0xNS4yOC0xLjUzLTMuOTcsMy40LTguODksMi43LTEzLjYxLDIuNzctMi45Ni4wNS0zLjgyLjU4LTYuNjgsMi4wNC0xLjgxLjkzLTQuNzQsMS4yMS02Ljc3LDEuMTIsMy45NSwzLjgzLDEzLjIsNi44MiwxOC41Myw3LjQxLDEyLjI1LDIuMjYsMjkuNTYtMS40OCwzNi42Mi0xMi43NFoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMzgxLjA3LDYwLjcyYy0xLjUyLS43LTMuMTctMS41LTQuNDctMi41NS0xLjgzLTEuNDgtMi44NC0uMzgtNC45NS4zNC0xLjQuNDctMy45NS4zLTUuMTIuOTUtMS4wMy41OC0yLjEsMi43LTMuMTcsMy41My0yLjU5LDMuOTYsMTQuNDUsOS4wNCwxNy43NCw5LjM1LDcuNzcuNzMsMTUuNzEtLjY3LDIxLjQ5LTYuMy03LjY1LS4zMS0xNC41Mi0yLjEtMjEuNTItNS4zMloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMjg4LjkyLDE0MS40N2MtLjMzLDEuODYsMi4xOCwzLjA4LDMuMzYsMS42NS42Ny0uODIuMTEtMy4zLS4zMS00LjE2LTEuMy43MS0yLjM4LDEuMzctMy4wNSwyLjUxWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0zMDUuMTksMTY5Ljg5Yy42NiwxLjc2LDEuNzUsMy4yNywxLjg5LDUuMiwxLjU5LTEuODYsMS42OS02Ljk5LTEuODktNS4yWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yOTYuNzksMTUxLjM5cy4wMiwwLC4wMy0uMDFjMS4yMy0uNiwyLjI1LTEuNTYsMi44NS0yLjguNC0uODMuODEtMS42OSwxLjI3LTIuMjUsMS4zNS0xLjY3LDIuODItMi40NCw0LjE0LS4xNy45Mi0zLjI5LDIuNDctNS42NCwxLjQxLTkuMDEtMS45NiwxLjQ1LTMuMjUsNC45OC01LjU4LDUuNjItMS44LjQ5LTMuMTQtMy43Ny00Ljc0LTQuOTQtLjI4LS4yMS0uODctLjE4LTEuNjEuMDEuNDgsMy42NS40NCw4LjkxLDEuNzQsMTIuMjMuMTcuNDguMzMuOTEuNDksMS4zMloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMjg5Ljk3LDE0OC4wNmMuMDEuODIuMTksMi4xNC4zNSwyLjkxLDEuODEtLjE4LDQuMTIuMTQsMy4yNi0yLjMzLS40LTEuOTMtMi4xMS0xLjM5LTMuNjEtLjU4WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0yOTAuNjcsMTUzLjE5YzEuMzkuMjksMi43OC40Myw0LjE0LjA3LTEuMTctMS40Mi0yLjY4LTEuMTItNC4xNC0uMDdaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTMxNi4xLDE3Mi4yNWMuNi0xLjc1LDEuNTItOC41Ni0xLjcyLTUuMTgsMS4xMiwxLjcyLDEuNTksMy4xMiwxLjcyLDUuMThaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTE1OC4yLDg5LjA1Yy0xLjQ4LS43My0zLjAxLTEuNTEtNC4zMi0yLjUzLS44MS0uNjMtMS44Ni0yLjU5LTIuNjEtMi45OS0yLjktMS41NC02LjQyLjU1LTkuMjkuOTMtMTAuNDMsMi44NC0yMC42MywzLjYyLTMxLjI3LDUuMDYsMTUuMjgsOC4yNywzMS45OCw3Ljk5LDQ3LjQ4LS40N1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTY4LjA1LDkzLjQ5Yy0xLjA5LS43OC0yLjA4LTEuNy0yLjk0LTIuNzMtNC42NS0uNjMtMTAuNDgsMi42OS0xNC44LDQuMjQtNC4yNywxLjU0LTguNTEsMi40My0xMi45OCwzLjE1LDkuMTksMy4yNiwyMi45NiwxLjc2LDMwLjcxLTQuNjZaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTE0Mi40Myw4MS41N2MtMi44Ni0uOTUtNC44OS0zLjA5LTYuOTEtNS4yMS0uODItLjg2LTIuMjUtMy4zOS0zLjIxLTMuMzktMS4zNCwwLTIuNzMuNjMtNC4wNS45Mi02LjIyLDEuMzQtMTIuODYsMS4yMS0xOS4yLDEuNi0xMi43NC43OC0yMi43Mi0uMTktMzUtMy42Nyw1Ljc0LDUuNDgsMTEuOTgsOS43OSwxOS40NSwxMi41NSwxNC44Miw1LjIsMzMuMTQsMS45Myw0OC45Mi0yLjhaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTI4OS45MSwxNDUuOTdjLjk1LjEzLDIuMDItLjAyLDIuOTUtLjE3LTEuMDEtMS41Ny0yLjY3LTEuMjctMi45NS4xN1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTI3LjcsNzAuOTFjLTIuMTEtMS4xMy00Ljg0LTMuOTQtNS43OC02LjEyLTEuMDQtMi40LTUuODEtMi4xOC04LjExLTIuNDItNi45My0uNzItMTMuMjctNC44Ny0xOS43My03LjAxLTIuNDgtLjgzLTguMDgsMS4xOC0xMC43OSwxLjQ5LTMuNDguMzktNy4wMi42OC0xMC41Mi44Mi03LjA3LjI5LTE0LjA3LS4zMi0yMS4wNy0xLjI3LDIuMzQsMi41Myw1LjQ2LDUuMTcsOC41OCw2LjYxLDEwLjc4LDUuNDIsMjIuNTksOS43OCwzNC43NCwxMC4yMiwxMC4xLjM3LDIzLjA5LDEuMDYsMzIuNjgtMi4zMloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMzk2LjU5LDk3LjIzYy0zLjk2LS4yOS03LjYtMS42Ni0xMS4yMy0zLjE4LTMuNjQtMS43NC02LjkzLTMuOTEtMTAuMzctNS45OS0uNzItLjQ0LTcuNDYsMi44LTguNywzLjUxLDMuOTEsOS43OCwyMy4wMSwxMi41NSwzMC4zLDUuNjdaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTQxOC44NSw3NC44Yy02LjEzLS4xMi0xMi4zMy0xLjk4LTE4LjQyLTIuMTktNS40OS0uMTktMTAuMDksNC43OC0xMy45NCw4LjYzLDMuMTksMS4xOSw2LjM4LDIuNDQsOS43NCwzLjIzLDIxLjMzLDQuODcsNDguMDItLjE2LDYzLjc5LTE1Ljk0LTEzLjM4LDQuOTYtMjYuOTUsNi41NS00MS4xNyw2LjI4WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik0zOTguNSw4Ny4xNWMtNi4zNS0xLjE1LTEzLjk0LTYuMTYtMTkuOC0yLjY5LTQuNjEsMi41Niw1LjQzLDYuNSw3Ljc0LDcuMzcsNC40NywxLjY4LDguNzgsMi44LDEzLjUyLDMuMzEsNy42LjgxLDE4LjI3LTEuMzksMjMuMzQtNy41NS04LjM5LDEuMDUtMTYuNDYsMS4wNy0yNC44LS40NFoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNNDQ3LjE3LDU0LjU1Yy0yLjcyLS4zNC01LjQ1LS43Ni04LjA4LTEuNTMtMy40Ny0xLjAzLTMuODktLjk4LTYuMTQsMS44MS0yLjk0LDMuNjYtNy45Miw2LjQyLTEyLjE5LDguMi0zLjQ1Ljg4LTcuMTksMi45LTEwLjg4LDIuNS0zLjA3LS4zMy01LjM0LDMuMDMtNy42NCw0LjYsNi44NC4xMywxMy42NSwyLjE3LDIwLjU5LDIuMTcsNy43MiwwLDE1LjIyLS43MSwyMi44MS0yLjExLDEyLjE3LTIuMjUsMjguNzctOC4yNiwzNS45LTE4Ljk5LTExLjE5LDMuNi0yMi42OCw0LjgyLTM0LjM3LDMuMzZaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTQ4NS41MywyNC41OGMtMy43My0uMTEtMTQuOTctLjAzLTE0Ljk3LS4wMy0xLjUuODItMi44NywzLjYxLTQuMjksNC44Ni0yLjAzLDEuOC00LjMyLDMuMjctNi41Nyw0Ljc2LDE2LjI2LDQuMDUsNDYuMDEsNC44Niw1Ny41My05LjkxLDAsMC0yMS4zNy42MS0zMS43LjMyWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik00NjMuNDcsMzcuNzFjLTIuMjgtLjM4LTUuNjMtMi4wNS03LjM5LS40NS0xLjY3LDEuNTItMy4zMSwzLjI4LTUuMTcsNC41Ni00LjQ2LDMuMDQtOC45Nyw1LjMtMTMuODYsNy41OCwxNy4xNSw0Ljk1LDQxLjc2LDUuNjYsNTUuNjMtNy44MSwxLjEtMS4wNSwyLjEyLTIuMTgsMy4xNC0zLjMxLTExLjMzLDEuMDctMjEuMDQsMS4zLTMyLjM1LS41N1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy02IiBkPSJNMzY0LjAzLDMxNC4yNWMzLjgyLTI3LjcxLDEuMy01MC4wOC0xLjQ5LTYzLjk3LS4wOC0uNDItLjM0LS43OC0uNy0uOTktLjM2LS4yMi0uOC0uMjctMS4yMS0uMTUtMzUuMzcsMTAuODEtNjcuNDQsMTYuMy05NS4zMywxNi4zLTM4LjgyLDAtNzYuMzgtMTAuMTgtOTUuMzEtMTYuMjQtLjQxLS4xMy0uODUtLjA4LTEuMjIuMTQtLjM3LjIyLS42My41OC0uNzEsMS0yLjc4LDEzLjg4LTUuMywzNi4yNC0xLjQ4LDYzLjkyLDguMjgsNjAuMDYsNDEuMTcsMTE1LjU5LDk3LjczLDE2NS4wNi4yOC4yNS42My4zNy45OS4zN3MuNy0uMTIuOTktLjM3YzU2LjU3LTQ5LjQ3LDg5LjQ1LTEwNSw5Ny43My0xNjUuMDZaTTE2OS41NiwzMTMuODRjLTMuNjEtMjYuMTktMS40Ny00Ny41MywxLjEzLTYxLjI3LDE5LjU3LDYuMTYsNTYuNDcsMTUuODgsOTQuNjIsMTUuODgsMTcuODYsMCwzNy40MS0yLjIzLDU4LjQxLTYuNjRsLTM1LjQ4LDM1LjQ4Yy02LjAzLTIuMy0xOC40OS0zLjYtMjIuNTMtMy42LTQuNzcsMC05LjY0LjU5LTEyLjM3LDEuMDktMS44NC4zNC0zLjYyLjg1LTUuMzQsMS41MWwuMDYtLjA2LTExLjE2LDQuNDdjLTE1LjA3LDYuMDMtMjguNzYsMjQuMDktMzEuMTgsNDEuMTItLjEzLjg5LS42Nyw2LjAyLTEuMDQsOS40Ny0uMywyLjg2LS4zOSw1LjczLS4xOSw4LjYuMzMsNC42NCwxLjI4LDEwLjUxLDMuNzIsMTUuODlsLjQ4LDEuMDUtMTMuNjcsMTMuNjdjLTEzLjI4LTI0LjU5LTIxLjgxLTUwLjE5LTI1LjQ2LTc2LjY3Wk0yNjAuODUsMzI0LjY3bC0zMC43NiwzMC43NmMtNC4zMi0xNS4zMi0zLjU5LTMzLjY3LDYuMTctNDYuOCw0LjUxLTYuMDYsMTAuNjItMTAuMjUsMTguMDgtMTEuNjIsNS4xNS0uOTUsMTYuMzktMS45MywyMS4zLjMxLTEwLjk0LDMuNi0xNy4wNiwxNS4xMS0xNC44LDI3LjM1Wk0yMTcuMzksMzY0LjE4Yy0uMTUtLjEtLjMtLjItLjQ0LS4zMS02LjY2LTUuNTItOS41Ny0xMy4xOC04LjM1LTIxLjc2LDIuMjEtMTUuNTksMTQuOTEtMzMuMzUsMjkuNzUtMzkuMy0xMy40NCwxMi44LTE1Ljk5LDM3LjQ3LTkuOTMsNTQuM2wtOC41OSw4LjU5LTIuNDMtMS41MlpNMjE4LjMxLDM2Ny4yMWwtNy40NSw3LjQ1Yy0yLjcxLTYuMDYtMy43Mi0xMy41OS0zLjYxLTIwLjE3LDIuMDgsNC44NCw2LjIxLDEwLjM3LDExLjA2LDEyLjcyWk0yODUuOTYsMjk5LjU2bC0yMy4yMiwyMy4yMmMtLjc4LTE0LjA2LDcuNC0yNi4yNywyMy4yMi0yMy4yMlpNMTk2LjE1LDM5Mi42bDEzMS42Ni0xMzEuNjZjMTAuMzYtMi4yOSwyMS4wNy01LjEsMzIuMS04LjQ0LDEuNDgsNy44MiwyLjgxLDE4LjExLDMuMDIsMzAuMzVsLTE0NC4wMywxNDQuMjljLTguNjgtMTEuMjctMTYuMjctMjIuNzktMjIuNzYtMzQuNTRaTTI1NC4wMywzOTguOTZjMTAuMTgtLjY1LDE5LjIzLTQuMjUsMjUuMzQtMTMuMzQsMS4xNSw5LjAzLjczLDIyLjY5LTkuNzUsMjUuOTUtMTAuMzUsMy4yMi0xOC42OC0uNzYtMjguNDEtMy41M2w4LjA2LTguMDhjMS4wNy0uNjgsMi4xOS0uODMsNC43Ni0xWk0yNTIuNDEsMzk2LjgxbDIzLjQ0LTIzLjQ5YzQuMDcsOC42Ljk5LDE0Ljg2LTcuMzIsMTkuNTEtNC44NywyLjcyLTEwLjU3LDMuOTQtMTYuMTMsMy45OFpNMjc3LjU1LDM3MS42MmwxNi43Ni0xNi43OWM4LjE5LDExLjk5LDE1LDI3LjE5LDguMTUsNDEuNDQtNC40MSw5LjE3LTE5LjM5LDE1LjgyLTI5LjU4LDE2LjE3LDEyLjU2LTYuMzksMTAuNjktMjkuOTgsNC42Ny00MC44MlpNMjk1LjkzLDM1My4yMmwxMy42OC0xMy43MWMuMjQuMi42NS41OCwxLjMxLDEuMjgsMy41MywzLjczLDUuOTksOC40NCw3Ljk0LDEzLjE0LDMuOTEsOS40MSwzLjEsMTguMTItMS40MSwyNy4xMy0yLjM3LDQuNzQtNi40Niw5LjgyLTEyLjMzLDE0LjU2LDUuOTEtMTMuNjItLjIxLTMxLjUyLTkuMi00Mi40MVpNMzExLjE2LDMzNy45Nmw3LjYtNy42MWM0LjI4LDcuODIsNy4xMSwyMy4xOCw0LjU2LDMxLjY1LTEuMDItOC43LTUuOTItMTcuODctMTIuMTUtMjQuMDRaTTI2NS4zLDQ3Ni4xOGMtMTcuMjYtMTUuMTktMzIuMjYtMzAuOTQtNDQuOTktNDcuMjJsMTkuMDItMTkuMDYsMS4wMy4yOWMxLjc0LjQ5LDMuNDIsMS4wMiw1LjA5LDEuNTUsNS40NSwxLjcyLDEwLjYsMy4zNCwxNi4zMSwzLjM0LjMsMCwuNTktLjAyLjg5LS4wM2wtLjA5LjA1LDEwLjM5LS4zNWM5LjY2LS4zMiwyMi43NC01LjgzLDI5LjEzLTEzLjY5bDQuNDktMy42M2M1LjgtNC42OSwxMC4yNy05Ljk4LDEyLjk0LTE1LjMzLDIuMTEtNC4yMywzLjQxLTguMzcsMy45LTEyLjQ3bDIuMS02Ljk3YzIuOC05LjI5LS4yNi0yNS40Mi00Ljg1LTMzLjY0bC0uMjEtLjM4LDQyLjUxLTQyLjU4YzAsOC40NS0uNTMsMTcuNzYtMS45MSwyNy43OC04LjEzLDU4Ljk3LTQwLjM1LDExMy41OS05NS43NSwxNjIuMzVaTTI3Ni4yNSw4NC40NmMtLjE1LjkxLS4yMiwzLjkyLTEuMDMsNC45OC0uNC43Ni0xLjAzLjk4LTIuMDMtLjEzLTIuMS0yLjMyLTMuMDgtNC41My01LjUtNi43LTEuNjktMS41Mi0yLjI0LTIuNTQtMS43NS0yLjc2LjAyLS41NC45OS0uNDIsMi45NS43LDEuOTUsMS4xMiwzLjc4LDIuNjEsNC45MSw0LjU4Ljk1LTIuNjctMS4yMi00LjM3LS44Ni02LjcxLjAzLS4xNy4wOS0uMjUuMTctLjI3LjI5LTEuNTgsMy4zNyw0LjI0LDMuMTMsNi4zWk0yNjcuMjgsMTEyLjQ0Yy40MywxLjI3LDEuNTcsNC4zNi41OCw1LjY2LS4wMy4wNC0uMDcuMDgtLjEuMTItLjAzLjA0LS4wNC4xLS4wNy4xNC0xLjc1LDIuMy0yLjM0LS41MS0zLjQxLTEuMzctMi44Ni0yLjI5LTQuNjUtMy4xNC04LjM4LTMuNTEtLjA0LS41NS4wOS0uOTQuMzMtMS4yMy45Ni0xLjk4LDYuMDYtLjAzLDguMDQuODQtLjg5LTIuNTgtMy4wOC0zLjQ0LTQuNjMtNS41LjA4LS4wNi4xNy0uMS4yNS0uMTUtLjAzLS4wNC0uMDYtLjA3LS4wOS0uMSwzLjA2LTIuMjcsNi4xMiwyLjkxLDcuNDcsNS4xWk0yNTAuMTIsNzIuMjNjLjk5LTEuNTYsMi40LTIuNzgsNC4wMy0yLjc3LS4xNy42My0uNDcsMS4xNi0uODMsMS42NS0uNjMuOTYtMS40OCwxLjc2LTIuMTIsMi43NC0uMy41LS41MywxLjA1LS42NSwxLjcsMi41OS0uNjgsNC43Ni0yLjQ4LDcuNjYtMi40OCwxLjE2LDAsMS4zMS4yNi45NC42NC0uMjMuODgtNS42MiwzLTUuOTYsMy4zMS01LjY5LDUuMTYtNS42Ni0xLjAyLTMuMDgtNC44Wk0yMzUuNTgsODQuMDVjLTQuNDMsMS4zOS0yLjI2LTYuMTMuNjctMTAuNDQsMS41Ni0yLjM4LDMuMzYtMy45MSw0LjUyLTIuNjktLjUsMS40MS0xLjI4LDIuNjUtMi4wOSwzLjg5LS4yLjMxLS40LjYxLS42LjkyLTEsMS41NC0xLjk1LDMuMTMtMi4zOCw1LjA4Ljk3LS4zNSw2LjgzLTMuMTEsNi42My0uOCwwLC4wNS0uMDcuMTMtLjE3LjIyLDAsLjAxLDAsLjAyLDAsLjAzLS4wNS41NC01LjUzLDMuNDctNi41OCwzLjhaTTI3My43LDUxLjc4Yy0uMjctLjQ1LS4yLS43My4wMi0uOTIuMTgtLjYxLDEuNDctLjYxLDIuMTYtLjY0LDIuMTItLjA4LDMuNzEuODgsNS42NSwxLjQ3LS42My0xLjQ2LTMuNTItNC4wMi0yLjYtNC44LjA1LS4yMi4yNC0uMzkuNjMtLjQ1LDEuOTktLjM0LDMuODIsMy4wOSw0LjM3LDQuNDIuMzcsMi4xOC4yNCwzLjM2LS4yLDMuOTItLjk4LDIuMDQtNC42Mi0xLjEzLTcuNjQtMi40My0uOTgtLjQzLTEuNjQuNjgtMi4zOS0uNTZaTTI1NS43NCw5NC41M2MtMi44MywxLjE4LTUuMDIuNzQtNy4zNSwzLjI1LS45NCwxLjAyLTIuNDEsNC4wNy0zLjc5LDIuMi0uNzItLjk4LjEzLTMuODEuNTUtNSwuMzktMS4xMSwxLTIuNDcsMS44LTMuNywxLjE3LTEuODcsMi44LTMuNDgsNC44NC0zLjQ3djEuMjRjLS4wNi4wNi0uMTEuMTEtLjE3LjE3di4wOGMtMS4yNSwxLjMtMi40NiwyLjUtMy4zOCwzLjk2LS4zLjUtLjU2LDEuMDMtLjc4LDEuNjEsMS44Ni0uODQsMy42Ny0xLjYxLDUuNjYtMi4wNi45OS0uMjIsNC4xMi40NSwzLjIyLDEuMjEtLjAxLjE2LS4xOS4zMy0uNi41MVpNMjQ3LjkzLDExNy4xOWMtLjA5LjAzLS4xOC4wNi0uMjYuMDkuMDMuMDYuMDcuMS4xLjE3LTIuMzguODItNC43MSwxLjMtNi43NSwyLjg5LTIuMDQsMS41OC0yLjkzLDMuOTktMy43MS4yOS0uMzItMS41MiwxLjA3LTQuODIsMi43Ny03LjI2LDEuNzMtMi41OCwzLjgzLTQuMzQsNC43OC0yLjQtLjA5LjA1LS4xNi4xLS4yNC4xNS4wMi4wNC4wNS4wNi4wNy4xLTEuNDMuOC0yLjQ1LDEuNzctMy4yNSwyLjkxLS43NCwxLjEzLTEuMjksMi40MS0xLjc5LDMuODgsMi4yLS42OSw3LjAxLTMuNjgsOC4yOC0uOFpNMjM3LjEsMTUuMTljLTEuODItLjYyLTcuMDgtMS4zMS03LjI4LDEuMy0uMTcsMi4yNSwxLjk5LDYuNTEsNC4yNSw2LjY5LjMzLTIuNDYtMS41NC00LjI1LTIuNzMtNi4yMywzLjE1LTEuNTksMy4xMiwyLjYyLDQuNjcsNC4wNywxLjQxLDEuMzMsNC4xLDEuNTksNS45MSwxLjQ5LDIuODgtLjE2LDQuMTctLjMxLDcuMDUuMzQsMS45LjQyLDQuMjYuNTksNC41MS0xLjgzLTYuMTEuOTMtMTAuOTYtMy45OS0xNi4zNy01LjgzWk0yMzYuMDEsMTcuMjljMS4xMi0uMDYuOTEuNTIsMS40NCwxLjI4LDEuMSwxLjQ4LDMuMDIsMS40Nyw0LjY3Ljg4LS4wMSwzLjUyLTUuODMuNy02LjExLTIuMTZaTTI4My4xNiw2MS4zN2MuODIuMzMsMS41NS44OCwyLjAxLDEuNjUuODMsMi4xNiwxLjk3LDQuNTcsMS40OSw2Ljk0LS4xMS41NC0uMjYuODgtLjQ0LDEuMDktLjk0LDEuODItMy4wNC0xLjgzLTQuMTYtMi43Mi0xLjA4LS44Ni01Ljk3LTIuNjItNC44My0zLjcuMDYtLjI0LjM0LS40Ni45My0uNjQsMS42Ni0uNSw0LjU3LDEuNDgsNS44NywyLjYyLS4zNC0xLjg5LTIuMjgtMy4zMy0xLjA0LTQuOTksMCwwLC4wMi4wMS4wMy4wMS4wNS0uMDkuMDctLjE4LjE0LS4yN1pNNTE5LjMxLDIyYy03LjcuMDUtMjkuMzEuMTktMzUuMS4xNS0xNC40MS0uMTItMjguNzkuMjQtNDMuMi4yNC0xNS4xNSwwLTMwLjM1LS4zOS00NS41LDAtMTUuMDEuMzktMjkuMzQuNTQtNDMuNjEsNS44My02LjYxLDIuNDUtMTIuNzQsNC45Ni0xNy4yOSwxMC42OS0yLjE0LDIuNy0zLjk0LDYuMTQtNi41Nyw4LjA5LTIuNDYsMS44My01LjIzLDIuODEtNy41Myw1LjA4LTIuNTQsMi41LTQuMjksNS4zLTUuNDUsOC42NS0uOTksMi44My0xLjIyLDUuMzItNC41Miw2LjQ2LTQuMDQsMS40LTUuMjcsMS4zNS04LjAxLTEuNzMtMi4yNS0yLjUzLTQuNDEtNC45LTcuMTEtNi45OCwxLjYxLTEsNi45NiwxLjkzLDUuNDktMS42Ny0xLjk5LTQuOS01LjQyLTcuNDItOC44LTExLjI5LDEuNTctLjYyLDUuMDguOCw0LjcxLTEuNjktLjMzLTIuMjQtMi4yOC00LjE1LTMuODItNS42OC00LjYyLTQuNTctMTAuMjMtNC4xNC0xNS42Mi03LjAyLDEuNDEtMS42MywzLjc3LTEuNjUsNS44LTEuNDctLjMzLTMuNDEtNy40MS00LjE1LTkuOTgtNS4zNSwyLjA5LTEuMzYsNy41My0uMzksNC4zLTMuMzctMi4wMy0xLjg3LTYuMzktMS45Ny04LjkzLTIuNzQuNDktLjUyLDMuMzgtMy4zNywyLjU5LTQuMzEtLjc4LS45NC0zLjA0LjY2LTQuMDUuNzEtNC4wOC4yLTcuODMtLjMyLTExLjYyLTEuOS01Ljg2LTIuNDMtMTEuMDUtNS43OC0xOC4zMS03LjA3LTQuNjctLjgzLTguMzUsMi4zNi05LjkyLDEuMzctMi42OS0xLjY5LTUuODEtMS45Mi04LjkxLTEuOTItMy44LDAtNy43MywxLjA0LTEwLjY2LDMuNDctMS41NSwxLjI5LTQuNTYsNS45My0zLjYxLDguMTcsMS4xMSwyLjYzLDUuNDgtLjc5LDgtMS40NywzLjA5LS44NCw2Ljc4LS44NCw5LjM0LDEuNDcsMy4zMywzLDEuNjYsNy44Ni0yLjk4LDUuNzctMS4yNi0uNTctNC40OS0zLjc5LTUuNjEtMy4yMS0xLjk3LDEuMDEuMDYsNS43NiwxLjA0LDcuMDYsMy40Niw0LjY2LDEwLjE0LDQuNTEsMTMuNzQsOC45MiwxLjU3LDEuOTMuOTEsNi43OSwyLjYzLDcuNjcsMS4wOC41Niw0LjIxLS45NSw1LjQ4LS45NC0xLjAxLDMuNzYtNS42MSw2Ljg0LjE1LDcuNSwyLjMzLjI3LDQuMjItLjY0LDQuNiwxLjY5LjE5LDEuMTktMi4wMiwzLjg1LTIuNjQsNC43MS0xLjcyLDIuMzUtNy4xMiw0LjI5LTEuNjYsNi4xOS45OC4zNCw1Ljg0LS43Myw0Ljk4Ljg5LTEuMDksMi4wNy0yLjI1LDMuNzItNC4wOSw1LjIyLTkuNjYsNy45LTE2LjQtNC45LTIxLjE5LTExLjk2LTMuMjEtNC43NC03LjQzLTQuMTEtMTEuNDctNi44OS0zLjI1LTIuMjQtNC4zNy03LjIyLTcuMTMtMTAuMTEtMTAuNDgtMTAuOTgtMjMuODYtMTMuMTMtMzguMjgtMTQuNDctMTQuNTUtMS4zNi0yOS4xMy0yLjM0LTQzLjc1LTIuMjMtMzAuNTguMjUtNjEuMjUtLjItOTEuODUtLjItMy40NiwwLTE2Ljc3LS40Ni0xNy44My4yMi0zLjc4LDIuNDUsMTEuMTMsMTcuNjEsMjQuMTIsMTkuNjguODksMS42Nyw0LjQ2LDUuMTUsNi4wNiw2LjU0LDIuODMsMi40Niw2LjU3LDMuOCw5Ljk0LDUuMzIsMi4zLDEuMDQsMi44MiwyLjYsNC43Myw0LjI3LDUuMzIsNC42OCw5LjQ2LDcuNjQsMTYuODMsMTAuMjksMy41MSwzLjUxLDcuMzQsNy44OSwxMi4wNiwxMC44OCw1Ljc5LDMuNjYsMTEuODQsNy4wMSwxOC41Nyw4LjUzLDQuNzksMS4yMiw2LjcsMS40NCw5LjUzLDIuMTQsMi42NSwyLjA5LDUuNDksMy42MSw4LjY2LDQuNzYsNi42MSwyLjQxLDEzLjU0LDMuMTYsMjAuMiw1LjI2LDMuMzgsMS4wNiwyLjUzLDIuNzYsNC44NSw1LjA4LDEuNzcsMS43Nyw0LjIzLDEuMzgsNS43NiwyLjk0LDEuNzIsMS43NSwxLjQyLDQuMDQsNC4xNiw1LjUsMi4zMSwxLjI0LDQuNzUuMzksNi43NCwxLjg2LDIuNjYsMS45Nyw0LjcxLjEsNy4yNS41NywyLjQzLjQ1LDMuOTEsMi40OCw2LjkzLDIuMjcsMy42Mi0uMjYsMy41Ni0uNTUsNy42MS42NCwxLjkuNTYsMy44Ny4yNyw1Ljc0LS4zOCwyLjAxLS42OSwyLjk5LDIuODEsNS42LDIuODEsMy4wNSwwLDUuMjYtMS43NSw3LjU3LTMuNTEuODYtLjY1LDEuMzUtMy41MSwyLjQ2LTEuNjcuNiwxLDEuMDUsMS41NywxLjk5LDIuMjgsMi4yNywxLjcyLDUuMDgsMS4xMSw3LjU5LjQzLDEuNDYtLjM5LDQuMTMtMy41OCw1LjIyLTMuMiwyLjc4Ljk3LDUuMjcuODksOC4zMS44OS0uNjcsMi44OC0zLjgxLDEyLjY1LDIuMDcsNy4wNC40MywyLjg0LTEuNzYsNS45NS0uOTMsOC43NC42NiwyLjIxLDMuOTcsMi41MSwzLjk3LDIuNDksMCwxLjU4LS4xNCw3LjEuNjgsMTAuNjMuODQsMy42LDEuNzcsNS4wMyw0LjU1LDEuMDQuMzEsMS4xMS42NCwyLjA3LDEuMDEsMi45NS0xMi42OSwyLjIxLTI0LjkyLDUuNzctMzYuNTMsMTAuNTYtMi4zNy0uNjQtNC43Ni0xLjI3LTcuMTMtMS44Ny00LjMyLTEuMDgtOC4wMS0xLjU4LTExLjYyLTEuNTgtNC4xMiwwLTguMjkuNjctMTMuMTQsMi4xMS0xNi4yOSw0LjgzLTUwLjU5LDE3LjQzLTk3LjM0LDQ3LjU2bC03LjQxLDQuNzgsOC43OS43MywyMS44LDEuODJoLjExcy0uNzksNi4xMi0uNzksNi4xMmwtMS42MiwxMi41NS0uODYsNi42MSw1LjUyLTMuNzRjMTEuMjQtNy42MywyMS43NC0xNC4yNSwzMS44My0yMC4wOC0yMi43NywyOS41MS0zNi4zNCw2Ni40Ni0zNi4zNCwxMDYuNTMsMCw5Ni4zMyw3OC4zNiwxNzQuNjksMTc0LjY4LDE3NC42OXMxNzQuNjgtNzguMzcsMTc0LjY4LTE3NC42OWMwLTQwLjEzLTEzLjYxLTc3LjE0LTM2LjQ1LTEwNi42NywxMC4xNyw1Ljg3LDIwLjc1LDEyLjUzLDMyLjA4LDIwLjIybDUuNTIsMy43NC0uODYtNi42MS0xLjI2LTkuNzUtMS4xNS04LjkxaC4xMXMyMS44LTEuODMsMjEuOC0xLjgzbDguNzktLjczLTcuNDEtNC43OGMtNDYuNzUtMzAuMTQtODEuMDUtNDIuNzMtOTcuMzQtNDcuNTYtNC44NS0xLjQ0LTkuMDItMi4xMS0xMy4xNC0yLjExLTMuNjEsMC03LjMuNS0xMS42MiwxLjU4LTIuNDEuNjEtNC44MiwxLjI1LTcuMjIsMS45LTkuNzYtNC4wNC0xOS45Ny03LjIxLTMwLjUyLTkuNDMuNTUtMS4xNS45My0yLjM1LDEuNS0zLjQ3LDEuNDQsMS43NiwxLjkyLDQuNzIsMy44NCwxLjI1LDEuOTMtMy40OSwyLjMyLTYuMTIsMi43Ny0xMC4wNC42Mi44NCwxLjM1LDEuNiwyLjE1LDIuMjcuMzcuMzEuOTQuMTksMS4xNy0uMjMsMi40LTQuMzksMy40Ni0xMC4wMy42NS0xNC4yNi0uMTMtLjE5LjI0LS42OS40Ni0uNTYsMS4xOC42NywyLjI4LDEuNTcsMi45NSwyLjcyLjE5LjMzLjY4LjMuODctLjA0Ljg3LTEuNjIuOC0zLjQ4LjY3LTUuMzQtLjEtMS4zNywxLjA0LTEuNjMsMi4xOS0yLjIxLDEuMzMtLjY3LDEuMzUuOCwyLjU3LDEuMzEsMi4wOS44Nyw0LjguOCw2Ljc5LS4yOSwyLjkyLTEuNiwyLjk4LTQuMzgsNS43Mi0xLjkyLDIuNDEsMi4xNiw1LjkxLDIuMzYsOC45NCwxLjQzLDEuMjMtLjM4LDIuMjEtMS4yNSwzLjItMi4wOC43Ny0uNjQsMS45OS4xNCwzLjAzLjE0LDEuNiwwLDMuNDEtLjY0LDQuOC0xLjQ0LjUyLS4zLDEuMi0uOTUsMS44Ny0xLjYzLjU0LS41NCwxLjM2LS42NSwyLjAyLS4yNiwxLjI1LjczLDMuMTEsMS41OSw2LjA3LDEuMywyLjgzLS4yNywzLjgtMS4yMSw2LjI4LS45NywzLjI4LjMyLDQuNzctLjIyLDcuNjQtMS4zMiwyLjA1LS43OCw1LjIyLS43Nyw2Ljg2LTIuNzcsMS4wOC0xLjMyLDEuNzYtMi45NSwxLjc2LTQuNjZzMS45NC0xLjMzLDIuOTItMi40N2MuOS0xLjA1Ljk2LTMuMTIsMi4zNC0zLjYsMS4wNy0uMzcsMi4xNy0uNzEsMy4xMi0xLjMyLDQuMDItMi41Niw1LjMxLTIuNjksOS44NS0zLjA5LDYuMTgtLjU0LDEyLjg4LTIuNDYsMTcuNTctNi43OS45NS0uODgsMi4zLTMuNDIsMy40NS0zLjY2LDEuODUtLjM4LDMuNy0uNzgsNS41NC0xLjIxLDMuNDQtLjgsNi43OC0xLjg1LDEwLjA4LTMuMDcsNi4xMy0yLjI3LDExLjcxLTUuODQsMTYuNzQtOS45NiwyLjYyLTIuMTUsNC4xOS01LjgxLDcuMjgtNy4xNywzLTEuMzEsNS44My0yLjk5LDguNTItNC44NiwzLjI2LTIuMjcsNi4xOC01LDguNTctOC4xNywyLjM0LTMuMDksMy43NC0zLjc2LDYuODctNi4wMSwyLjU4LTEuODYsNC44Mi00LjEzLDYuODctNi41NiwyLjctMy4yLDUuMjUtMy44Miw4Ljk0LTUuMjksMy40OC0xLjM4LDEwLjM1LTUuNzUsMTMuNzUtMTAuMDEuOC0xLC4xLTIuNDgtMS4xOS0yLjQ4Wk04LjU1LDI0LjY2YzEyLjA4LDAsNDcuNTIuNSw0Ny41Mi41LDMuNiw0LjgzLDguNDgsMTIuNDksMTQuMTksMTUuMTYtMi41Mi41MS01LDEuMDEtNy41NiwxLjI4LTE3LjIsMS45OS00My43NC41NC01NC4xNS0xNi45NFpNMzMuNjcsNDMuMzZjNi40OC41NSwxMy4wOSwxLjU5LDE5LjYxLDEuNDIsNi41Ny0uMTcsMTMuMDgtMS4xOSwxOS40OC0yLjEsNS4wNSw1LjkxLDEwLjUzLDguMzksMTguMDIsOS44OC0zLjQzLDIuNDktMTMuOSwyLjQyLTE4LjAyLDIuNjQtNS4yNi4yOS02Ljg5LS4wMi0xMi4xNS0uMjktOS40OC0uNDgtMjAuODctMy44Mi0yNi45NC0xMS41NVpNMTY5LjMxLDY3LjAyYy0uNzIsMS42LTMuNjQsMS45My01LjI1LDIuMzUtNy42OCwyLjA2LTE1LjksMy4wNS0yMy43OCwyLjE3LTcuMTItLjc5LTExLjUzLTIuOS0xNi4yMS04LjEsNC4zOC4zNSw4LjgzLjM3LDEzLjE4LS40NCwzLjQ0LS41Niw2LjgzLTEuMjksMTAuMjItMi4wOSw0LjMyLTEuMDEsNi41MS0zLjAzLDEwLjAxLS4zMywyLjcsMi4wOCw1LjgxLjI3LDguMiwyLjc5Ljk5LDEuMDUsNC4wNiwyLjY1LDMuNjIsMy42M1pNMTc3Ljg5LDcxLjgyYy4zNCwxLjk3LDIuNDEsMi43OC40Miw0LjA2LTEuNjksMS4wNy0zLjgzLDEuODEtNS43NCwyLjM2LTQuODQsMS4zOS05LjUzLDIuNzItMTQuNTgsMy4wMy03LjE3LjQ0LTE2Ljg1LS40OC0yMC45OC03LjI5LDcuMTcsMS4yNiwxNC4xMi0uMTUsMjEuMjItLjk1LDMuMzQtLjM4LDYuNjMtMS4wNyw5Ljg0LTIuMTIsNC4wMy0xLjMyLDUuOTItLjkzLDkuODQuOTFaTTk2LjMxLDUyLjljNy43Ny0uNDUsMTUuNzMtMS4wOSwyMy4zMy0yLjkxLDIuMzktLjU4LDQuMTktMS43Nyw2LjA3LS4wOSwxLjE5LDEuMDcsMi43NiwxLjcsNC4yNiwyLjE5LDMuNDgsMS4xMiw3LjIyLjk2LDEwLjc2LjI0LDEuNzUsMi42LDQuODcsNC42OSw3Ljk0LDUuMzUtMTYuNjMsNi4yMS0zNy4xMiw0LjExLTUyLjM1LTQuNzdaTTkzLjcyLDQ5Ljk1Yy0zLjM2LS4yOC03LjE4LS41Ny0xMC4zMi0xLjkyLTEuOTQtLjg0LTguMjItNS4yMS03LjYyLTYuNDMsNy4zMy42NCwxNC41MS4zLDIxLjc4LS43NSwzLjMyLS40OCw4LjE3LTMuMTQsOS45OS4xMSwxLjg4LDMuMzYsNC45Miw1LjE5LDguMjUsNi45NC03LjA5LDEuNjYtMTQuODEsMi42NS0yMi4wOCwyLjA1Wk02MC4yOSw2My4wMmMtMy4xMi0xLjQ1LTYuMjUtNC4wOS04LjU4LTYuNjEsNywuOTQsMTMuOTksMS41NSwyMS4wNywxLjI3LDMuNS0uMTQsNy4wMy0uNDQsMTAuNTItLjgyLDIuNzItLjMsOC4zMS0yLjMxLDEwLjc5LTEuNDksNi40NywyLjE1LDEyLjgxLDYuMjksMTkuNzMsNy4wMSwyLjMuMjQsNy4wNy4wMSw4LjExLDIuNDIuOTQsMi4xOCwzLjY3LDQuOTksNS43OCw2LjEyLTkuNTksMy4zOC0yMi41OCwyLjY5LTMyLjY4LDIuMzItMTIuMTQtLjQ0LTIzLjk2LTQuOC0zNC43NC0xMC4yMlpNOTMuNTIsODQuMzhjLTcuNDYtMi43Ni0xMy43MS03LjA4LTE5LjQ1LTEyLjU1LDEyLjI4LDMuNDgsMjIuMjYsNC40NSwzNSwzLjY3LDYuMzQtLjM5LDEyLjk4LS4yNywxOS4yLTEuNiwxLjMyLS4yOSwyLjcxLS45Miw0LjA1LS45Mi45NSwwLDIuMzksMi41MywzLjIxLDMuMzksMi4wMiwyLjEyLDQuMDUsNC4yNyw2LjkxLDUuMjEtMTUuNzcsNC43NC0zNC4xLDguMDEtNDguOTIsMi44Wk0xMTAuNzEsODkuNTNjMTAuNjQtMS40NCwyMC44NC0yLjIyLDMxLjI3LTUuMDYsMi44Ny0uMzgsNi4zOS0yLjQ3LDkuMjktLjkzLjc1LjQsMS44LDIuMzUsMi42MSwyLjk5LDEuMywxLjAyLDIuODQsMS44MSw0LjMyLDIuNTMtMTUuNSw4LjQ2LTMyLjIsOC43NC00Ny40OC40N1pNMTM3LjMzLDk4LjE0YzQuNDctLjcyLDguNzEtMS42MSwxMi45OC0zLjE1LDQuMzItMS41NSwxMC4xNC00Ljg4LDE0LjgtNC4yNC44NiwxLjAzLDEuODUsMS45NSwyLjk0LDIuNzMtNy43NSw2LjQyLTIxLjUyLDcuOTItMzAuNzEsNC42NlpNMjMyLjA1LDE0NS45MmMtLjY5LTIuNDMtLjI1LTQuMzYtLjQ0LTYuODUsMS4zNiwxLjQyLDIuNDgsMy42Myw0LjY0LDMuNjMsMS41MiwwLDIuMTktMi42NCwzLjQtMy42My4wNi0uMDUuMTMtLjA4LjE5LS4xMiwwLDAsMCwwLDAsMC0uMTUsMy40Mi0uNiw3LjMzLTEuNzYsMTAuODEtLjA0LS4wNS0uMDktLjEtLjEzLS4xNC0uMzctLjQ1LS45Mi0yLjUyLTEuMDktMy4wNy0uNzQtMi40NC0yLjItMy45OC00LjgtLjYyWk0yNDgsMTY1LjgzYy0uMDIsMS4wNy0uOTMsMi4wNy0uNjcsMy4wMywxLjQuNjQsMS45Mi42MSwzLjE2LS44LDEuNjYsMy4yNy0yLjUzLDQuNjItNC44NywzLjE1LTEuNTMtLjU2LTMuNTktLjY3LTUuMDQtMS4xLS44NC0uNDUtLjMxLS44OS0uMDgtMS4zNS40OS0xLC4yMy0xLjI4LS4xMS0xLjgzLTIuNDIsMS45MS00LjgyLDEuNDctNS41NS43OS0uNDgtLjQ1LTIuMjgtMS4yOS0yLjI4LTEuMjktLjM1LS4yNi0uODMtLjI2LTEuMTgsMC0xLC45MS0yLjI4LDEuNTktMy42MywxLjc1LTEuNTQuMjgtMS42NS0xLjk1LS4zMS0yLjM2LDEuMzctLjA4LDIuMzguMzgsMy4wMi0uMTEsMCwwLTEuNTUtMS4zNC0yLjYtMi4xLDEuMzUuMDYsMi4zMS0uMTUsMi41My0uODgtLjM3LDAtMi43MS0uODctMS4zNS0yLjQxLjUyLS41OCwxLjk2LjM4LDMuMTEsMS4yNSwxLjI2LDEuMDMsNC4wOSwyLjEsNS41NiwyLjguNDYuMjgsMS4wNi4xMiwxLjM0LS4zNC4yOC0uNDYsMS4zNy0yLjM5LjkxLTIuNjctMy4yNywxLjM5LTQuMzEtLjM1LTYuNjctMS45OCw3LjIyLTUuOTYsOC45NC02Ljk1LDExLjE4LDIuOTYuMTkuNTUsMS4wNS45NywxLjMyLDEuNDcuNjcsMS4yNC0xLjI0LDIuOTItMS4yNCwyLjkyLDAsMCwxLjQxLjUsMy40NC0uOTFaTTI4OC40OSwxNjMuNDhjLjI3LS40OSwxLjExLS44OCwxLjMxLTEuNDEsMi4zNy05LjY1LDQuMDEtOC42NCwxMC44NS0yLjY5LTIuMzEsMS41NS0zLjM0LDMuMjMtNi40NywxLjgxLS40NS4yNi41NiwyLjE3LjgyLDIuNjMuMjYuNDYuODMuNjIsMS4yOC4zNSwxLjQ0LS42Niw0LjE5LTEuNjUsNS40Mi0yLjYzLDEuMTMtLjgzLDIuNTQtMS43NCwzLjAzLTEuMTYsMS4yOCwxLjUzLS45OSwyLjM0LTEuMzUsMi4zMy4yLjcxLDEuMTIuOTQsMi40Mi45MS0xLjA0LjcyLTIuNTYsMi0yLjU2LDIsLjYxLjQ5LDEuNTkuMDYsMi45MS4xNywxLjI4LjQzLDEuMTMsMi42MS0uMzUsMi4zMS0xLjMtLjE4LTIuNTItLjg3LTMuNDYtMS43OC0uMzMtLjI3LS44LS4yOC0xLjE0LS4wMywwLDAtMS43Ni43OS0yLjIzLDEuMjItLjcyLjY1LTMuMDQsMS4wMy01LjM0LS44Ny0uMzMuNTQtLjU5LjgtLjE0LDEuNzkuMjEuNDYuNzEuOS0uMSwxLjMybC0yLjQ1LjI0LjAyLS4wM2MtLjg5LjA3LTEuNjQuMjgtMi40Ni43Ny0yLjMsMS4zOS02LjMxLDAtNC42NC0zLjE3LDEuMTgsMS40LDEuNjcsMS40NCwzLjA0Ljg0LjI3LS45My0uNTktMS45My0uNTktMi45OCwxLjk0LDEuNDEsMy4zLjk1LDMuMy45NSwwLDAtMS44MS0xLjY3LTEuMTMtMi44N1pNMjkwLjMyLDE1MC45N2MtLjE2LS43Ny0uMzQtMi4wOS0uMzUtMi45MSwxLjUtLjgxLDMuMjEtMS4zNSwzLjYxLjU4Ljg2LDIuNDctMS40NSwyLjE1LTMuMjYsMi4zM1pNMjk0LjgxLDE1My4yNmMtMS4zNS4zNS0yLjc1LjIyLTQuMTQtLjA3LDEuNDYtMS4wNCwyLjk3LTEuMzUsNC4xNC4wN1pNMjg5LjkxLDE0NS45N2MuMjgtMS40NCwxLjk0LTEuNzQsMi45NS0uMTctLjk0LjE0LTIsLjMtMi45NS4xN1pNMjkyLjI4LDE0My4xMmMtMS4xOCwxLjQzLTMuNjguMjEtMy4zNi0xLjY1LjY3LTEuMTQsMS43NS0xLjc5LDMuMDUtMi41MS40Mi44Ni45OCwzLjM0LjMxLDQuMTZaTTMwNy4wOCwxNzUuMWMtLjE0LTEuOTMtMS4yMy0zLjQ0LTEuODktNS4yLDMuNTgtMS43OSwzLjQ4LDMuMzQsMS44OSw1LjJaTTI4MS4zMywxNjcuMDhjLTEuNDgsMS45LTIuNjcsMy0zLjM4LDQuMzYtNC4zNS40MS04LjUxLjY0LTEyLjU4LjY4LTIuOTYtLjAzLTUuOTgtLjE3LTkuMDctLjM5LS43Mi0xLjIyLTEuODMtMi4zMi0zLjE2LTQuMDgtMS4xMy0xLjM3LTIuMjctMy4xMS0zLjA2LTMuNzctMS4xNi0uOTktMi4zMS0yLjI5LTMuMDctMy44NSwxLjY4LDEuMDcsMy4wMiwxLjksMy43NiwyLjI3LDMuMTYsMS42MSwzLjE2LDIuMjIsNC40OSwzLjA1LjgxLjUxLDEuNjcuOTIsMi42Mi45MywxLjQsMCwyLjE5LS40OSwzLjY1LTEuMSwxLjY1LS43LDIuNjcsNC40Nyw1LjY2LDQuNjQuNC4wMiwxLjM5LS44OCwxLjQ0LS45MywyLjAyLTEuOTgsMS44MS00LjE3LDQuNjktMi4yNiwyLjEyLDEuNDIsNC43LS41MSw2LjY1LTEuMzMsMS4yLS41MSwyLjMzLTEuMiwzLjQtMS45NWwzLjE0LTIuMTljLTEuNDgsMS45NS0zLjU2LDMuNTYtNS4xNyw1LjkyWk0yNzkuMzIsMTc1LjE5Yy0uNDYtMS44LS4xMS0zLjc1LDEuNDgtNC44NSwyLjQyLDEuODEtLjM5LDMuMTYtMS40OCw0Ljg1Wk0yNTUuMDQsMTc1Ljk3Yy0xLjA5LTEuNzUtMy45OC0zLjE5LTEuNDMtNC45OSwxLjYyLDEuMTYsMS45NSwzLjE2LDEuNDMsNC45OVpNMjI4LjM2LDE3MC4wNWMtLjcyLDEuNzktMS44OSwzLjMxLTIuMDcsNS4yOC0xLjYxLTEuOTMtMS42LTcuMTgsMi4wNy01LjI4Wk0yNDIuMzIsMTQyLjkzYy0uNjgtLjg1LS4wNC0zLjM3LjQyLTQuMjQsMS4xNi43MSwyLjQzLDEuNDQsMy4xLDIuNjIuMywxLjkxLTIuMzMsMy4xLTMuNTEsMS42MlpNMjQ0LjcsMTQ1Ljg5Yy0uOTkuMTEtMi4wOS0uMDYtMy4wNi0uMjMsMS4wOC0xLjU5LDIuOC0xLjI1LDMuMDYuMjNaTTI0NC42LDE0OC4wMmMtLjAzLjg0LS4yNSwyLjE4LS40MywyLjk3LTEuODctLjIyLTQuMjcuMDYtMy4zMi0yLjQ1LjQ2LTEuOTcsMi4yMi0xLjM4LDMuNzYtLjUzWk0yNDMuNzYsMTUzLjI1Yy0xLjQ0LjI3LTIuODkuMzgtNC4yOSwwLDEuMjQtMS40MywyLjgtMS4wOSw0LjI5LDBaTTIzNi45LDE1Mi4zOXMuMDQuMDYuMDYuMDljLTEuMjksMi41OS0zLjEyLDQuNzQtNS43NSw1LjkyLTEuNTEtLjU1LTMuMzEtLjM1LTQuMDksMS4zMS0xLjIyLTEuMDMtMy4zOC0zLjQ0LTUuNTYtNC4wMiw1LjAzLTEuMzMsMTAuMTQtMi40MywxNS4zMy0zLjNaTTIyNi4yOSwxNjEuNDVjLS41MiwxLjE4LTEuMDgsMi42MS0xLjU2LDRsLTIuMDgtMS4zYy0xLjg1LS45Mi0xLjEzLDIuNTItNC4yNy42OS0uODYtLjMxLS45Ny0xLjItLjExLTEuMjUsMS4yNS0uMDksMi4wOC0uNDQsMi4yMy0xLjE5LDAsMC0yLjA3LS4wNy0xLjk5LS44NywxLjg5LS43NiwzLjIyLS44MywzLjMtMS44MiwwLDAtMS43OC0uMDYtMi4zNy0uNTksMS4yOC0zLjY3LDUuMDQuOTMsNi44NSwyLjMzWk0yMTguOSwxNjYuOTdjLTEuMiwxLjc0LTEuNzEsMy4xNi0xLjg5LDUuMjctLjU5LTEuOC0xLjM5LTguNzksMS44OS01LjI3Wk0yMTguNTEsMTU2LjUzYy0uMjkuNDYtLjgyLDEuNjYtMS4zNCwyLjkzLTIuNTQuMTEtNi41NiwxLjA4LTkuMjUsMy4yLTEuMjktLjM1LTIuNTktLjctMy44Ni0xLjA1LS4xNC0uMDQtLjI4LS4wOC0uNDItLjExLDQuODYtMS44OCw5LjgyLTMuNTIsMTQuODgtNC45NlpNMjE2LjQ1LDE2MS4yMWMtLjQ3LDEuMTgtLjgzLDIuMTEtLjgzLDIuMTEtLjA2LjItLjEuMzktLjE2LjU5LTMuNDEtLjUzLTEuNjktMi4xNi45OS0yLjdaTTIxMS42MywxNjQuNDRjLTEuNzYuMjktMy4yNywxLjI3LTQuNiwyLjQyLjI0LTIuMzEsMi41My00LjA2LDQuNjQtNC42OS4xLjcxLjE2LDEuNTctLjA0LDIuMjdaTTkzLjYyLDMyMS43YzAtNDIuMDYsMTUuMjEtODAuNjIsNDAuNDEtMTEwLjUxLjgxLS40NSwxLjYzLS45MSwyLjQ0LTEuMzUsMS4zMy0uNzIsMi43NC0xLjUsNC4yLTIuMzEsMTAuMjYtNS43LDIzLjA0LTEyLjc5LDM0LjA0LTEyLjc5LDEuMzMsMCwyLjYyLjExLDMuODIuMzIsMi4yMS41Myw0LjM5LDEuMDMsNi41NiwxLjUzLTQxLjE0LDI2LjQ3LTY4LjQ2LDcyLjY1LTY4LjQ2LDEyNS4xLDAsNzAuODksNDkuODcsMTMwLjM1LDExNi4zNywxNDUuMTQsNy4zLDcuNSwxNS4wNiwxNC44NSwyMy4yOCwyMi4wM2w1LjAyLDQuNDVjLTkyLjgyLTIuMTQtMTY3LjY4LTc4LjI5LTE2Ny42OC0xNzEuNjJaTTM3My4zNiwyNDEuNDljMTYuNjgsMjIuNDIsMjYuNTcsNTAuMTgsMjYuNTcsODAuMjEsMCw1Ni4zLTM0Ljc1LDEwNC42MS04My45MiwxMjQuNjgsMTMuNDMtMTYuMTYsMjQuNzktMzIuOSwzMy45NS01MC4xMywxNC4wMS0yNi4zNCwyMi45Ni01My44NSwyNi42My04MS43NSw0LjQ4LTM0LjE2LS4xOS02MC42Ny0zLjIzLTczLjAxWk00MDIuOTMsMzIxLjdjMC01Mi42Mi0yOS43LTk4LjQzLTczLjIxLTEyMS41NywzLjg1LS44MSw3Ljc1LTEuNjcsMTEuNy0yLjU2LDQxLjY5LDI1LjY2LDY5LjU2LDcxLjY5LDY5LjU2LDEyNC4xNCwwLDY3Ljg2LTQ2LjY1LDEyNS4wMy0xMDkuNTYsMTQxLjE0LDMuNjMtMy44NSw3LjE0LTcuNzMsMTAuNTMtMTEuNjUsNTMtMTkuMTUsOTAuOTgtNjkuOTYsOTAuOTgtMTI5LjQ5Wk0zNjcuMTYsMjMzLjc2Yy0xMC4yMywzLjY2LTU2LjM5LDE5LjItMTAxLjg1LDE5LjJzLTkxLjc1LTE1LjUyLTEwMS44Ni0xOS4xOWMxMS42OC0xMy41MSwyNi0yNC42Nyw0Mi4xNS0zMi43LDExLjY2LDIuMzksMjIuOSw0LjQzLDMzLjg5LDYuMTMsOS45OSwxLjU1LDE5LjE5LDIuNCwyNS44OSwyLjRzMTUuODktLjg1LDI1Ljg5LTIuNGMxMC45Ny0xLjcsMjIuMTctMy43MywzMy43OS02LjExLDE2LjEzLDguMDIsMzAuNDMsMTkuMTcsNDIuMSwzMi42N1pNMTI3LjY4LDMyMS43YzAsNTkuNTIsMzcuOTgsMTEwLjM0LDkwLjk4LDEyOS40OSwzLjM4LDMuOTIsNi44OSw3LjgsMTAuNTMsMTEuNjUtNjIuOTEtMTYuMTEtMTA5LjU2LTczLjI3LTEwOS41Ni0xNDEuMTQsMC01Mi40NiwyNy44OS05OC41MSw2OS42LTEyNC4xNiwzLjk1Ljg5LDcuODYsMS43NSwxMS43LDIuNTYtNDMuNTMsMjMuMTQtNzMuMjUsNjguOTUtNzMuMjUsMTIxLjZaTTE1NC4wMiwzMTQuNWMzLjY2LDI3LjksMTIuNjIsNTUuNDEsMjYuNjMsODEuNzUsOS4xNiwxNy4yMywyMC41MywzMy45OCwzMy45NSw1MC4xMy00OS4xNy0yMC4wNy04My45Mi02OC4zOC04My45Mi0xMjQuNjgsMC0zMC4wMyw5Ljg5LTU3LjgsMjYuNTctODAuMjItMy4wMywxMi4zNC03LjcyLDM4Ljg0LTMuMjMsNzMuMDFaTTI1OC4yNyw0ODYuNjJjLTMyLjM5LTI4LjI5LTU3LjYtNTkuMTQtNzQuOTEtOTEuNjctMTMuODQtMjYtMjIuNy01My4xNS0yNi4zMy04MC42Ny0zLjIzLTI0LjQ5LTEuNjQtNDQuNzcuMjYtNTcuNDYsMS41Ni0xMC40MSwzLjU4LTE3LjU3LDQuNDgtMjAuNDcsOC44NSwzLjI1LDU1Ljg0LDE5LjYxLDEwMy41NCwxOS42MXM5NC42Mi0xNi4zOSwxMDMuNTQtMTkuNjJjLjksMi45LDIuOTMsMTAuMDUsNC40OSwyMC40NywxLjksMTIuNjksMy40OSwzMi45Ny4yNiw1Ny40Ni0zLjYzLDI3LjUyLTEyLjQ5LDU0LjY2LTI2LjMzLDgwLjY3LTE3LjMxLDMyLjUzLTQyLjUyLDYzLjM3LTc0LjkyLDkxLjY3bC03LjAzLDYuMjQtNy4wNC02LjI0Wk00MzYuOTksMzIxLjdjMCw5My4zMy03NC44NiwxNjkuNDgtMTY3LjY4LDE3MS42Mmw1LjAxLTQuNDVjOC4yMy03LjE5LDE1Ljk5LTE0LjU0LDIzLjI5LTIyLjA0LDY2LjUtMTQuNzksMTE2LjM3LTc0LjI0LDExNi4zNy0xNDUuMTQsMC01Mi40NC0yNy4zLTk4LjYtNjguNDMtMTI1LjA4LDIuMjEtLjUxLDQuNDItMS4wMiw2LjY2LTEuNTYsMS4yMS0uMjEsMi40OS0uMzIsMy44Mi0uMzIsMTEsMCwyMy43Nyw3LjA5LDM0LjA0LDEyLjc5LDEuNDcuODEsMi44NywxLjU5LDQuMiwyLjMxLjcyLjM5LDEuNDYuOCwyLjE5LDEuMiwyNS4yNywyOS45LDQwLjUzLDY4LjUyLDQwLjUzLDExMC42NVpNMzM5Ljc5LDE2MS4yMWMzLjk3LS45OSw3LjQ1LTEuNDksMTAuODktMS40OSwzLjkzLDAsNy44MS42NiwxMi4yOSwxLjk4LDMxLjA3LDkuMjEsNjYuOCwyOC4wMiw5Ni41Nyw0Ny4yMS04LjM1LjctMTYuNywxLjM5LTI1LjA0LDIuMDkuOTQsNy4yNiwxLjg4LDE0LjUyLDIuODIsMjEuNzctMTMuNDYtOS4xNC0yNy4yOC0xNy44MS00MS42LTI1LjU2LTEwLjcyLTUuOC0yNi4yMy0xNS40Ny0zOS42Ny0xNS40Ny0xLjUxLDAtMi45OS4xMi00LjQ0LjM4LTIwLjA5LDQuNzktNDAuMzksOC45NS02MC44LDEyLjExLTExLjE2LDEuNzMtMTkuNzMsMi4zNy0yNS40MywyLjM3cy0xNC4yNy0uNjQtMjUuNDMtMi4zN2MtMjAuNDEtMy4xNi00MC43MS03LjMyLTYwLjgtMTIuMTEtMS40NS0uMjYtMi45My0uMzgtNC40NC0uMzgtMTMuNDMsMC0yOC45NSw5LjY2LTM5LjY3LDE1LjQ3LTE0LjMxLDcuNzUtMjguMTQsMTYuNDMtNDEuNiwyNS41Ni45NC03LjI2LDEuODgtMTQuNTIsMi44Mi0yMS43Ny04LjM1LS43LTE2LjctMS4zOS0yNS4wNC0yLjA5LDI5Ljc2LTE5LjE5LDY1LjUtMzgsOTYuNTctNDcuMjEsNC40OC0xLjMzLDguMzYtMS45OCwxMi4yOS0xLjk4LDMuNDQsMCw2LjkyLjUsMTAuODksMS40OSw0Ljk0LDEuMjQsOS44NywyLjYyLDE0LjgxLDMuOTctMy4xLDUuOCwxLjcsMi4wNiw0LjEsMS4zNS4yMS0uMDIuNC0uMDYuNi0uMSwxLjQ0LjM4LDIuODcuNzYsNC4zMSwxLjEzLS4xMiwxLjY5LjA1LDMuNDcuNTQsNC45My4yNCwxLjQ4LDEuOTIsNC4wNSwyLjc3LDEuNjQuNC0yLjI0LDEuMTMtMy43OSwyLjEyLTUuMjQuMzkuMDkuNzguMTksMS4xNy4yNy43My4xNiwxLjQ1LjMyLDIuMTguNDgtLjY0LDMuMjEtLjQzLDUuOSwzLjE0LDkuMTUuOS42NywxLjI1LS4xNCwxLjM1LTEuNTguMTMtMS44NiwxLjMxLTMuOTYsMi42NC02LjA5LDYuOCwxLjM1LDEzLjU5LDIuNDMsMjAuMzksMy4xMiwxLjczLDEuMzIsNC4wOCw1LjM3LDUuMzcsNC4wMS44LS45NC44My0yLjI5LjczLTMuNDgsMi43My4xOCw1LjQ2LjMxLDguMTkuMzQsMy45Ni0uMDQsNy45MS0uMjcsMTEuODYtLjYyLS4wNiwxLjAyLjAzLDIuMS42OCwyLjksMS4xMiwxLjI1LDMuMi0xLjk3LDQuODUtMy40Nyw2LjY1LS44LDEzLjMxLTEuOTQsMTkuOTctMy4zMiwxLjMxLDIuMjEsMi41Miw0LjQsMi42MSw2LjMxLjA3LDEuNDEuMzksMi4yMSwxLjI3LDEuNTcsMy43LTMuMjgsMy43OC02LjAyLDMuMTItOS40Ljk5LS4yMywxLjk5LS40NywyLjk4LS43MSwxLjExLDEuNjEsMS45MiwzLjIzLDIuMyw1LjcxLjc3LDIuMzgsMi40NC0uMSwyLjcxLTEuNTUuNTktMS42NC43Ni0zLjY5LjU3LTUuNTYuOTctLjI1LDEuOTQtLjUxLDIuOTEtLjc3LjY1LjIzLDEuMjkuNTEsMS45MS44OSwxLjMyLjgxLDcuNDUsNS40OSwzLjc3LTEuOTQtLjA3LS4xNS0uMTYtLjI5LS4yNS0uNDMsNC4zOS0xLjIsOC43Ny0yLjQxLDEzLjE2LTMuNTFaTTMxNC4zOCwxNjcuMDdjMy4yNC0zLjM4LDIuMzIsMy40MywxLjcyLDUuMTgtLjEzLTIuMDYtLjYtMy40Ni0xLjcyLTUuMThaTTMxNi44NiwxNjEuNDhjMi41Ny41OCw0LjIsMi4yLjksMi42Ni0uMDUtLjE5LS4wOS0uMzktLjE0LS41OCwwLDAtLjMzLS45Mi0uNzYtMi4wOFpNMzIxLjQ2LDE2Mi41MWMyLjAyLjY1LDQuMTksMi40MSw0LjM4LDQuNjgtMS4yNi0xLjE1LTIuNy0yLjE0LTQuMzktMi40Ni0uMTgtLjY5LS4xLTEuNTMuMDEtMi4yMlpNMzI3LjAzLDE2MS41MWMtLjExLjAzLS4yMy4wNi0uMzQuMDktLjgzLjIzLTEuNjcuNDYtMi41LjY4LTIuNDgtMS42NC01LjgzLTIuNC03Ljk4LTIuNTMtLjM0LS44Ny0uNjctMS43MS0uOTQtMi4yOSwzLjk4LDEuMjEsNy45MSwyLjU1LDExLjc3LDQuMDVaTTMxNC4wMywxNTkuMzljLS41OC41LTIuMy41My0yLjMuNTMuMDYuOTcsMS4zNCwxLjA2LDMuMTUsMS44NC4wNy43OC0xLjk0LjgxLTEuOTQuODEuMTIuNzQuOTIsMS4wOSwyLjEyLDEuMi44NC4wNi43MS45My0uMTMsMS4yMi0zLjA3LDEuNzQtMi4zMS0xLjYyLTQuMTEtLjc1bC0yLjA0LDEuMjNjLS40NC0xLjM3LS45NS0yLjc4LTEuNDItMy45NCwxLjc4LTEuMzMsNS41LTUuNzYsNi42Ni0yLjE1Wk0zMTEuMjEsMTU2LjI4Yy0xLjgzLjgyLTMuNTgsMi42OC00LjYyLDMuNTMtLjcyLTEuNjQtMi40NS0xLjg3LTMuOTItMS4zNi0yLjM2LTEuNDUtMy41Mi0yLjM1LTQuNTEtNC4wMi40OS0uMy45MS0uNjMsMS4yOC0uOTgsMy45OC44MSw3LjksMS43NiwxMS43NywyLjgzWk0zMDUuMDcsMTQ2LjE2Yy0xLjMyLTIuMjctMi43OS0xLjUtNC4xNC4xNy0uNDYuNTYtLjg3LDEuNDMtMS4yNywyLjI1LS41OSwxLjI0LTEuNjEsMi4yLTIuODUsMi44LDAsMC0uMDIsMC0uMDMuMDEtLjE2LS40MS0uMzItLjg0LS40OS0xLjMyLTEuMy0zLjMyLTEuMjYtOC41OC0xLjc0LTEyLjIzLjc0LS4xOSwxLjMzLS4yMiwxLjYxLS4wMSwxLjYsMS4xOCwyLjk0LDUuNDQsNC43NCw0Ljk0LDIuMzMtLjY0LDMuNjItNC4xNyw1LjU4LTUuNjIsMS4wNSwzLjM4LS40OSw1LjcyLTEuNDEsOS4wMVpNMzExLjAyLDEyNi42YzEuNDgsMy44MSwzLjAxLDYuNTMsMS4xNSwxMC43Ny0zLjktMy40Ni04LjExLTMuMDUtMTEuMDIsMS43LTQuMjUtNy45NC0xMi40My0zLjM3LTE1LjQxLDIuNS0xLjk0LTEuNDgtNi4yOC00LjE5LTYuMTkuMjQtMS45Mi0yLjYtMS4zMS05LjQ4LS4wMy0xMi4zNywyLjU1LTUuNzYtMS42Ni0zLjYtMi43NS40OS0xLjAzLDMuODctLjc1LDcuNS0uMzYsMTEuNDMuMiwyLjAzLDEuMzcsMy42MiwyLjczLDUuMDgsMS45MSwyLjA2LDIuODItMy40MSwzLjEtNC40NCwxLjE3LDEuMTEsMy40MiwzLjIzLDQuNjgsMi42OC4zOCwzLjI1LjM5LDYuNjIsMS4zMSw5LjcyLjExLjc4LjEzLDEuNDguMDksMi4xNC0xLjk5LDEuMzYtMy43NywyLjYyLTQuOTgsMy40NC0xLjQ5LDEtNy4yMiw1LjQyLTguODQsMy44NS0zLjg2LTMuNzctNC44LS4zMy03Ljg5LDIuNDUtMy4wNC01LjcxLTQuMzgtNC4wMi03LjY4LTIuNjgtMS4yOC41Mi00LjI1LTIuMTYtNi43NC0zLjM5LTEuMzMtLjY2LTMuNjMtMi4xNC02LjA4LTMuOTQsMC0uNTYuMDUtMS4xMy4xNy0xLjcyLDEtMy4yMSwxLjMyLTYuNzIsMS44Ni0xMC4xLDMuMDgsMS44NSw0LjM4LTIuMDUsNC43Ny00Ljc5Ljg1Ljk0LDEuNjUsMS45NSwyLjMzLDMuMDIuODIsMS4zMi45MywzLjY5LDEuNjMsNC42OCwyLjEzLDMuMDIsMi43LDEuMjgsNS4yNS0uMjQsNC42MS0yLjc2LDMuOTktMTAuMjEsMi44LTE0LjYtLjQ3LTEuNzYtMS42Ni02LjI1LTQuMTctNi4yNS0zLjE0LDAsLjk1LDQuNTQsMS4zNyw1LjkxLDEuMiwzLjk5LDIuMjksMTEuNzEtMi42MSwxMy43Mi0uNDQtMi43My0yLjQ1LTYuNTYtNC43Ny04LjI5LTQuNTItMy4zOC00LjIyLDEuMDgtNS4zMiw0LjIxLTMuODYtNi42MS04LjY1LTguMjgtMTMuNzEtMi4yOS0zLjg2LTIuODUtMS40NS0xMi45LTguMDQtNy41OS0uMTctMy4xMy41NS02LDEuNjYtOC45MiwxLjUxLTQtMS4zMi00LjMyLTQuMDQtMS43NS45Mi00LjA5LDMuMDctNy45MSw2LjM3LTEwLjUyLDEuNTMtMS4yMSwzLjQ4LTEuNTQsNC44OS0yLjY4LjY3LS41NCw2LjA5LTEuNjgsMy42Mi0yLjQ3LTIuNDQtLjc3LTIuOTMuMDMtMy41NS0yLjYtLjQzLTEuODIsMS4wMi00LjY1LDEuNjEtNi4zMi40NC0xLjI0LDIuNDMtMi42NywxLjg0LTMuODgtLjgtMS42NS00LjUzLjY3LTUuNzUsMS4yNiwxLjA4LTIuMzIsMi45MS00LjI1LDQuODMtNS44OSwyLjE2LTEuODQtMy4zNC0uNDYtNC42OC44OS0xLjY4LDEuNjgtNC4wMyw1LjAzLTMuOTYsNy41LjEzLDQuNTIsMi4zMSwxLjc4LDQuNzUuMzQtMS4yOSwzLjUxLS42Myw3LjY5LTIuOTQsMTAuMjEtMi4yNiwyLjQ2LTUuOCw1LjM3LTguNzksNi43OS0xLjM2LjY1LTMuMTYuNTgtNC42NS40Mi0xLjUtLjE2LTIuOTEtMS44LTQuMjUtMS42My0zLjk4LjQ5LTQuMzksNi44NS0xMC4yMywzLjcyLTIuMjItMS4xOC0yLjA1LTYtNi4wNS0zLjU3LS43My40NC0uODIsMS4zMS0uNzIsMi4xNS4xNCwxLjE2LTYuNzEsNi45Ny04Ljk5LDIuODMtLjQxLS43NSwzLjEyLTMuODMsMy44MS00LjkyLDIuMDEtMy4yMy0yLjE1LS44Mi0zLjE0LjE3LTIuNDUsMi40Ni03LjYyLDUuOS0xMC45MSwzLjEyLDMuNTctMi45Myw0LjU1LTcuMTgtLjQ3LTMuMy0zLjAxLDIuMzMtNi44Miw0LjczLTEwLjU0LDIuMjgsMy41Mi0yLjQxLDUuOTEtMTAuMTQsMS4yLTQuODctMi4xMiwyLjM4LTYuOTUsNi4yMy0xMC4wMSwzLjA4LDEuMDktLjgxLDIuNzktMi4xNywzLjE2LTMuNTQuMjItLjc4LjUyLTQuNDMtMS4zMi0yLjI3LTIuMTEsMi40OC0zLjc5LDUuNzMtNy42Niw0LjQ3LTEuMjMtLjQtMi4yNC0xLjI2LTIuNzItMi40Ni0uNjMtMS41OS0uMzktMi44LTEuMDgtMy43NS0xLjM3LTEuODktNS40OS0uNjUtNy40MS0zLjQ1LDcuNjYuNTgsMTQuMjktLjU0LDIxLjc1LTMuMywxLjc2LS42NSwzLjQyLTEuNTMsNS4wNy0yLjQxLDEuNzgtLjk1LDkuMDYtMi43NywxMC4zNC0uMzcsMS4yNywyLjM3LDMuODgsNC4wNiw2LjQ1LDQuNywzLjI0LjgsMy42NCw0LjQ3LDYuOTMsNi4yNywyLjk2LDEuNjIsNi4zMiwxLjM1LDkuNDUuNTUsMy44My0uOTgsNC4zNy0zLjg5LDguMjEtMi4xNCwyLjUyLDEuMTUsNS4yOSwxLjQ4LDguMDMsMS4yMiwzLjEzLS4zLDQuOTYtMy4wNCw3LjQtMy4zOSwxLjM2LS4xOSwyLjU5LjMzLDQsLjA2LDEuMDktLjIsMy4xMy0yLjE0LDEuMDQtMi4yOC0xLjU3LS4xMS0zLjExLjA2LTQuNTktLjU3LTIuMDMtLjg2LTIuNTQsMS4zNS0zLjk4LDIuMjEtMi44MywxLjcxLTYuMjgsMS45OS05LjQyLjktNC44OC0xLjY5LTMuOS0yLjkzLTguNjEuMDYtNC4wNywyLjU5LTExLjE4LDMuMjctMTMuNTUtMi4xLDIuNjQtLjExLDUuMTktMS4yMSw3LjU3LTIuMjksMy40Ny0xLjU4LDEuOC0yLjg3LTEuMTYtMi40Ni01LjU0Ljc4LTEwLjcsNC0xNS4yNy0xLjcxLDMuMDQtLjYyLDUuOTctMS4yNiw4LjkxLTIuMjgsMi4xOC0uNzUuMzgtMi4yNy0xLjE2LTIuMjctMS40MSwwLTIuNTYsMS4wNC0zLjk5LDEuMi02LjE1LjY4LTEwLjI1LDEuNS0xNS45OC0xLjIsNC44My0uNzcsOS44Mi0xLjI4LDE0LjUyLTIuNzEsMS4yNC0uMzgsNS41Ni0xLjMxLDQuOTEtMy4xNi0uNjktMS45Ny0zLjcyLS4wOC01LjEzLjI5LTguMzUsMi4xOC0yMS4yMSw2LjIxLTI4LjIzLTEuMjIsNS4xOC0uNDIsOS44NC0uOTMsMTQuODktMi4xOCw1LTEuMjQsOS40Mi00LjUsMTQuMzktMy4yNSwyLjkuNzMsMy45OS40Myw1LjQyLDMuMDEsMS4yMSwyLjE5LDMuOCwzLjYzLDYuMTEsNC40LDIuMzcuOCw0LjY0Ljg1LDYuMTksMi4wMSwxLjc2LDEuMzIsMi40LDMuMjMsNC43NCw0LjIxLDQuOSwyLjA0LDguNi0uMzMsMTMuMTYtMS41NS45MS0uMjQsMy4xOSwyLjU3LDQuNTksMywxLjExLjM1LDUuMjctLjI1LDMuMjktMS44OC0yLjA1LTEuNjktNC4yNi0uMTUtNS43Ny0zLjI5LTEuMzUtMi43OS0yLjk0LS4xOC01LjE3Ljc1LTQuMjIsMS43Ni0xMC4wMywxLjgyLTEyLjY4LTIuNSwyLjUtMS4wMSw3LjMyLTEuNjYsOC4xMi00LjY3LTMuMDgtMS41NS03LjI1LDIuMjktMTAuNjcsMi4yOXMtOC44NC0xLjM0LTEwLjM3LTQuODZjMy42NC4wOCw3LjMtLjk3LDEwLjctMi4yMiwxLjEzLS40MiwzLjM4LTIuNzYuOTItMi43Ni0xLjUsMC0yLjkyLjgzLTQuMzcsMS4yNC01LjUyLDEuNTYtMTQuOTYsMi42Mi0xNy45Mi0zLjg3LDMuOTQtLjEyLDcuNy0uMjYsMTEuNTYtMS4xMywzLjY2LS44Myw3LjM3LTMuNzQsMS41LTIuODUtNi41NywxLjAxLTE0LjYzLDMuMzgtMjAuNTEtMS4yNCwzLjg5LS40OSwxNC42NS0xLjM3LDE1Ljc0LTYuMTEtNS4xNS0xLjg1LTE3LjM3LDkuMDMtMjEuNTQuODgsMi43MS0xLjM3LDEzLjgtMy43MywxMy42LTcuNjktNywxLjA4LTE2LjIzLDkuMjEtMjMuMjIsMy44NiwzLjM2LTEuNjksNy4xLTMuMTgsMTAuMi01LjMzLDQuNTItMy4xMywyLjM5LTQuMzItMS41OS0xLjkyLTYuMzIsMy44MS0xNi4zOCw4LjQ0LTIyLjMsMS41Niw0LjY1LTEuODMsOS44Ny0zLjQxLDE0LjA0LTYuMjQsMS4zMy0uOSw0LjQ5LTMuMzMsMS4zNS0zLjczLTEuMDQtLjEzLTUuMjEsMi45OS02LjMyLDMuNTUtNi44OSwzLjQ4LTE3LjkyLDcuNTktMjUuMDgsMi41OCwyLjkzLS45LDUuOTEtMS43NSw4Ljc0LTIuOTMsMS4xNS0uNDgsNy43My0yLjgxLDguMTUtMy45OSwxLjItMy4zOC0zLjAyLTEuMTgtNC4yNi0uNTktMi44MywxLjM1LTUuNjcsMi42MS04LjU5LDMuNzMtNC45OSwxLjkxLTEwLjY4LDIuMzUtMTUuOC43NC0xLjc2LS41Ni01LjA0LTIuMzctNS45LTQuMTEtMS45NC0zLjkzLDIuNTYtMy41LDUuODctNC4yMiwzLjQyLS43NCwxLjczLTMuMDktMS4yNi0yLjE4LTIuNjEuNzktNS4yMiwxLjI0LTcuODUsMS45MS01Ljk5LDEuNTItMTIuMDIsMi40NS0xOC4xOSwyLjg2LTEzLjAzLjg2LTIyLjczLTEuOTYtMjkuMTEtMTQuMDIsMjkuODYuMzEsNDMuODMtMS4wNyw3My4wMS4zMSwxMy44OC42Niw0NC43OSwxLjcxLDU2LjQ5LDEwLjIyLDIuNTYsMS44Niw0LjI4LDMuNDcsNi40NSw1Ljc4LDIuMSwyLjI0LDMuNSw2LjEzLDUuMDEsOC4xOCwxLjkzLDIuNjMsNC43OSwyLjYzLDcuNjMsMy45Myw0LjQxLDIuMDIsNS4wMiwzLjQ5LDYuODUsNi4wMywzLjkxLDUuNDMsNi4zNSwxMC44MSwxMy4wNCwxMy4xNiw2LjE5LDIuMTcsMTMuMzUtNC4yLDE0LjkxLTkuODIuOTYtMi40OSw1LjYtMy4zOSw3Ljc1LTUuMTMtLjMsMS4yOC0zLjIsMy44Mi0yLjMxLDQuNzEsMS4xNCwxLjE0LDMuMzcuNDgsNC43OS4xNiwzLjk5LS45MSw3LjE0LTMuNSw4Ljk0LTcuMTUsMS43NCwxLjc1LS44MSw0LjUuNjYsNS41OCwxLjk0LDEuNDIsNC41NC0yLjI0LDUuNDEtMy40My45My0xLjI4LDIuNDItNS4yOS43My02LjMyLTEuOS0xLjE1LTIuMzgsNC4zLTMuMTUsNS41NC0uNTYtMS42My01LjUtOS43OC01Ljg2LTQuMTUtLjI1LDMuNzctMy4xLDYuMzQtNi43Myw3LjA5LjM3LTEuNjMuODUtMy42Ni40NS01LjMzLS43Ni0zLjI3LTIuMDUtMS42LTMuNTEtLjQ2LTQuMzgsMy40My03LjIxLDUuODQtMTMuMjYsNS42OCwyLjUxLTIuMjQsNS4yMS01LjMzLDUuNjYtOC44Ljg2LTYuNjQtMy0yLjM0LTYuNDQtMy43LDEuMS0xLjg3LDMuMDQtNy4zMi4xLTguNDQtMS4wNy0uNDEtMi45NiwxLjE2LTQuMjMsMS41OC0xLjE3LjM5LTEuMDEtMi4zNi0xLjQzLTMuMjMtMS44My0zLjctMy4wNS01LjY2LTctNy4zNC0zLjM5LTEuNDQtNy4zNC0yLjktOS4xMS02LjM4LDIuNzYuNiw1LjAyLDIuOTgsNy45NCwxLjY5LDMuNzYtMS42NiwzLjE3LTYuNDQsMS4wOC05LjE0LTMuNTEtNC41Mi0xMS43Ni00LjMtMTYuMTctMS40LTEuMDUtNi41OSwxMC4xMS03Ljk5LDE0LjI5LTcuMjUsMi4yNy40LDUuNzksMS4yMSw1Ljc5LDQuMDIsMCwuODUuMTUsMy4wNiwxLjY5LDIuMjMsMS4zNC0uNzItLjE2LTMuMS40NS0zLjk5LDMuMTEtNC40NSwxMy4yNy4yNCwxNi42NiwxLjcxLDUuODksMi41NiwxMS43NSw1LjcsMTguMzQsNS41NS0xLjEyLjg1LTMuMTguNzUtMy4zOSwyLjA0LS4yOSwxLjg1LDEuNjUsMS42MywyLjk1LDEuNTIsMi43Mi0uMjMsNS42OS4yMSw4LjI3LDEuMDktMS4wNC41Ny02LjA3LDQuOTgtMy40MSw1LjMxLDIuNzEuMzQsNS4yOC4xNiw3Ljg1LDEuMjgtNS41NiwzLjI2LjU2LDYuMzcsNC4wOSw2LjgsNS40OC42OCw5LjEsMy43NiwxMi42Myw3LjY4LTQuMTguNTUtNi44OSwyLjA4LTMuMzksNS4zNSwyLjg3LDIuNjgsNS41OCwzLjg1LDcuMzgsNy43MS0yLjcxLjEyLTEwLjc2LDEuNTgtNC42NSw0LjQ5LDMuNDQsMS42Myw2LjIsNC44NCw4LjM5LDcuODYtMi42OS4zNC04LjkxLjM2LTcuMjUsMy43NCwxLjExLDIuMjcsNi4wMSw0LjM1LDcuOCw2LjctNi4wOS0uMTUtNS4zNiwxLjM0LTEuNzIsNS4wMSwyLjc0LDIuNzYsNC45Myw1LjksNy4xNyw5LjA2LTEuMzUuMjEtMy4yOC0xLjA1LTQuNDItLjU4LTIuNTEsMS4wMi0xLjA3Ljc4LS44LDIuNzEuNDQsMy4xNCwyLjA5LDYuNDcsMi42Miw5Ljc3LTEuMTktLjIyLTIuNDEtLjUyLTMuNjItLjYzLTEuMS0uMS0zLjAyLDEuMy0xLjI4LDEuNzgsMi42OS43NCw1Ljg4LDEuMDgsOC4yOSwyLjQ4LDUuMzMsMy4xMSw3LjUxLDEwLjgsNy44MywxNi41NS0zLjc0LTEuNzItNi45My0yLjc4LTUuMTEsMS45MlpNMzg1LjY0LDEwNy43OWMxLjg0LDIuMzEtNS40MSw1LjY3LTcuMSwyLjYxLS43OS0xLjQyLTQuMTUtNy43My01LjQyLTYuNy0yLjUsMi4wMiwzLjU1LDguNTIsNC43NSw5LjUzLTEuODksMS4yLTMuOTYsMS43OS02LjAzLjc4LTEuNTktLjc4LTIuNi0xLjk1LTMuNTktMy4zOS0uNzItMS4wNC0uODItNC4yNC0xLjQ0LTQuODItMy4xOS0yLjk3LTEuNDEsNC4yNi0uOTEsNS4zNy45MywyLjA3LDIuNCwyLjU4LjQsMy45OC0xLjI5LjktMy45NS4xNi01LjE1LS41LTIuNDItMS4zNS0zLjYtNC4wMi00LjExLTYuNjEtLjE3LS45Mi0xLjk3LTEuOTctMi43My0uOTMtLjQyLjU3LDEuMzgsNS4wMywxLjc4LDUuNzgsMS40MSwyLjcxLTMuNzQsNC41OC01Ljc3LDQuMy0xLjQ4LS4yLTIuOTYtLjY4LTMuOTctMS44LS42NS0uNzItMi4yMy01LjA4LTMuNjEtNC41My0zLjA4LDEuMjIsMi4zNyw1LjkzLDIuMTksNy0uNTgsMy41LTcuMzksMS4yMy04LjYyLS42Ni0xLjE1LTEuNzgtMS42OC03LjI0LTMuNjQtMS45My0uOTYsMi42LTMuMjEsNS4yMS02LjMxLDUuMTEtMS44LS4wNi0xLjk3LTEuMDctMy4zLTEuNS0xLjI3LS40Mi0yLjY3LjI3LTMuNjIsMC0yLjQ2LS42OS0zLjA3LTUuMTMtNC44Ni03LjgtMS42Ny0yLjUtMy42MS00LjE1LTYuMjktNS40OC0xLjIzLS42MS0yLjA5LTcuOS0yLjc3LTkuNTgtLjA4LS4xOS0uMTYtLjM5LS4yNC0uNTksNS44LDIuODgsNi40MS0uMzUsMy41MS01LjE1LTEuOTEtMy4xNy00LjMtNi4wOC02LjktOC43LDEuOTkuNjIsNi43NiwxLjkzLDQuMzgtMS44OC0xLjk5LTMuMTgtNC44Mi02LjExLTcuNzYtOC40NCwyLjI5LTEuMjIsNi44LS41OSw5LjUzLTEuMTQsMy4zLS42Niw2LjY3LTEuNTIsOC4xMy00LjY2LDIuNTgtNS41NiwyLjgxLTkuODYsOS4wOS0xMy43NywyLjk3LTEuODQsNi4zOC0zLjM4LDguMTktNi4yOSwxLjY5LTIuNzMsMy41OC01LjYyLDYuMDctNy43LDUuNTEtNC42MSwxMS41NS03LjMxLDE4LjUyLTguOTksMjcuMjEtNi41NSw1NS44Ny0zLjc3LDgzLjc1LTQuMDEsOC40LS4wNywxNi43OC0uMjYsMjUuMTgtLjEzLTMuOTgsMTAuOTctMjUuNTIsMTIuMDItMzQuODYsMTEuMS01Ljc0LS41Ny0xMi40OS0xLjA0LTE3LjgtMy40Ny0zLjM4LTEuNTUtMy40NiwxLjExLS4zOCwyLjQ5LDIuNzcsMS4yNCw1Ljk1LDEuNzksOC44NiwyLjU4LTEuMzIsMS42My0yLjg2LDIuOTQtNC4zOSw0LjM1LTcuMzEsNS41OS0xNi45NiwzLjMyLTI0LjIxLTEuMzctMS4xLS43MS0zLjM4LTMuMTItNC44MS0yLjUyLTIuNywxLjEzLDIuMjIsMy43NSwyLjk2LDQuMiwzLjUsMi4xNiw3LjAxLDMuODUsMTAuODQsNS4zMi01LjAxLDYuMTEtMTQuNjUsMS45MS0yMC4zNi0uNTItMS4yNi0uNTQtMi43MS0yLjEyLTMuODctMi40My0xLjQ5LS40LTQuNjguNTMtMi4wNSwxLjY0LDMuMSwxLjMxLDUuNDksMy45OCw4Ljg1LDQuNzEtMy41Miw0LjU3LTEzLjQ3LDIuMTctMTcuOTMuMzQtMS43NS0uNzItMy4zMy0xLjY3LTQuOTctMi42MS0yLjA2LTEuMTktMi44MS45Ni0uOTEsMi4yMSwzLjQ0LDIuMjYsNy4zMiwzLjM5LDExLjIyLDQuNi01LjU2LDMuMDItMTIuNjQsMi40LTE4LjI4LjA3LTEuMTItLjQ2LTIuMzItMS42Mi0zLjUzLTEuNDktMi42NC4zLjMzLDIuNiwxLjIsMywzLjU3LDEuNjYsNi43NCwyLjkxLDEwLjc0LDIuODMtNC4xOCw0LjAyLTExLjkzLDUuMDctMTcuMDIsMi0uNzMtLjQ0LTMuNC0xLjYyLTMuNTYtLjE3LS4xNiwxLjQ5LDMuMTEsMi42MSw0LjE0LDMuMTQsMi45MiwxLjQ5LDcuMiwxLjQzLDEwLjM0LjkxLTMuOTUsNC4wNS05LjE2LDUuNjItMTQuNzMsNC42MS00LjI1LS43Ny00LjQxLDEuMjQtLjM0LDIuMTksMi43Ny42NSw1LjkxLjU4LDguNzEuMTUtMi4wNyw0LjUxLTYuNzksNi44Ni0xMS42OCw2LjQ2LTIuMjMtLjE4LTYuOC0zLjMxLTguNTgtMi45Ny00LjUzLjg1LDIuMjMsMy41OCwzLjM5LDQuMDUsMi40Mi45OCw2LjY4Ljc4LDQuMTksMy45Mi0xLjM3LDEuNzMtNS4yNiwyLjMxLTcuMjUsMS43NS0xLjM1LS4zOC01LjQxLTMuNzItNi4xMy0zLjI1LTEuMzEuODUuODgsNC45NC0uMzMsNi42LTEuNiwyLjE4LTUuMTQsMi4zOC02LjY4LjEyLTIuMTMtMy4xNS0yLjM3LDEuMzMuMTIsMy4yOSwxLjkyLDEuNTIsNS43OS45NCw3LjQ4LS42OCwyLjg4LTIuNzcuMzQtNC41Niw1LjA4LTMuNzYsMi43OS40Nyw1LjIxLjYxLDcuNjctMS4wMywzLjE3LTIuMTEsMi40Ni0zLDUuNjktLjQ2LDQuNzYsMy43NiwxMC43Miw2LjI1LDE2Ljg5LDUuNTctNC45Myw0LjE1LTEyLjE5LDQuMjMtMTcuNzYsMS4yNS0uOTMtLjUtMi43Ni0zLjItNC4wOC0yLjUxLTIuMTksMS4xNC42NywzLjEsMS40MiwzLjY3LDIuNywyLjA3LDUuNzksMy4wNiw5LjA5LDMuNi01LjgzLDEuOTMtOC41LDEuNzUtMTQuMDQtLjQ2LTEuMzMtLjUzLTQuNzgtMS44Ny0yLjM3LDEuMTQsMS43MywyLjE3LDQuMzksMy4wMyw3LjA0LDMuNjUtMi4zNCwzLjE3LTYuMjgsNC4yOS05Ljg2LDIuODEtMS4wNy0uNDQtNC43LTMuNzUtNS4zNS0zLjcxLTIuMDkuMTMtMS44OSwzLjE4LTMuNDgsNC4zNS0xLjcsMS4yNC04LjIyLTEuNi02Ljg3LDEuMzUsMi4zNiw1LjE3LDguNTguNywxMC40OS0xLjk5LDQuNDUsMy44NywxMS4yLDQuNTEsMTUuNjcuNDMuNjktLjYyLDEuNS0yLjc3LDIuMDgtMy4xMywxLjA2LS42NiwzLjQ4LS4zMiw0Ljc4LS43LDMuMDMtLjg4LDUuNDQtMi45Nyw4LjE0LTQuMTksMS4zMS0uNTksNy42NC00LjM1LDguODMtNC4wOCwxLjIyLjI4LDUuMSw1LjI4LDYuNzMsNi4yNSw1LjUzLDMuMjksMTEuOTgsNC40LDE4LjMsMy41Mi0yLjAyLDIuNTEtNy4zMi4wNy0zLjc3LDQuNTRaTTM1My45Nyw3MC45MWMyLjUxLTEuMDgsNC43Mi0yLjQ3LDYuMTMtNC44Nyw4LjkyLDYuNDQsMTguMjgsOS43MiwyOS4zMiw5LjA4LTkuNzYsOS41Ni0yOS4yLDkuNjktMzUuNDUtNC4yMVpNMzczLjg5LDg0Ljg2Yy03LjMyLDYuMDMtMjEuNjYsNi43Ny0yOC41Ny0uNC0xLjAyLS44OC0xLjkzLTEuOS0yLjctMyw0LjI2LS45Niw4LjE3LTMuMTgsMTAuMTEtNy4yNCw0Ljk5LDYuODksMTIuNzUsMTAuMjksMjEuMTUsMTAuNjRaTTM4MS4xMSw3Mi4zNGMtMy4yOS0uMzEtMjAuMzMtNS4zOS0xNy43NC05LjM1LDEuMDctLjgzLDIuMTQtMi45NSwzLjE3LTMuNTMsMS4xNy0uNjUsMy43Mi0uNDcsNS4xMi0uOTUsMi4xLS43MiwzLjEyLTEuODMsNC45NS0uMzQsMS4zLDEuMDUsMi45NSwxLjg1LDQuNDcsMi41NSw3LDMuMjIsMTMuODcsNS4wMSwyMS41Miw1LjMyLTUuNzgsNS42My0xMy43Miw3LjAyLTIxLjQ5LDYuM1pNMzk2LjMxLDYzLjAyYy01LjMzLS41OS0xNC41OC0zLjU4LTE4LjUzLTcuNDEsMi4wMy4wOSw0Ljk2LS4xOSw2Ljc3LTEuMTIsMi44Ni0xLjQ3LDMuNzItMS45OSw2LjY4LTIuMDQsNC43Mi0uMDcsOS42NC42MywxMy42MS0yLjc3LDIuNzktMi4zOSwxMS40MSwxLjM2LDE1LjI4LDEuNTMsNC4xMi4xOSw4Ljg2LjQzLDEyLjgtLjkzLTcuMDUsMTEuMjYtMjQuMzcsMTUuMDEtMzYuNjIsMTIuNzRaTTQxMS45OSw0Ny4xYzIuOTctLjk3LDYuODktMS43MSw5LjAyLTQuMjIsMS4wNy0xLjI3LDIuNDItMi43MiwzLjc2LTMuNjksMS45Ni0xLjQxLjY4LTEuNSwzLjYzLTEuMjEsNy43Mi43NywxNi44MiwxLjM0LDI0LjI0LTEuNDItMS43MSwyLjAyLTMuODEsMy41Ni01Ljk5LDUuMDQtOS41OSw2LjkxLTIzLjUsOS4wNC0zNC42Niw1LjVaTTM2Ni4yOSw5MS41N2MxLjI1LS43MSw3Ljk5LTMuOTQsOC43LTMuNTEsMy40NCwyLjA5LDYuNzMsNC4yNSwxMC4zNyw1Ljk5LDMuNjMsMS41Miw3LjI3LDIuODksMTEuMjMsMy4xOC03LjI5LDYuODgtMjYuMzgsNC4xMS0zMC4zLTUuNjdaTTM5OS45Niw5NS4xNGMtNC43NC0uNTEtOS4wNi0xLjY0LTEzLjUyLTMuMzEtMi4zMS0uODctMTIuMzQtNC44MS03Ljc0LTcuMzcsNS44Ni0zLjQ3LDEzLjQ1LDEuNTQsMTkuOCwyLjY5LDguMzQsMS41MSwxNi40MiwxLjQ5LDI0LjguNDQtNS4wNyw2LjE3LTE1Ljc0LDguMzctMjMuMzQsNy41NVpNMzk2LjIzLDg0LjQ2Yy0zLjM1LS43OS02LjU0LTIuMDMtOS43NC0zLjIzLDMuODQtMy44NCw4LjQ0LTguODIsMTMuOTQtOC42Myw2LjEuMjEsMTIuMywyLjA3LDE4LjQyLDIuMTksMTQuMjEuMjgsMjcuNzktMS4zMSw0MS4xNy02LjI4LTE1Ljc3LDE1Ljc4LTQyLjQ2LDIwLjgxLTYzLjc5LDE1Ljk0Wk00NDUuNjQsNzAuMThjLTcuNTksMS40LTE1LjA5LDIuMTEtMjIuODEsMi4xMS02Ljk0LDAtMTMuNzUtMi4wNC0yMC41OS0yLjE3LDIuMjktMS41Nyw0LjU3LTQuOTMsNy42NC00LjYsMy42OS40LDcuNDMtMS42MiwxMC44OC0yLjUsNC4yNy0xLjc4LDkuMjUtNC41NCwxMi4xOS04LjIsMi4yNS0yLjc5LDIuNjctMi44NCw2LjE0LTEuODEsMi42My43OCw1LjM2LDEuMiw4LjA4LDEuNTMsMTEuNjksMS40NiwyMy4xOS4yNCwzNC4zNy0zLjM2LTcuMTIsMTAuNzMtMjMuNzMsMTYuNzQtMzUuOSwxOC45OVpNNDkyLjY4LDQxLjZjLTEzLjg3LDEzLjQ3LTM4LjQ5LDEyLjc1LTU1LjYzLDcuODEsNC44OS0yLjI5LDkuNDEtNC41NCwxMy44Ni03LjU4LDEuODYtMS4yNywzLjUtMy4wNCw1LjE3LTQuNTYsMS43Ni0xLjYsNS4xMS4wNyw3LjM5LjQ1LDExLjMxLDEuODcsMjEuMDIsMS42NCwzMi4zNS41Ny0xLjAzLDEuMTMtMi4wNCwyLjI2LTMuMTQsMy4zMVpNNDU5LjcsMzQuMThjMi4yNS0xLjUsNC41NC0yLjk3LDYuNTctNC43NiwxLjQxLTEuMjUsMi43OS00LjA0LDQuMjktNC44NiwwLDAsMTEuMjQtLjA4LDE0Ljk3LjAzLDEwLjMzLjI5LDMxLjctLjMyLDMxLjctLjMyLTExLjUyLDE0Ljc3LTQxLjI3LDEzLjk3LTU3LjUzLDkuOTFaTTMwMi42NywxMTEuMjljLjI1LDEuODQtLjA4LDQuNjItMS4wMyw1Ljk1LS42OCwxLjE3LTEuNzQsMS41NS0zLjIyLS4wMi0xLjEyLTEuMTktMS0zLjM4LTIuNDYtNC43NS0xLjI0LTEuMTctMi41OC0xLjQtMy4xNC0zLjE3LjA4LS4wMy4xNi0uMDQuMjUtLjA2LS4wMy0uMDctLjA2LS4xMi0uMDgtLjIsMy4xOS0xLjAyLDUuMDgsMi43LDcuNSwzLjg0LS4zLTEuMjYtMS4wOC0zLjU2LS4zOC00LjMxLjA5LS4yMS4yMS0uMzguNDItLjQ2LDEuMzYtLjUsMS45MSwyLjA2LDIuMTQsMy4xN1pNMjkwLjIsODNjLS4yLTEuMjItMS4yLTQuMTMtLjU0LTQuNTcuMTItLjM5LjQ3LS40NywxLjIxLjA4LDEuNDksMS4xMSwxLjgyLDQuMiwxLjg3LDUuOTUuMTIuODItLjAzLDIuNzMtLjc5LDMuNi0uMjguNDMtLjY0LjcyLTEuMTQuNjktLjU5LS4wMy0yLjEyLTMuMTYtMi40OS0zLjY3LTEuNTUtMi4xNS02Ljk3LTQuMjMtNi41Ny02LjUyLjA1LDAsLjExLjAxLjE2LDAsMC0uMDktLjAxLS4xNywwLS4yNiwzLjI2LS4yMSw1Ljk4LDIuNyw4LjI5LDQuNjlaTTI4NS40NSwxMTAuNGMtLjA5LjM3LS4yNS42Ny0uNDQuOTMtLjkyLDEuNjgtMy4zOSwxLjctNC45NiwyLjkzLS44MS42My00LjY3LDYuMTktNC42NywyLjc4LDAtMi4zNC4zNy02LjQ1LDIuMDQtOC45NC45NS0xLjU2LDIuMzYtMi41OCw0LjQzLTIuMy4yNC4yNC4wNC42OS0uMzUsMS4yNi0uNTIuODYtMS42NiwyLjA4LTIuNTQsMy4zNS0uNTQuODMtLjk1LDEuNjgtLjk3LDIuNDUsMi4xMi0xLjQ3LDQuNzgtMy4zNCw3LjQ3LTIuNDdaTTI5Mi45OSwxMDIuNDJjLS41NS45Mi0xLjIxLDEuMzMtMS44NC4wNS0xLjItMi40My0yLjI0LTMuOTYtNC4xNi01Ljk3LTEuMzktMS40NC0zLjU4LS44OS0zLjY0LTMuMDkuMDcsMCwuMTQsMCwuMjEsMC0uMDEtLjA5LS4wNC0uMTYtLjA0LS4yNSwzLjQ5LS4yOSw2LjUxLDEuODgsOC41Myw0LjU1LjM1LTEuNTgtLjc2LTQuODQtLjAzLTUuNDQuMTgtLjQ5LjY3LS41MiwxLjc4LjMyLDEuMjEsMS45OS44OCwzLjk5LjU3LDYuMTgtLjA4LjU5LS42NSwyLjYyLTEuMzcsMy42NVpNMjA2LjY1LDE3NS41NmwzLjAyLjY0LTEuNTMsNy4xN2MtLjQ4LDIuMjYtMi40MiwzLjU4LTUuMDQsMy41OC0uNTksMC0xLjIyLS4wNy0xLjg3LS4yMS0xLjc0LS4zNy0zLjEyLTEuMTMtNC4wMS0yLjItLjg4LTEuMDYtMS4yMS0yLjM3LS45My0zLjY5bDEuNTItNy4xNiwzLjAyLjY0LTEuNDMsNi43M2MtLjE3LjgxLS4xMiwxLjQ4LjE2LDEuOTguMzUuNjIsMS4wOCwxLjA1LDIuMTcsMS4yOCwyLjAxLjQzLDMuMDctLjIsMy40Ni0yLjA0bDEuNDMtNi43MlpNMTg1LjY0LDE4MS4wM2w0LjQ1LjcxLS4zOSwyLjQyLTcuNS0xLjIsMS44OC0xMS42OSwzLjA1LjQ5LTEuNDksOS4yN1pNMTQ5LjIxLDE4NS42NmwxLjE0LDIuMTctOC4xNSw0LjI4LTUuNS0xMC40OCw4LjE1LTQuMjgsMS4xNCwyLjE3LTUuNDIsMi44NC44LDEuNTMsNS4yNi0yLjc2LDEuMTQsMi4xNy01LjI2LDIuNzYsMS4yOSwyLjQ1LDUuNDItMi44NFpNMTY5LjY0LDE3MC4xM2wtMi43NS0uMDQtLjE1LDExLjg0LDMuMDkuMDQuMDYtNC40NGguNDRjMS42Mi4wMywyLjk3LS4yMywzLjk1LS43MiwxLjI0LS42MiwxLjktMS42MywxLjkxLTIuOTEuMDQtMy4yNi0zLjQ4LTMuNzMtNi41Ni0zLjc3Wk0xNzIuMzYsMTc0Ljg0Yy0uNzMuMjYtMS43My4yNy0yLjQ0LjI3bC4wMy0yLjU1YzIuOTQuMDYsMy4yOC43NSwzLjI3LDEuMjgsMCwuMzUtLjExLjc0LS44NiwxLjAxWk0yNDkuOTcsMTg5LjYyYy41NS0uNDMuOTMtMS4wMiwxLjAzLTEuNjcuMi0xLjMzLS4zNS0yLjQzLTEuNTktMy4xOS0uODktLjU1LTIuMTYtLjk0LTMuODctMS4xOWwtMi40LS4zNi0xLjc1LDExLjcxLDQuMDQuNmMuNjEuMDksMS4xOS4xNCwxLjcyLjE0LDIuNTcsMCw0LjI1LTEuMDIsNC41Mi0yLjgzLjE4LTEuMjEtLjUxLTIuNDQtMS42OS0zLjIxWk0yNDUuODQsMTg2LjA2YzIuMi4zNSwyLjMxLjkyLDIuMjMsMS40Ny0uMDcuNDUtLjI3LjY4LS42OS43OS0uNTMuMTQtMS4yOS4wNy0xLjg3LS4wMWwuMzQtMi4yNVpNMjQ4LjYzLDE5Mi4yOWMtLjE1LDEuMDItMS43MywxLTMuMDQuODFsLS43OS0uMTIuMzYtMi40LjUyLjA4Yy45NC4xNCwxLjcxLjM2LDIuMjMuNjQuOC40My43NC44NC43Mi45OVpNMjMzLjIyLDE4MS4zMWwzLjAzLjYtMi4zLDExLjYxLTMuMDMtLjYsMi4zLTExLjYxWk0yNzAuODQsMTg1LjMzbC4wNyw3LjMyYy4wMywyLjgzLTIuMzgsNC43Ni02LDQuOC0uMDQsMC0uMDcsMC0uMTEsMC0xLjczLDAtMy4yMS0uNDQtNC4yOC0xLjI3LTEuMDktLjg0LTEuNy0yLjA1LTEuNzEtMy40bC0uMDctNy4zMiwzLjA5LS4wMy4wNyw2Ljg3YzAsLjgzLjIxLDEuNDcuNTksMS45LjQ3LjUzLDEuMjkuNzksMi40Ljc4LDIuMDUtLjAyLDIuOTUtLjg3LDIuOTMtMi43NGwtLjA3LTYuODcsMy4wOS0uMDNaTTIyNS4zNywxODMuNDFjLjI4LTEuMjgtLjM0LTIuNjMtMS42MS0zLjUzaDBjLTEuMTgtLjgxLTIuNzEtMS4xNS0zLjk0LTEuNDFsLTIuOC0uNjEtMi41MywxMS41NiwzLjAyLjY2LjkzLTQuMjYsMy4yMiw1LjE3LDMuOTMuODYtMy43Ny01Ljc4YzEuODMtLjEzLDMuMjItMS4xMywzLjU1LTIuNjZaTTIxOC45NywxODMuNDJsLjU1LTIuNTRjMS4wMi4yMywxLjc2LjQ5LDIuMjYuNzkuNzMuNDQuNzUuODUuNjgsMS4xNi0uMTMuNi0uNjUsMS4yLTMuNDkuNTlaTTI4OC40NCwxOTEuNDJjLjI5LDIuMjItMS43OCw0LjE5LTQuODEsNC41OS0uMzIuMDQtLjY0LjA2LS45NC4wNi0yLjI1LDAtNC4xLTEuMDktNC42Ni0yLjgzbC0uMi0uNjEsMy4xNC0uOS4wOC43M2MuMDMuMjYuMTYuNDguNC42Ny40Ni4zNiwxLjIxLjUxLDIuMDEuNDEsMS4xNi0uMTUsMi4wMS0uOTIsMS45MS0xLjcxLS4wOS0uNjUtLjk3LS45Mi0yLjI4LTEuMTNsLTEuMDYtLjE3Yy0xLjIzLS4yMS0zLjc4LS42NC00LjA2LTIuNzctLjEzLTEuMDIuMzMtMS45OSwxLjMxLTIuNzQuODMtLjY0LDEuOTYtMS4wOCwzLjItMS4yNCwxLjgzLS4yNCwzLjQzLjIxLDQuNTEsMS4yNmwuNTguNTYtMi40NywxLjQ3LS4zNC0uMzFjLS41My0uNDktMS4xMS0uNjQtMS45OS0uNTItLjQ5LjA2LS45OS4yNS0xLjMzLjUtLjE2LjEyLS40My4zNi0uNC42MS4wMi4xMS4xOC40OSwxLjcyLjdsMS4xLjE2YzEuOTguMjgsNC4yOS45MSw0LjU5LDMuMjJaTTMxNy4zNywxODUuNGMuNTIsMi43OS0xLjUxLDUuMTEtNS4wNyw1Ljc4LS41OC4xMS0xLjE0LjE2LTEuNjguMTYtMS4wNywwLTIuMDUtLjIyLTIuODctLjY1LTEuMjItLjY0LTIuMDMtMS43Mi0yLjI4LTMuMDVsLTEuMzUtNy4yLDMuMDQtLjU3LDEuMjcsNi43NmMuMTUuODIuNDYsMS40MS45MSwxLjc3LjU2LjQ0LDEuNC41NSwyLjUuMzUsMi4wMS0uMzgsMi43Ni0xLjM3LDIuNDEtMy4yMWwtMS4yNy02Ljc2LDMuMDQtLjU3LDEuMzUsNy4yWk0zMzUuMzUsMTgyLjA3bC0xLjIxLTcuMTEsMy4wNC0uNTIsMi4xNiwxMi43LTEyLjM4LTYuMzQsMS4yMiw3LjE4LTMuMDUuNTItMi4xOC0xMi43NywxMi4zOCw2LjM0Wk0zNjYuMDksMTg1LjQ0bC0zLjA2LS45NSw3LjM5LTExLjU0LDIuNDksOS44OSw3LjY2LTYuNzQtLjQ3LDEzLjctMy4wNi0uOTUuMzctNi4yNS02LjA4LDUuMy0yLTcuODEtMy4yNCw1LjM2Wk0zNDUuNjUsMTgwLjYxbC0uNDgtNy4zMSwzLjA4LS4yLjQ1LDYuODZjLjEyLDEuODcsMS4wOSwyLjY1LDMuMTMsMi41MSwyLjA0LS4xMywyLjktMS4wMywyLjc4LTIuOWwtLjQ1LTYuODYsMy4wOC0uMi40OCw3LjMxYy4wOSwxLjM1LS40MiwyLjYtMS40NSwzLjUyLTEuMDMuOTMtMi41MSwxLjQ5LTQuMjgsMS42LS4yMi4wMS0uNDMuMDItLjY1LjAyLTMuMjcsMC01LjUzLTEuNy01LjctNC4zNVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy03IiBkPSJNMzk0LjI4LDIwOS44NWMtMS4zMy0uNzItMi43NC0xLjUtNC4yLTIuMzEtMTAuMjYtNS43LTIzLjA0LTEyLjc5LTM0LjA0LTEyLjc5LTEuMzMsMC0yLjYyLjExLTMuODIuMzItMi4yNS41NC00LjQ2LDEuMDUtNi42NywxLjU1LDQxLjEyLDI2LjQ4LDY4LjQzLDcyLjY0LDY4LjQzLDEyNS4wOCwwLDcwLjg5LTQ5Ljg3LDEzMC4zNS0xMTYuMzcsMTQ1LjE0LTEuMywxLjMzLTIuNjMsMi42Ni0zLjk2LDMuOTgtLjA4LjA4LS4xNS4xNS0uMjMuMjMtMS44NSwxLjg0LTMuNzMsMy42OC01LjY0LDUuNS0uMjEuMi0uNDEuNC0uNjIuNi0xLjc3LDEuNjgtMy41NywzLjM2LTUuMzksNS4wMy0uMzQuMzEtLjY3LjYzLTEuMDEuOTQtMi4xMiwxLjkzLTQuMjYsMy44NS02LjQ1LDUuNzZsLTUuMDEsNC40NWM5Mi44Mi0yLjE0LDE2Ny42OC03OC4yOSwxNjcuNjgtMTcxLjYyLDAtNDIuMTMtMTUuMjYtODAuNzUtNDAuNTMtMTEwLjY2LS43My0uNC0xLjQ1LS44LTIuMTgtMS4xOVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy03IiBkPSJNMjQ5Ljg0LDQ4My4xMWMtLjMzLS4zLS42Ni0uNjEtLjk5LS45Mi0xLjgzLTEuNjctMy42My0zLjM2LTUuNDEtNS4wNS0uMi0uMTktLjQtLjM5LS42LS41OC0xLjkyLTEuODMtMy44LTMuNjctNS42Ni01LjUyLS4wNy0uMDctLjE0LS4xNC0uMjEtLjIyLTEuMzMtMS4zMy0yLjY3LTIuNjYtMy45Ny0zLjk5LTY2LjUtMTQuNzktMTE2LjM3LTc0LjI1LTExNi4zNy0xNDUuMTQsMC01Mi40NiwyNy4zMi05OC42Myw2OC40Ny0xMjUuMS0yLjE4LS41LTQuMzUtMS02LjU2LTEuNTMtMS4yMS0uMjEtMi40OS0uMzItMy44Mi0uMzItMTEsMC0yMy43Nyw3LjA5LTM0LjA0LDEyLjc5LTEuNDcuODEtMi44NywxLjU5LTQuMiwyLjMxLS44MS40NC0xLjYyLjg5LTIuNDQsMS4zNC0yNS4yLDI5Ljg5LTQwLjQxLDY4LjQ1LTQwLjQxLDExMC41MSwwLDkzLjMzLDc0Ljg2LDE2OS40OCwxNjcuNjgsMTcxLjYybC01LjAyLTQuNDVjLTIuMTgtMS45MS00LjMzLTMuODMtNi40NS01Ljc2WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTciIGQ9Ik0yMjEuNTcsMTU1LjY5YzIuMTguNTgsNC4zNSwyLjk5LDUuNTYsNC4wMi43OC0xLjY2LDIuNTctMS44Niw0LjA5LTEuMzEsMi42Mi0xLjE4LDQuNDYtMy4zMiw1Ljc1LTUuOTItLjAyLS4wMy0uMDQtLjA2LS4wNi0uMDktNS4xOS44Ny0xMC4zMSwxLjk4LTE1LjMzLDMuM1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy03IiBkPSJNMjk4LjE2LDE1NC40M2MuOTgsMS42OCwyLjE1LDIuNTcsNC41MSw0LjAyLDEuNDctLjUxLDMuMi0uMjgsMy45MiwxLjM2LDEuMDQtLjg2LDIuNzktMi43MSw0LjYyLTMuNTMtMy44Ny0xLjA4LTcuOC0yLjAzLTExLjc3LTIuODMtLjM3LjM1LS43OC42OC0xLjI4Ljk4WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTciIGQ9Ik0yNTMuMTQsMTY3LjY0YzEuMzMsMS43NiwyLjQ0LDIuODcsMy4xNiw0LjA4LDMuMDkuMjIsNi4xMS4zNiw5LjA3LjM5LDQuMDctLjA0LDguMjMtLjI3LDEyLjU4LS42OC43MS0xLjM2LDEuOS0yLjQ2LDMuMzgtNC4zNiwxLjYxLTIuMzYsMy42OS0zLjk4LDUuMTctNS45MmwtMy4xNCwyLjE5Yy0xLjA3Ljc1LTIuMiwxLjQzLTMuNCwxLjk1LTEuOTQuODItNC41MiwyLjc1LTYuNjUsMS4zMy0yLjg3LTEuOTItMi42Ni4yNy00LjY5LDIuMjYtLjA0LjA0LTEuMDQuOTUtMS40NC45My0yLjk5LS4xNy00LjAxLTUuMzQtNS42Ni00LjY0LTEuNDYuNjItMi4yNSwxLjExLTMuNjUsMS4xLS45NiwwLTEuODEtLjQyLTIuNjItLjkzLTEuMzMtLjgzLTEuMzMtMS40NC00LjQ5LTMuMDUtLjc0LS4zOC0yLjA4LTEuMi0zLjc2LTIuMjcuNzYsMS41NiwxLjkxLDIuODYsMy4wNywzLjg1Ljc5LjY3LDEuOTMsMi40LDMuMDYsMy43N1oiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy03IiBkPSJNMzI2LjY5LDE2MS42Yy4xMS0uMDMuMjMtLjA2LjM0LS4wOS0zLjg1LTEuNDktNy43OC0yLjgzLTExLjc3LTQuMDUuMjcuNTguNiwxLjQyLjk0LDIuMjksMi4xNS4xMyw1LjUuODksNy45OCwyLjUzLjg0LS4yMywxLjY4LS40NiwyLjUtLjY4WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTciIGQ9Ik0yMDcuOTIsMTYyLjY1YzIuNjktMi4xMiw2LjcxLTMuMDksOS4yNS0zLjIuNTMtMS4yNywxLjA2LTIuNDcsMS4zNC0yLjkzLTUuMDYsMS40NC0xMC4wMiwzLjA4LTE0Ljg4LDQuOTYuMTQuMDQuMjguMDguNDIuMTEsMS4yOC4zNSwyLjU3LjcsMy44NiwxLjA1WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0yNTMuMzMsMjk0Ljc4YzIuNjUtLjQ5LDcuMzQtMS4wNiwxMS45Ny0xLjA5di0yNS4yNWgwYy0zOC4xNSwwLTc1LjA1LTkuNzEtOTQuNjItMTUuODgtMi42LDEzLjc0LTQuNzQsMzUuMDgtMS4xMyw2MS4yNywzLjY1LDI2LjQ4LDEyLjE4LDUyLjA4LDI1LjQ2LDc2LjY3bDEzLjY3LTEzLjY3LS40OC0xLjA1Yy0yLjQ0LTUuMzgtMy4zOS0xMS4yNi0zLjcyLTE1Ljg5LS4yLTIuODctLjExLTUuNzQuMTktOC42LjM2LTMuNDUuOTEtOC41OCwxLjA0LTkuNDcsMi40Mi0xNy4wMiwxNi4xMS0zNS4wOCwzMS4xOC00MS4xMmwxMS4xNi00LjQ3LS4wNi4wNmMxLjcyLS42NiwzLjUtMS4xOCw1LjM0LTEuNTFaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTI2Mi41Niw0MTUuMWwuMDktLjA1Yy0uMywwLS41OS4wMy0uODkuMDMtNS43MSwwLTEwLjg2LTEuNjItMTYuMzEtMy4zNC0xLjY2LS41Mi0zLjM1LTEuMDYtNS4wOS0xLjU1bC0xLjAzLS4yOS0xOS4wMiwxOS4wNmMxMi43MywxNi4yOCwyNy43MywzMi4wMyw0NC45OSw0Ny4yMmgwdi02MS4xOGwtMi43NC4wOVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0yIiBkPSJNNDU5LjUzLDIwOC45MWMtMjkuNzYtMTkuMTktNjUuNS0zOC05Ni41Ny00Ny4yMS00LjQ4LTEuMzMtOC4zNi0xLjk4LTEyLjI5LTEuOTgtMy40NCwwLTYuOTIuNS0xMC44OSwxLjQ5LTQuMzksMS4xLTguNzcsMi4zMS0xMy4xNiwzLjUxLjA4LjE0LjE3LjI4LjI1LjQzLDMuNjcsNy40My0yLjQ2LDIuNzUtMy43NywxLjk0LS42Mi0uMzgtMS4yNi0uNjYtMS45MS0uODktLjk3LjI2LTEuOTQuNTItMi45MS43Ny4xOSwxLjg4LjAyLDMuOTItLjU3LDUuNTYtLjI3LDEuNDUtMS45NCwzLjkzLTIuNzEsMS41NS0uMzktMi40Ny0xLjE5LTQuMS0yLjMtNS43MS0uMDYuMDEtLjEyLjAzLS4xOC4wNC0uOTMuMjMtMS44Ny40NS0yLjguNjcuNjYsMy4zOC41OCw2LjEyLTMuMTIsOS40LS44OC42NC0xLjItLjE2LTEuMjctMS41Ny0uMDktMS45MS0xLjI5LTQuMS0yLjYxLTYuMzEtNi42NiwxLjM4LTEzLjMyLDIuNTMtMTkuOTcsMy4zMy0xLjY1LDEuNS0zLjczLDQuNzItNC44NSwzLjQ3LS42NC0uNzktLjc0LTEuODctLjY4LTIuOS0zLjk1LjM1LTcuOS41OC0xMS44Ni42Mi0uMDIsMC0uMDUsMC0uMDcsMHYxOS44M2MxLjc0LS4xMywyLjUzLS45OCwyLjUxLTIuNzFsLS4wNy02Ljg3LDMuMDktLjAzLjA3LDcuMzJjLjAzLDIuNzMtMi4yMSw0LjYxLTUuNjEsNC43OHY5LjE3aDBzLjA1LDAsLjA3LDBjNS43LDAsMTQuMjctLjY0LDI1LjQzLTIuMzcsMjAuNDEtMy4xNiw0MC43MS03LjMyLDYwLjgtMTIuMTEsMS40NS0uMjYsMi45My0uMzgsNC40NC0uMzgsMTMuNDMsMCwyOC45NSw5LjY2LDM5LjY3LDE1LjQ3LDE0LjMxLDcuNzUsMjguMTQsMTYuNDMsNDEuNiwyNS41Ni0uOTQtNy4yNi0xLjg4LTE0LjUyLTIuODItMjEuNzcsOC4zNS0uNywxNi43LTEuMzksMjUuMDQtMi4wOVpNMjgzLjY0LDE5NmMtLjMyLjA0LS42NC4wNi0uOTQuMDYtMi4yNSwwLTQuMS0xLjA5LTQuNjYtMi44M2wtLjItLjYxLDMuMTQtLjkuMDguNzNjLjAzLjI2LjE2LjQ4LjQuNjcuNDYuMzYsMS4yMS41MSwyLjAxLjQxLDEuMTYtLjE1LDIuMDEtLjkyLDEuOTEtMS43MS0uMDktLjY1LS45Ny0uOTItMi4yOC0xLjEzbC0xLjA2LS4xN2MtMS4yMy0uMjEtMy43OC0uNjQtNC4wNi0yLjc3LS4xMy0xLjAyLjMzLTEuOTksMS4zMS0yLjc0LjgzLS42NCwxLjk2LTEuMDgsMy4yLTEuMjQsMS44My0uMjQsMy40My4yMSw0LjUxLDEuMjZsLjU4LjU2LTIuNDcsMS40Ny0uMzQtLjMxYy0uNTMtLjQ5LTEuMTEtLjY0LTEuOTktLjUyLS40OS4wNi0uOTkuMjUtMS4zMy41LS4xNi4xMi0uNDMuMzYtLjQuNjEuMDIuMTEuMTguNDksMS43Mi43bDEuMS4xNmMxLjk4LjI4LDQuMjkuOTEsNC41OSwzLjIyLjI5LDIuMjItMS43OCw0LjE5LTQuODEsNC41OVpNMzEyLjMsMTkxLjE4Yy0uNTguMTEtMS4xNC4xNi0xLjY4LjE2LTEuMDcsMC0yLjA1LS4yMi0yLjg3LS42NS0xLjIyLS42NC0yLjAzLTEuNzItMi4yOC0zLjA1bC0xLjM1LTcuMiwzLjA0LS41NywxLjI3LDYuNzZjLjE1LjgyLjQ2LDEuNDEuOTEsMS43Ny41Ni40NCwxLjQuNTUsMi41LjM1LDIuMDEtLjM4LDIuNzYtMS4zNywyLjQxLTMuMjFsLTEuMjctNi43NiwzLjA0LS41NywxLjM1LDcuMmMuNTIsMi43OS0xLjUxLDUuMTEtNS4wNyw1Ljc4Wk0zMjguMTksMTg3Ljk4bC0zLjA1LjUyLTIuMTgtMTIuNzcsMTIuMzgsNi4zNC0xLjIxLTcuMTEsMy4wNC0uNTIsMi4xNiwxMi43LTEyLjM4LTYuMzQsMS4yMiw3LjE4Wk0zNTYuMjgsMTgzLjM1Yy0xLjAzLjkzLTIuNTEsMS40OS00LjI4LDEuNi0uMjIuMDEtLjQzLjAyLS42NS4wMi0zLjI3LDAtNS41My0xLjctNS43LTQuMzVsLS40OC03LjMxLDMuMDgtLjIuNDUsNi44NmMuMTIsMS44NywxLjA5LDIuNjUsMy4xMywyLjUxLDIuMDQtLjEzLDIuOS0xLjAzLDIuNzgtMi45bC0uNDUtNi44NiwzLjA4LS4yLjQ4LDcuMzFjLjA5LDEuMzUtLjQyLDIuNi0xLjQ1LDMuNTJaTTM4MC4xLDE4OS44bC0zLjA2LS45NS4zNy02LjI1LTYuMDgsNS4zLTItNy44MS0zLjI0LDUuMzYtMy4wNi0uOTUsNy4zOS0xMS41NCwyLjQ5LDkuODksNy42Ni02Ljc0LS40NywxMy43WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTUiIGQ9Ik0yNDguNjMsMTkyLjI5Yy4wMi0uMTUuMDgtLjU2LS43Mi0uOTktLjUyLS4yOC0xLjI5LS41LTIuMjMtLjY0bC0uNTItLjA4LS4zNiwyLjQuNzkuMTJjMS4zLjIsMi44OC4yMSwzLjA0LS44MVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy01IiBkPSJNMTczLjIyLDE3My44M2MwLS41Mi0uMzMtMS4yMi0zLjI3LTEuMjhsLS4wMywyLjU1Yy43MSwwLDEuNzEtLjAxLDIuNDQtLjI3Ljc1LS4yNy44Ni0uNjYuODYtMS4wMVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy01IiBkPSJNMjIyLjQ2LDE4Mi44M2MuMDctLjMxLjA1LS43MS0uNjgtMS4xNi0uNS0uMy0xLjI0LS41Ni0yLjI2LS43OWwtLjU1LDIuNTRjMi44NS42MiwzLjM2LjAxLDMuNDktLjU5WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTUiIGQ9Ik0yNDcuMzcsMTg4LjMyYy40Mi0uMTEuNjItLjM0LjY5LS43OS4wOC0uNTUtLjAyLTEuMTItMi4yMy0xLjQ3bC0uMzQsMi4yNWMuNTguMDgsMS4zNS4xNiwxLjg3LjAxWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTUiIGQ9Ik0yMDcuMDMsMTY2Ljg0czAsLjAyLDAsLjAzYy4wMi0uMDIuMDQtLjA0LjA3LS4wNi0uMDIsMC0uMDQuMDItLjA2LjAzWiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTUiIGQ9Ik05My40NSwyMzIuNzhjMTMuNDYtOS4xNCwyNy4yOC0xNy44MSw0MS42LTI1LjU2LDEwLjcyLTUuOCwyNi4yMy0xNS40NywzOS42Ny0xNS40NywxLjUxLDAsMi45OS4xMiw0LjQ0LjM4LDIwLjA5LDQuNzksNDAuMzksOC45NSw2MC44LDEyLjExLDExLjE2LDEuNzMsMTkuNzMsMi4zNywyNS40MywyLjM3LS4wMiwwLS4wNSwwLS4wNywwdi05LjE3Yy0uMTMsMC0uMjYuMDItLjQuMDItLjA0LDAtLjA3LDAtLjExLDAtMS43MywwLTMuMjEtLjQ0LTQuMjgtMS4yNy0xLjA5LS44NC0xLjctMi4wNS0xLjcxLTMuNGwtLjA3LTcuMzIsMy4wOS0uMDMuMDcsNi44N2MwLC44My4yMSwxLjQ3LjU5LDEuOS40Ny41MywxLjI5Ljc5LDIuNC43OC4xNSwwLC4yOC0uMDIuNDItLjAzdi0xOS44M2MtMi43MS0uMDMtNS40MS0uMTYtOC4xMi0uMzQuMDksMS4xOS4wNywyLjU1LS43MywzLjQ4LTEuMjksMS4zNi0zLjY0LTIuNjktNS4zNy00LjAxLTYuNzktLjctMTMuNTgtMS43OC0yMC4zOC0zLjEyLDAsMCwwLDAtLjAxLDAtMS4zMywyLjEzLTIuNTIsNC4yMy0yLjY0LDYuMDktLjEsMS40NC0uNDUsMi4yNS0xLjM1LDEuNTgtMy41Ny0zLjI1LTMuNzgtNS45NS0zLjE0LTkuMTUtLjczLS4xNi0xLjQ1LS4zMS0yLjE4LS40OC0uMzktLjA5LS43OC0uMTgtMS4xNy0uMjctLjk5LDEuNDUtMS43MiwzLTIuMTIsNS4yNC0uODUsMi40Mi0yLjUzLS4xNS0yLjc3LTEuNjQtLjUtMS40Ny0uNjYtMy4yNC0uNTQtNC45My0xLjQ0LS4zNy0yLjg4LS43NC00LjMxLTEuMTMtLjIuMDQtLjQuMDctLjYuMS0yLjQuNy03LjIsNC40NS00LjEtMS4zNS00Ljk0LTEuMzUtOS44Ny0yLjcyLTE0LjgxLTMuOTctMy45Ny0uOTktNy40NS0xLjQ5LTEwLjg5LTEuNDktMy45MywwLTcuODEuNjUtMTIuMjksMS45OC0zMS4wNyw5LjIxLTY2LjgsMjguMDItOTYuNTcsNDcuMjEsOC4zNS43LDE2LjcsMS4zOSwyNS4wNCwyLjA5LS45NCw3LjI2LTEuODgsMTQuNTItMi44MiwyMS43N1pNMjQzLjE0LDE4My4yMWwyLjQuMzZjMS43MS4yNiwyLjk4LjY1LDMuODcsMS4xOSwxLjI0Ljc2LDEuNzksMS44NiwxLjU5LDMuMTktLjEuNjUtLjQ4LDEuMjQtMS4wMywxLjY3LDEuMTkuNzYsMS44OCwxLjk5LDEuNjksMy4yMS0uMjcsMS44MS0xLjk1LDIuODMtNC41MiwyLjgzLS41NCwwLTEuMTEtLjA0LTEuNzItLjE0bC00LjA0LS42LDEuNzUtMTEuNzFaTTIzMy4yMiwxODEuMzFsMy4wMy42LTIuMywxMS42MS0zLjAzLS42LDIuMy0xMS42MVpNMjE3LjAyLDE3Ny44NmwyLjguNjFjMS4yMy4yNywyLjc2LjYsMy45NCwxLjQxaDBjMS4yNy45LDEuODksMi4yNSwxLjYxLDMuNTMtLjMzLDEuNTMtMS43MiwyLjUyLTMuNTUsMi42NmwzLjc3LDUuNzgtMy45My0uODYtMy4yMi01LjE3LS45Myw0LjI2LTMuMDItLjY2LDIuNTMtMTEuNTZaTTE5Ni4zMSwxODAuODVsMS41Mi03LjE2LDMuMDIuNjQtMS40Myw2LjczYy0uMTcuODEtLjEyLDEuNDguMTYsMS45OC4zNS42MiwxLjA4LDEuMDUsMi4xNywxLjI4LDIuMDEuNDMsMy4wNy0uMiwzLjQ2LTIuMDRsMS40My02LjcyLDMuMDIuNjQtMS41Myw3LjE3Yy0uNDgsMi4yNi0yLjQyLDMuNTgtNS4wNCwzLjU4LS41OSwwLTEuMjItLjA3LTEuODctLjIxLTEuNzQtLjM3LTMuMTItMS4xMy00LjAxLTIuMi0uODgtMS4wNi0xLjIxLTIuMzctLjkzLTMuNjlaTTE4NC4wOCwxNzEuMjdsMy4wNS40OS0xLjQ5LDkuMjcsNC40NS43MS0uMzksMi40Mi03LjUtMS4yLDEuODgtMTEuNjlaTTE2Ni44OSwxNzAuMDlsMi43NS4wNGMzLjA3LjA0LDYuNi41LDYuNTYsMy43Ny0uMDIsMS4yOC0uNjgsMi4yOS0xLjkxLDIuOTEtLjk4LjUtMi4zMy43NS0zLjk1LjczaC0uNDRzLS4wNiw0LjQ0LS4wNiw0LjQ0bC0zLjA5LS4wNC4xNS0xMS44NFpNMTQ0Ljg1LDE3Ny4zNWwxLjE0LDIuMTctNS40MiwyLjg0LjgsMS41Myw1LjI2LTIuNzYsMS4xNCwyLjE3LTUuMjYsMi43NiwxLjI5LDIuNDUsNS40Mi0yLjg0LDEuMTQsMi4xNy04LjE1LDQuMjgtNS41LTEwLjQ4LDguMTUtNC4yOFoiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPg==" alt="Emblema do Sport Lisboa e Benfica" />
+        <div class="masthead-copy">
+          <div class="eyebrow">Sport Lisboa e Benfica · Auditoria Formal Independente</div>
           <h1>benficalean</h1>
-          <p class="hero-lead">
-            Radiografia matemática aos Estatutos e Regulamentos oficiais do <strong>Sport Lisboa e Benfica</strong> (Clube e Futebol, SAD) —
-            cada remissão quebrada, conflito de prazos e lacuna nas regras é verificada por computador com rigor matemático.
+          <p class="dek">
+            Análise exaustiva aos Estatutos e Regulamentos oficiais do Clube e da Futebol, SAD —
+            com cada remissão quebrada, conflito de prazos e lacuna nas regras verificada matematicamente.
           </p>
-        </div>
-        <svg class="shield-mark" viewBox="0 0 64 74" fill="none" aria-label="Escudo estilizado SLB">
-          <path d="M32 3L59 13V34C59 52 47 64 32 71C17 64 5 52 5 34V13L32 3Z" fill="rgba(255,255,255,0.12)" stroke="#E3C167" stroke-width="2.5"/>
-          <path d="M32 9L53 17V34C53 48 43 58 32 64C21 58 11 48 11 34V17L32 9Z" fill="rgba(139,0,16,0.55)" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
-          <path d="M12 31H52" stroke="#E3C167" stroke-width="2"/>
-          <path d="M32 14L44 26H20L32 14Z" fill="#E3C167" opacity="0.92"/>
-          <text x="32" y="49" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="14" font-weight="700" letter-spacing="1">SLB</text>
-        </svg>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-num">9</div>
-          <div class="kpi-label">Documentos Oficiais</div>
-          <div class="kpi-sub">3 do Clube · 6 da SAD</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-num">1 307</div>
-          <div class="kpi-label">Disposições Indexadas</div>
-          <div class="kpi-sub">256 artigos · n.ºs e alíneas</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-num">115 / 131</div>
-          <div class="kpi-label">Remissões Válidas</div>
-          <div class="kpi-sub">0 erros nos 6 docs da SAD</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-num gold">10</div>
-          <div class="kpi-label">Anomalias &amp; Conflitos</div>
-          <div class="kpi-sub">8 remissões · 1 numeração · 1 conflito</div>
         </div>
       </div>
     </header>
 
-    <!-- PLAIN-LANGUAGE EXPLAINER -->
-    <section class="section">
-      <div class="section-head">
-        <h2>Como funciona esta verificação?</h2>
-        <span class="section-kicker">Explicado sem linguagem técnica</span>
+    <!-- METRICS STRIP -->
+    <div class="metrics" role="region" aria-label="Resumo quantitativo">
+      <div class="metric">
+        <div class="metric-val">9</div>
+        <div class="metric-lbl">Documentos oficiais</div>
+        <div class="metric-sub">3 do Clube · 6 da SAD</div>
       </div>
-      <div class="steps-grid">
-        <div class="step-box">
-          <div class="step-num">Passo 1 · Leitura</div>
-          <h3>Catálogo completo dos textos</h3>
-          <p>Descarregámos os 9 documentos públicos de <strong>slbenfica.pt</strong> e separámos cada artigo, número e alínea em 1 307 peças identificadas.</p>
+      <div class="metric">
+        <div class="metric-val">1 307</div>
+        <div class="metric-lbl">Disposições indexadas</div>
+        <div class="metric-sub">256 artigos, n.ºs e alíneas</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">115 / 131</div>
+        <div class="metric-lbl">Remissões válidas</div>
+        <div class="metric-sub">0 erros nos 6 docs da SAD</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val accent">10</div>
+        <div class="metric-lbl">Anomalias verificadas</div>
+        <div class="metric-sub">8 remissões · 1 numeração · 1 conflito</div>
+      </div>
+    </div>
+
+    <!-- PLAIN-LANGUAGE NOTE -->
+    <div class="intro-grid">
+      <div>
+        <h2>O que é esta análise?</h2>
+        <p>
+          Os regulamentos de um clube funcionam como um mapa: um artigo remete para outro
+          (<em>«nos termos da alínea a) do n.º 3 do artigo 67.º»</em>) e fixa regras numéricas de votos, prazos e mandatos.
+          Após uma revisão estatutária profunda como a de 2025, é fácil ficarem pontas soltas.
+        </p>
+        <p>
+          Descarregámos os 9 documentos públicos de <strong>slbenfica.pt</strong> e submetemos todas as ligações e regras
+          ao <strong>Lean 4</strong> — um verificador matemático que valida cada conclusão sem margem para erro de leitura humana.
+        </p>
+      </div>
+      <div class="takeaway">
+        <div class="takeaway-item">
+          <strong>Clube (Estatutos &amp; Reg. Eleitoral 2025)</strong>
+          3 defeitos de texto/remissão, 1 conflito direto de prazos (48h vs. 24h) e 1 página oficial de outubro de 2025 ainda com o regulamento de 2021.
         </div>
-        <div class="step-box">
-          <div class="step-num">Passo 2 · Prova Matemática</div>
-          <h3>Um «árbitro» que não se engana</h3>
-          <p>Usámos o <strong>Lean 4</strong> (um verificador matemático de provas) para testar cada <em>«nos termos do artigo X»</em>. Se o Lean aceita a prova, o erro está mesmo no texto.</p>
-        </div>
-        <div class="step-box">
-          <div class="step-num">Passo 3 · Teste às Regras</div>
-          <h3>Caça a conflitos e lacunas</h3>
-          <p>Traduzimos regras de votos, eleições, mandatos e remunerações para equações lógicas para ver onde os documentos se contradizem ou deixam buracos.</p>
+        <div class="takeaway-item">
+          <strong>Benfica SAD (6 documentos)</strong>
+          Limpeza estrutural total: 0 remissões quebradas nos Estatutos da SAD e nos 5 regulamentos internos (incluindo o de junho de 2026).
         </div>
       </div>
-    </section>
+    </div>
 
     <!-- FINDINGS -->
-    <section class="section">
-      <div class="section-head">
-        <h2>Principais Descobertas</h2>
-        <span class="section-kicker">Cada ponto com prova verificada em Lean 4</span>
+    <section class="sec">
+      <div class="sec-head">
+        <h2>Principais descobertas</h2>
+        <span class="sec-note">Todas comprovadas sem exceção pelo verificador matemático</span>
       </div>
 
-      <div class="filter-bar" role="tablist" aria-label="Filtrar descobertas">
-        <button class="filter-btn active" data-filter="all">Todas (6)</button>
-        <button class="filter-btn" data-filter="estatutos">Estatutos 2025 (2)</button>
-        <button class="filter-btn" data-filter="eleitoral2025">Reg. Eleitoral 2025 (2)</button>
-        <button class="filter-btn" data-filter="repub2021">Republicação 2021 (1)</button>
-        <button class="filter-btn" data-filter="lacunas">Lacunas Lógicas (1)</button>
+      <div class="tabs" role="tablist" aria-label="Filtrar descobertas">
+        <button class="tab-btn active" data-filter="all">Todas (6)</button>
+        <button class="tab-btn" data-filter="estatutos">Estatutos 2025 (2)</button>
+        <button class="tab-btn" data-filter="eleitoral2025">Reg. Eleitoral 2025 (2)</button>
+        <button class="tab-btn" data-filter="repub2021">Republicação 2021 (1)</button>
+        <button class="tab-btn" data-filter="lacunas">Lacunas (1)</button>
       </div>
 
-      <div class="findings-list">
-        
-        <article class="finding-card" data-category="estatutos">
-          <div class="finding-head">
-            <span class="badge badge-red">Numeração + Remissão Quebrada</span>
-            <span class="finding-doc">Estatutos 2025 · Artigo 67.º e Artigo 69.º, n.º 3</span>
-          </div>
-          <h3>O Artigo 67.º tem dois números «1.» seguidos — e quebra a remissão do Artigo 69.º</h3>
-          <p class="finding-plain">Na redação oficial do Artigo 67.º (Constituição da Direção), aparecem dois parágrafos consecutivos numerados como «1.» seguidos de «2.». Por causa desse salto, não existe n.º 3. Dois artigos depois, o Artigo 69.º, n.º 3 remete para a «alínea a) do n.º 3 do artigo 67.º» para indicar quem substitui o Presidente da Direção — uma norma que não existe sob esse número.</p>
-          <div class="compare-grid">
-            <div class="quote-box quote-bad">
-              <div class="quote-label">Texto oficial encontrado</div>
-              <pre>Artigo 67.º: «1. A Direção é constituída (...) 1. O Presidente da Direção terá obrigatoriamente (...) 2. (...) a) Designar o Vice-Presidente que substitua o presidente...»
-Artigo 69.º, n.º 3: «...substituído pelo Vice-Presidente, designado nos termos da alínea a) do n.º 3 do artigo 67.º»</pre>
-            </div>
-            <div class="quote-box quote-fix">
-              <div class="quote-label">Diagnóstico / Correção</div>
-              <p>Renumerar o segundo «1.» do Artigo 67.º para «2.» e o atual «2.» para «3.», restaurando automaticamente a validade da remissão no Artigo 69.º, n.º 3.</p>
-            </div>
-          </div>
-          <div class="lean-foot">
-            <span class="lean-pill">Lean 4 verificado</span>
-            <code>BenficaLean.Audit.Proofs.anomaly_N_001 · defect_R_0039</code>
-          </div>
-        </article>
-        <article class="finding-card" data-category="estatutos">
-          <div class="finding-head">
-            <span class="badge badge-red">Autorreferência Errada</span>
-            <span class="finding-doc">Estatutos 2025 · Artigo 69.º, n.º 2</span>
-          </div>
-          <h3>O Artigo 69.º cita-se a si próprio em vez do Artigo 70.º (Vinculação do Clube)</h3>
-          <p class="finding-plain">O Artigo 69.º regula o «Modo de funcionamento e deliberações» da Direção. No seu n.º 2, para salvaguardar quando o Clube fica validamente obrigado perante terceiros, o texto remete para o próprio «artigo 69.º» — quando as regras de vinculação do Clube estão no artigo seguinte, o Artigo 70.º.</p>
-          <div class="compare-grid">
-            <div class="quote-box quote-bad">
-              <div class="quote-label">Texto oficial encontrado</div>
-              <pre>Artigo 69.º, n.º 2: «...sem prejuízo do Clube ficar validamente vinculado, nos termos do disposto no artigo 69.º destes Estatutos.»</pre>
-            </div>
-            <div class="quote-box quote-fix">
-              <div class="quote-label">Diagnóstico / Correção</div>
-              <p>Corrigir «artigo 69.º» para «artigo 70.º» (Vinculação do SPORT LISBOA E BENFICA).</p>
-            </div>
-          </div>
-          <div class="lean-foot">
-            <span class="lean-pill">Lean 4 verificado</span>
-            <code>BenficaLean.Audit.Proofs.defect_R_0037</code>
-          </div>
-        </article>
-        <article class="finding-card" data-category="eleitoral2025">
-          <div class="finding-head">
-            <span class="badge badge-gold">Conflito Normativo</span>
-            <span class="finding-doc">Estatutos 2025 (Art. 64.º, n.º 5) vs. Reg. Eleitoral 2025 (Art. 5.º, n.º 8)</span>
-          </div>
-          <h3>Prazo para corrigir candidaturas: Estatutos dão 48 horas, Regulamento Eleitoral só dá 24 horas</h3>
-          <p class="finding-plain">Existe uma contradição direta entre a lei fundamental do Clube e o Regulamento Eleitoral publicado a 3 de setembro de 2025. Se uma candidatura tiver uma irregularidade formal e a corrigir ao fim de 36 horas, está dentro do prazo pelos Estatutos mas fora do prazo pelo Regulamento.</p>
-          <div class="compare-grid">
-            <div class="quote-box quote-bad">
-              <div class="quote-label">Texto oficial encontrado</div>
-              <pre>Estatutos 2025, Art. 64.º, n.º 5: «...dando um prazo de quarenta e oito horas para a correção de qualquer deficiência...»
-Reg. Eleitoral 2025, Art. 5.º, n.º 8: «Em caso de irregularidades formais, a mesa concederá um prazo de 24 horas...»</pre>
-            </div>
-            <div class="quote-box quote-fix">
-              <div class="quote-label">Diagnóstico / Correção</div>
-              <p>Sendo os Estatutos hierarquicamente superiores, o Regulamento Eleitoral deve alinhar o prazo de correção para 48 horas.</p>
-            </div>
-          </div>
-          <div class="lean-foot">
-            <span class="lean-pill">Lean 4 verificado</span>
-            <code>BenficaLean.Rules.Elections.cure_deadline_conflict (testemunha: 36h)</code>
-          </div>
-        </article>
-        <article class="finding-card" data-category="eleitoral2025">
-          <div class="finding-head">
-            <span class="badge badge-red">Remissão Inexistente</span>
-            <span class="finding-doc">Regulamento Eleitoral 2025 (03/09/2025) · Artigo 5.º, n.º 4</span>
-          </div>
-          <h3>Regulamento Eleitoral cita um «Artigo 47.º, n.º 4» dos Estatutos de 2025 que não existe</h3>
-          <p class="finding-plain">Ao exigir que cada lista de candidatura seja subscrita por sócios que representem pelo menos 10 000 votos, o Regulamento Eleitoral de 2025 invoca o «artigo 47.º, n.º 4 dos Estatutos de 2025». Porém, o Artigo 47.º (Órgãos sociais) só tem dois números (n.º 1 e n.º 2).</p>
-          <div class="compare-grid">
-            <div class="quote-box quote-bad">
-              <div class="quote-label">Texto oficial encontrado</div>
-              <pre>Reg. Eleitoral 2025, Art. 5.º, n.º 4: «...representando na sua totalidade, pelo menos, 10 000 votos, nos termos do artigo 47.º, n.º 4 dos Estatutos de 2025.»</pre>
-            </div>
-            <div class="quote-box quote-fix">
-              <div class="quote-label">Diagnóstico / Correção</div>
-              <p>A norma dos 10 000 votos para propositura de candidaturas consta no Artigo 64.º, n.º 7 dos Estatutos de 2025.</p>
-            </div>
-          </div>
-          <div class="lean-foot">
-            <span class="lean-pill">Lean 4 verificado</span>
-            <code>BenficaLean.Audit.Proofs.defect_R_0056 · defect_R_0056_target_absent</code>
-          </div>
-        </article>
-        <article class="finding-card" data-category="repub2021">
-          <div class="finding-head">
-            <span class="badge badge-dark">Texto Desatualizado (5 erros)</span>
-            <span class="finding-doc">slbenfica.pt (publicado a 02/10/2025) · Artigos 5.º, 6.º, 31.º e 35.º</span>
-          </div>
-          <h3>A página de 2 de outubro de 2025 para as eleições de 25 de outubro republicou o regulamento de 2021</h3>
-          <p class="finding-plain">Numa publicação oficial de 02/10/2025 intitulada para as eleições de 25 de outubro de 2025, o corpo do texto corresponde ainda ao Regulamento Eleitoral de 2021 (chegando a referir «9 de outubro de 2021»). Face aos Estatutos de 2025, falham 4 remissões (Artigos 29.º, 54.º n.º 1 c) e 55.º n.º 2 a)), além de um erro interno no Artigo 31.º alínea c), que cita «o número anterior» num artigo sem números.</p>
-          <div class="compare-grid">
-            <div class="quote-box quote-bad">
-              <div class="quote-label">Texto oficial encontrado</div>
-              <pre>Preâmbulo (02/10/2025): «...visa regular as próximas eleições (...) a realizar no dia 9 de outubro de 2021...»
-Art. 31.º, c): «...como previsto no número anterior...» (o Artigo 31.º só tem alíneas a) a e), não tem números).</pre>
-            </div>
-            <div class="quote-box quote-fix">
-              <div class="quote-label">Diagnóstico / Correção</div>
-              <p>Substituir ou arquivar a página de 02/10/2025, apontando os sócios apenas para o Regulamento Eleitoral de 2025.</p>
-            </div>
-          </div>
-          <div class="lean-foot">
-            <span class="lean-pill">Lean 4 verificado</span>
-            <code>BenficaLean.Audit.Proofs.defect_R_0069 · R_0074 · R_0075 · R_0092 · R_0094</code>
-          </div>
-        </article>
-        <article class="finding-card" data-category="lacunas">
-          <div class="finding-head">
-            <span class="badge badge-gold">Lacuna Lógica Provada</span>
-            <span class="finding-doc">Estatutos 2025 · Artigo 50.º, n.º 1, alínea b) e Artigo 64.º, n.º 2–3</span>
-          </div>
-          <h3>Três lacunas estruturais encontradas na formalização matemática das regras</h3>
-          <p class="finding-plain">Ao traduzir as regras dos Estatutos de 2025 para matemática pura, o Lean 4 construiu contraexemplos concretos para três situações não fechadas no texto: (1) um Presidente com 3 mandatos consecutivos na Direção pode candidatar-se logo no 4.º mandato à Presidência da Mesa da AG, Conselho Fiscal ou Comissão de Remunerações; (2) Vice-Presidentes não têm qualquer limite de mandatos; (3) um empate exato 50%–50% numa 2.ª volta eleitoral não tem critério de desempate previsto no Artigo 64.º.</p>
-          <div class="compare-grid">
-            <div class="quote-box quote-bad">
-              <div class="quote-label">Texto oficial encontrado</div>
-              <pre>Art. 50.º, n.º 1, b): «...sendo que o impedimento apenas abrange candidaturas ao órgão em que exerceram o mandato.»
-Art. 64.º, n.º 2: «...considerando-se eleitas as listas que obtiverem a maioria absoluta dos votos validamente expressos.»</pre>
-            </div>
-            <div class="quote-box quote-fix">
-              <div class="quote-label">Diagnóstico / Correção</div>
-              <p>Decisões de desenho estatutário a clarificar numa futura revisão ou no Regulamento Eleitoral (em especial o desempate em 2.ª volta).</p>
-            </div>
-          </div>
-          <div class="lean-foot">
-            <span class="lean-pill">Lean 4 verificado</span>
-            <code>Governance.three_term_direcao_president_may_run_for_mag · Elections.round2_exact_tie_has_no_absolute_majority</code>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- CORPUS COVERAGE -->
-    <section class="section">
-      <div class="section-head">
-        <h2>O que foi analisado (Clube vs. SAD)</h2>
-        <span class="section-kicker">Dimensão em disposições e estado das remissões</span>
-      </div>
-      <div class="corpus-list">
-        
-          <div class="doc-row">
-            <div class="doc-meta">
-              <div class="doc-title-line">
-                <span class="ent-tag ent-clube">Clube</span>
-                <a href="https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/clube/estatutos/___Novos-Estatutos-SL-Benfica-proposta-final-2025.pdf" target="_blank" rel="noopener noreferrer">Estatutos do Sport Lisboa e Benfica (Proposta Final 2025)</a>
-              </div>
-              <div class="doc-sub">97 artigos · 541 disposições · 55 remissões</div>
-            </div>
-            <div class="doc-bar-wrap">
-              <div class="doc-bar-track">
-                <div class="doc-bar-fill bar-err" style="width: 100%"></div>
-              </div>
-              <div class="doc-status"><span class="status-err">3 erros</span></div>
-            </div>
-          </div>
-          <div class="doc-row">
-            <div class="doc-meta">
-              <div class="doc-title-line">
-                <span class="ent-tag ent-clube">Clube</span>
-                <a href="https://www.slbenfica.pt/pt-pt/agora/noticias/2025/09/03/clube-benfica-regulamento-eleitoral-para-as-eleicoes-dos-orgaos-sociais-dia-25-de-outubro-2025" target="_blank" rel="noopener noreferrer">Regulamento Eleitoral — Eleições 2025 (publicado 03/09/2025)</a>
-              </div>
-              <div class="doc-sub">25 artigos · 152 disposições · 12 remissões</div>
-            </div>
-            <div class="doc-bar-wrap">
-              <div class="doc-bar-track">
-                <div class="doc-bar-fill bar-warn" style="width: 28%"></div>
-              </div>
-              <div class="doc-status"><span class="status-warn">1 erro + 1 conflito</span></div>
-            </div>
-          </div>
-          <div class="doc-row">
-            <div class="doc-meta">
-              <div class="doc-title-line">
-                <span class="ent-tag ent-clube">Clube</span>
-                <a href="https://www.slbenfica.pt/pt-pt/agora/noticias/2025/10/02/clube-benfica-regulamento-eleitoral-para-as-eleicoes-dos-orgaos-sociais-dia-25-de-outubro" target="_blank" rel="noopener noreferrer">Regulamento Eleitoral (texto de 2021 republicado em 02/10/2025)</a>
-              </div>
-              <div class="doc-sub">39 artigos · 156 disposições · 28 remissões</div>
-            </div>
-            <div class="doc-bar-wrap">
-              <div class="doc-bar-track">
-                <div class="doc-bar-fill bar-err" style="width: 29%"></div>
-              </div>
-              <div class="doc-status"><span class="status-err">5 erros</span></div>
-            </div>
-          </div>
-          <div class="doc-row">
-            <div class="doc-meta">
-              <div class="doc-title-line">
-                <span class="ent-tag ent-sad">SAD</span>
-                <a href="https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/estatutos-regulamentos/estatutos.pdf" target="_blank" rel="noopener noreferrer">Estatutos da SL Benfica – Futebol, SAD</a>
-              </div>
-              <div class="doc-sub">33 artigos · 132 disposições · 19 remissões</div>
-            </div>
-            <div class="doc-bar-wrap">
-              <div class="doc-bar-track">
-                <div class="doc-bar-fill bar-sad" style="width: 24%"></div>
-              </div>
-              <div class="doc-status"><span class="status-ok">0 erros</span></div>
-            </div>
-          </div>
-          <div class="doc-row">
-            <div class="doc-meta">
-              <div class="doc-title-line">
-                <span class="ent-tag ent-sad">SAD</span>
-                <a href="https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/estatutos-regulamentos/regulamento-conselho-administracao.pdf?v=1" target="_blank" rel="noopener noreferrer">Regulamento do Conselho de Administração (SAD)</a>
-              </div>
-              <div class="doc-sub">15 artigos · 92 disposições · 8 remissões</div>
-            </div>
-            <div class="doc-bar-wrap">
-              <div class="doc-bar-track">
-                <div class="doc-bar-fill bar-sad" style="width: 17%"></div>
-              </div>
-              <div class="doc-status"><span class="status-ok">0 erros</span></div>
-            </div>
-          </div>
-          <div class="doc-row">
-            <div class="doc-meta">
-              <div class="doc-title-line">
-                <span class="ent-tag ent-sad">SAD</span>
-                <a href="https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/estatutos-regulamentos/regulamento-comissao-executiva.pdf?v=1" target="_blank" rel="noopener noreferrer">Regulamento da Comissão Executiva (SAD)</a>
-              </div>
-              <div class="doc-sub">12 artigos · 44 disposições · 0 remissões</div>
-            </div>
-            <div class="doc-bar-wrap">
-              <div class="doc-bar-track">
-                <div class="doc-bar-fill bar-sad" style="width: 8%"></div>
-              </div>
-              <div class="doc-status"><span class="status-ok">0 erros</span></div>
-            </div>
-          </div>
-          <div class="doc-row">
-            <div class="doc-meta">
-              <div class="doc-title-line">
-                <span class="ent-tag ent-sad">SAD</span>
-                <a href="https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/estatutos-regulamentos/regulamento-conselho-fiscal.pdf" target="_blank" rel="noopener noreferrer">Regulamento do Conselho Fiscal (SAD)</a>
-              </div>
-              <div class="doc-sub">11 artigos · 82 disposições · 5 remissões</div>
-            </div>
-            <div class="doc-bar-wrap">
-              <div class="doc-bar-track">
-                <div class="doc-bar-fill bar-sad" style="width: 15%"></div>
-              </div>
-              <div class="doc-status"><span class="status-ok">0 erros</span></div>
-            </div>
-          </div>
-          <div class="doc-row">
-            <div class="doc-meta">
-              <div class="doc-title-line">
-                <span class="ent-tag ent-sad">SAD</span>
-                <a href="https://media.slbenfica.pt/-/media/BenficaDP/Images/pdf/instituicao/sad/estatutos-regulamentos/regulamento-da-comissao-de-controlo-interno-e-partes-relacionadas.pdf" target="_blank" rel="noopener noreferrer">Regulamento da Comissão de Controlo Interno e Partes Relacionadas (SAD)</a>
-              </div>
-              <div class="doc-sub">12 artigos · 45 disposições · 2 remissões</div>
-            </div>
-            <div class="doc-bar-wrap">
-              <div class="doc-bar-track">
-                <div class="doc-bar-fill bar-sad" style="width: 8%"></div>
-              </div>
-              <div class="doc-status"><span class="status-ok">0 erros</span></div>
-            </div>
-          </div>
-          <div class="doc-row">
-            <div class="doc-meta">
-              <div class="doc-title-line">
-                <span class="ent-tag ent-sad">SAD</span>
-                <a href="https://media.slbenfica.pt/-/media/BenficaDP/Images/pdf/instituicao/sad/estatutos-regulamentos/regulamento-transacoes-partes-relacionadas-conflitos-interesses-junho-2026.pdf" target="_blank" rel="noopener noreferrer">Regulamento sobre Transações com Partes Relacionadas e Prevenção de Conflitos de Interesses (SAD, junho 2026)</a>
-              </div>
-              <div class="doc-sub">12 artigos · 63 disposições · 2 remissões</div>
-            </div>
-            <div class="doc-bar-wrap">
-              <div class="doc-bar-track">
-                <div class="doc-bar-fill bar-sad" style="width: 12%"></div>
-              </div>
-              <div class="doc-status"><span class="status-ok">0 erros</span></div>
-            </div>
-          </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE SIMULATORS -->
-    <section class="section">
-      <div class="section-head">
-        <h2>Simulador das Regras dos Estatutos 2025</h2>
-        <span class="section-kicker">Experimente diretamente as fórmulas formalizadas em Lean 4</span>
-      </div>
-
-      <div class="sim-grid">
-        <!-- Voting calculator -->
-        <div class="sim-panel">
-          <h3>Calculadora de Votos (Artigo 25.º)</h3>
-          <p class="sim-desc">Veja como a antiguidade define os votos de um sócio efetivo/correspondente com quotas em dia.</p>
-
-          <div class="slider-row">
-            <input id="yearsSlider" type="range" min="0" max="40" step="0.5" value="1" aria-label="Anos de filiação" />
-            <strong id="yearsLabel" style="min-width:74px; text-align:right; font-size:13px;">1,0 anos</strong>
-          </div>
-
-          <div class="preset-row">
-            <button class="preset-btn" data-years="1">1 ano exato</button>
-            <button class="preset-btn" data-years="3">3 anos</button>
-            <button class="preset-btn" data-years="8">8 anos</button>
-            <button class="preset-btn" data-years="15">15 anos</button>
-            <button class="preset-btn" data-years="26">26 anos</button>
-          </div>
-
-          <div class="vote-result">
-            <div class="vote-big" id="voteValue">0 votos</div>
-            <div class="vote-detail" id="voteExplain">
-              Caso-limite provado: com exatamente 1 ano (365 dias) o sócio tem <strong>0 votos</strong> porque o Artigo 25.º exige «mais de um ano» (estrito).
-            </div>
-          </div>
-
-          <div class="tiers-mini">
-            <div class="tier-chip" id="tierA"><strong>3</strong>1–5 anos</div>
-            <div class="tier-chip" id="tierB"><strong>10</strong>5–10 anos</div>
-            <div class="tier-chip" id="tierC"><strong>20</strong>10–25 anos</div>
-            <div class="tier-chip" id="tierD"><strong>50</strong>+25 anos</div>
-          </div>
-        </div>
-
-        <!-- Term limit simulator -->
-        <div class="sim-panel">
-          <h3>Teste ao Limite de Mandatos (Artigo 50.º, n.º 1, b))</h3>
-          <p class="sim-desc">Após 3 mandatos consecutivos (12 anos), o sócio pode recandidatar-se no 4.º mandato?</p>
-
-          <div class="select-group">
-            <label>
-              Cargo exercido nos últimos 3 mandatos:
-              <select id="pastRole">
-                <option value="pres_dir">Presidente da Direção</option>
-                <option value="pres_mag">Presidente da Mesa da AG</option>
-                <option value="pres_cf">Presidente do Conselho Fiscal</option>
-                <option value="vp_dir">Vice-Presidente da Direção</option>
-              </select>
-            </label>
-            <label>
-              Órgão a que se candidata no 4.º mandato:
-              <select id="targetOrgan">
-                <option value="dir">Direção</option>
-                <option value="mag" selected>Mesa da Assembleia Geral</option>
-                <option value="cf">Conselho Fiscal</option>
-                <option value="cr">Comissão de Remunerações</option>
-              </select>
-            </label>
-          </div>
-
-          <div id="termBox" class="term-result term-allowed"></div>
-        </div>
-      </div>
-
-      <div class="rules-grid">
-        <div class="rule-tile">
-          <h4>Voto Eletrónico · Veto de 1 Lista (Art. 48.º)</h4>
-          <p>O voto físico em urna é obrigatório. O voto eletrónico exige <strong>unanimidade</strong> de todas as listas concorrentes — basta <strong>uma única lista</strong> opor-se para ficar interdito.</p>
-        </div>
-        <div class="rule-tile">
-          <h4>2.ª Volta Eleitoral · Empate 50–50 (Art. 64.º)</h4>
-          <p>A 1.ª volta exige maioria absoluta estrita (garantindo no máximo 1 vencedor). Se duas listas empatarem exatamente 50%–50% na 2.ª volta, o texto <strong>não prevê critério de desempate</strong>.</p>
-        </div>
-        <div class="rule-tile">
-          <h4>Remuneração da Direção &amp; SAD (Art. 68.º)</h4>
-          <p>O total de remunerações da Direção não pode exceder <strong>0,5%</strong> da faturação consolidada das sociedades participadas, e <strong>não é acumulável</strong> com remuneração de administrador da SAD.</p>
-        </div>
-        <div class="rule-tile">
-          <h4>Controlo da SAD &amp; Revisão (Art. 6.º e 88.º–89.º)</h4>
-          <p>O Clube tem de deter sempre <strong>mais de 50%</strong> do capital e votos da SAD. Revisões estatutárias exigem <strong>8 anos</strong> (ou quórum extraordinário de 50% dos sócios), 60 dias de pré-aviso e maioria de <strong>3/4</strong>.</p>
-        </div>
-      </div>
-    </section>
-
-    <footer class="footer">
       <div>
-        <strong>benficalean</strong> · Projeto independente (não oficial, não constitui parecer jurídico) · Inspirado em
-        <a href="https://github.com/microchipgnu/portugalean" target="_blank" rel="noopener noreferrer">portugalean</a>
+        
+        <article class="finding" data-category="estatutos">
+          <div class="finding-rail">
+            <span class="finding-num">01</span>
+          </div>
+          <div class="finding-main">
+            <div class="finding-kicker">
+              <span class="status-dot dot-red"></span>
+              <span class="finding-kind">Numeração &amp; Remissão Quebrada</span>
+              <span class="sep">·</span>
+              <span class="finding-cit">Estatutos 2025 · Art. 67.º e Art. 69.º, n.º 3</span>
+            </div>
+            <h3>O Artigo 67.º repete o número «1.» — e deixa a remissão do Artigo 69.º a apontar para o vazio</h3>
+            <p class="finding-body">No texto oficial do Artigo 67.º (Constituição da Direção), surgem dois parágrafos consecutivos numerados como «1.», seguidos de «2.». Por causa desse erro tipográfico, não existe n.º 3. Dois artigos à frente, o Artigo 69.º, n.º 3 remete para a «alínea a) do n.º 3 do artigo 67.º» para definir quem substitui o Presidente da Direção nas suas ausências — norma que, na versão impressa, ficou sob o n.º 2.</p>
+            <blockquote class="excerpt">«...sendo, nas suas faltas e impedimentos, substituído pelo Vice-Presidente, designado nos termos da <mark>alínea a) do n.º 3 do artigo 67.º</mark>» — Estatutos 2025, Artigo 69.º, n.º 3</blockquote>
+            <p class="finding-fix"><strong>Correção sugerida:</strong> Renumerar o segundo «1.» do Artigo 67.º para «2.» e o atual «2.» para «3.».</p>
+            <details class="proof-details">
+              <summary>Ver prova técnica (Lean 4)</summary>
+              <code>BenficaLean.Audit.Proofs.anomaly_N_001 · defect_R_0039 · defect_R_0039_target_absent</code>
+            </details>
+          </div>
+        </article>
+        <article class="finding" data-category="estatutos">
+          <div class="finding-rail">
+            <span class="finding-num">02</span>
+          </div>
+          <div class="finding-main">
+            <div class="finding-kicker">
+              <span class="status-dot dot-red"></span>
+              <span class="finding-kind">Autorreferência Errada</span>
+              <span class="sep">·</span>
+              <span class="finding-cit">Estatutos 2025 · Art. 69.º, n.º 2</span>
+            </div>
+            <h3>O Artigo 69.º cita-se a si próprio em vez do Artigo 70.º (Vinculação do Clube)</h3>
+            <p class="finding-body">O Artigo 69.º regula apenas o modo de funcionamento e deliberações da Direção. Ao salvaguardar quando o Clube fica validamente obrigado perante terceiros, o n.º 2 remete para o próprio «artigo 69.º» — quando o artigo sobre a vinculação do Sport Lisboa e Benfica é o artigo seguinte, o Artigo 70.º.</p>
+            <blockquote class="excerpt">«...sem prejuízo do Clube ficar validamente vinculado, nos termos do disposto no <mark>artigo 69.º</mark> destes Estatutos.» — Estatutos 2025, Artigo 69.º, n.º 2</blockquote>
+            <p class="finding-fix"><strong>Correção sugerida:</strong> Substituir «artigo 69.º» por «artigo 70.º» (Vinculação do SPORT LISBOA E BENFICA).</p>
+            <details class="proof-details">
+              <summary>Ver prova técnica (Lean 4)</summary>
+              <code>BenficaLean.Audit.Proofs.defect_R_0037</code>
+            </details>
+          </div>
+        </article>
+        <article class="finding" data-category="eleitoral2025">
+          <div class="finding-rail">
+            <span class="finding-num">03</span>
+          </div>
+          <div class="finding-main">
+            <div class="finding-kicker">
+              <span class="status-dot dot-gold"></span>
+              <span class="finding-kind">Conflito Normativo</span>
+              <span class="sep">·</span>
+              <span class="finding-cit">Estatutos 2025 (Art. 64.º, n.º 5) vs. Reg. Eleitoral 2025 (Art. 5.º, n.º 8)</span>
+            </div>
+            <h3>Prazo para corrigir candidaturas: 48 horas nos Estatutos contra apenas 24 horas no Regulamento Eleitoral</h3>
+            <p class="finding-body">Os Estatutos de 2025 garantem às listas 48 horas para corrigir deficiências na apresentação das candidaturas. O Regulamento Eleitoral publicado a 3 de setembro de 2025 reduz esse prazo para metade (24 horas). Uma lista que corrija uma falha formal às 36 horas cumpre os Estatutos mas é excluída pelo Regulamento.</p>
+            <blockquote class="excerpt">Estatutos, Art. 64.º, n.º 5: «...prazo de <mark>quarenta e oito horas</mark> para a correção...»<br>Reg. Eleitoral 2025, Art. 5.º, n.º 8: «...a mesa concederá um prazo de <mark>24 horas</mark>...»</blockquote>
+            <p class="finding-fix"><strong>Correção sugerida:</strong> Prevalecendo os Estatutos, o Regulamento Eleitoral deve repor o prazo de 48 horas.</p>
+            <details class="proof-details">
+              <summary>Ver prova técnica (Lean 4)</summary>
+              <code>BenficaLean.Rules.Elections.cure_deadline_conflict (testemunha construtiva: 36 horas)</code>
+            </details>
+          </div>
+        </article>
+        <article class="finding" data-category="eleitoral2025">
+          <div class="finding-rail">
+            <span class="finding-num">04</span>
+          </div>
+          <div class="finding-main">
+            <div class="finding-kicker">
+              <span class="status-dot dot-red"></span>
+              <span class="finding-kind">Remissão Inexistente</span>
+              <span class="sep">·</span>
+              <span class="finding-cit">Regulamento Eleitoral 2025 (03/09/2025) · Art. 5.º, n.º 4</span>
+            </div>
+            <h3>O Regulamento Eleitoral invoca um «Artigo 47.º, n.º 4» dos Estatutos de 2025 que não existe</h3>
+            <p class="finding-body">Para fundamentar a exigência de subscrição por sócios que representem pelo menos 10 000 votos, o Regulamento Eleitoral de 2025 remete para o «artigo 47.º, n.º 4 dos Estatutos de 2025». Contudo, o Artigo 47.º (Órgãos sociais) só tem dois números (n.º 1 e n.º 2).</p>
+            <blockquote class="excerpt">«Cada lista deve ser subscrita por sócios (...) representando na sua totalidade, pelo menos, 10 000 votos, nos termos do <mark>artigo 47.º, n.º 4</mark> dos Estatutos de 2025.»</blockquote>
+            <p class="finding-fix"><strong>Correção sugerida:</strong> Corrigir a remissão para o Artigo 64.º, n.º 7 dos Estatutos de 2025.</p>
+            <details class="proof-details">
+              <summary>Ver prova técnica (Lean 4)</summary>
+              <code>BenficaLean.Audit.Proofs.defect_R_0056 · defect_R_0056_target_absent</code>
+            </details>
+          </div>
+        </article>
+        <article class="finding" data-category="repub2021">
+          <div class="finding-rail">
+            <span class="finding-num">05</span>
+          </div>
+          <div class="finding-main">
+            <div class="finding-kicker">
+              <span class="status-dot dot-muted"></span>
+              <span class="finding-kind">Publicação Desatualizada (5 erros)</span>
+              <span class="sep">·</span>
+              <span class="finding-cit">slbenfica.pt (02/10/2025) · Artigos 5.º, 6.º, 31.º e 35.º</span>
+            </div>
+            <h3>A página de 2 de outubro de 2025 para as eleições de 25 de outubro republicou o regulamento de 2021</h3>
+            <p class="finding-body">Uma publicação oficial de 02/10/2025 dedicada às eleições de 25 de outubro de 2025 contém no corpo o texto antigo de 2021 (chegando a referir «9 de outubro de 2021»). Face aos Estatutos de 2025, quebram 4 remissões (Artigos 29.º, 54.º n.º 1 c) e 55.º n.º 2 a)). O próprio texto de 2021 tem ainda um defeito interno no Artigo 31.º, alínea c), que cita «o número anterior» num artigo sem números.</p>
+            <blockquote class="excerpt">Preâmbulo: «...visa regular as próximas eleições (...) a realizar no dia <mark>9 de outubro de 2021</mark>...»<br>Art. 31.º, c): «...terminado o apuramento dos votos como previsto <mark>no número anterior</mark>...»</blockquote>
+            <p class="finding-fix"><strong>Correção sugerida:</strong> Substituir ou sinalizar a página de 02/10/2025, remetendo os sócios para o Regulamento Eleitoral de 2025.</p>
+            <details class="proof-details">
+              <summary>Ver prova técnica (Lean 4)</summary>
+              <code>BenficaLean.Audit.Proofs.defect_R_0069 · R_0074 · R_0075 · R_0092 · R_0094</code>
+            </details>
+          </div>
+        </article>
+        <article class="finding" data-category="lacunas">
+          <div class="finding-rail">
+            <span class="finding-num">06</span>
+          </div>
+          <div class="finding-main">
+            <div class="finding-kicker">
+              <span class="status-dot dot-gold"></span>
+              <span class="finding-kind">Lacunas Estruturais Provadas</span>
+              <span class="sep">·</span>
+              <span class="finding-cit">Estatutos 2025 · Art. 50.º, n.º 1, b) e Art. 64.º, n.º 2–3</span>
+            </div>
+            <h3>Rotação de Presidentes entre órgãos, Vice-Presidentes sem limite e empate 50–50 sem desempate</h3>
+            <p class="finding-body">A formalização matemática das regras comprovou três casos-limite que o texto atual deixa em aberto: (1) após 3 mandatos seguidos como Presidente da Direção, a restrição aplica-se apenas «ao órgão em que exerceram o mandato», permitindo candidatura imediata à Presidência da Mesa da AG, Conselho Fiscal ou Comissão de Remunerações; (2) o limite abrange apenas Presidentes, deixando Vice-Presidentes sem teto; (3) num empate exato 50%–50% na 2.ª volta, o Artigo 64.º não define critério de desempate.</p>
+            <blockquote class="excerpt">Art. 50.º, n.º 1, b): «...sendo que o impedimento <mark>apenas abrange candidaturas ao órgão em que exerceram o mandato</mark>.»</blockquote>
+            <p class="finding-fix"><strong>Correção sugerida:</strong> Pontos de desenho estatutário a clarificar numa futura revisão ou em sede regulamentar.</p>
+            <details class="proof-details">
+              <summary>Ver prova técnica (Lean 4)</summary>
+              <code>Governance.three_term_direcao_president_may_run_for_mag · three_term_vp_not_barred · Elections.round2_exact_tie_has_no_absolute_majority</code>
+            </details>
+          </div>
+        </article>
       </div>
-      <div>
-        Código e provas Lean 4:
-        <a href="https://github.com/antonio-mendes/benficalean" target="_blank" rel="noopener noreferrer">github.com/antonio-mendes/benficalean</a>
+    </section>
+
+    <!-- CORPUS TABLE -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>Os 9 documentos analisados</h2>
+        <span class="sec-note">Fontes oficiais em slbenfica.pt</span>
       </div>
+      <div class="table-wrap">
+        <table class="corpus">
+          <thead>
+            <tr>
+              <th>Documento</th>
+              <th class="num">Artigos</th>
+              <th class="num">Disposições</th>
+              <th class="num">Remissões</th>
+              <th class="num" style="padding-right:0">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+          <tr>
+            <td class="col-doc">
+              <span class="entity-label entity-clube">Clube</span>
+              <a href="https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/clube/estatutos/___Novos-Estatutos-SL-Benfica-proposta-final-2025.pdf" target="_blank" rel="noopener noreferrer">Estatutos do Sport Lisboa e Benfica (Proposta Final 2025)</a>
+              <div class="mini-bar"><span class="fill-red" style="width:100%"></span></div>
+            </td>
+            <td class="num">97</td>
+            <td class="num">541</td>
+            <td class="num">55</td>
+            <td class="col-status"><span class="st-err"><span class="status-dot dot-red"></span>3 erros</span></td>
+          </tr>
+          <tr>
+            <td class="col-doc">
+              <span class="entity-label entity-clube">Clube</span>
+              <a href="https://www.slbenfica.pt/pt-pt/agora/noticias/2025/09/03/clube-benfica-regulamento-eleitoral-para-as-eleicoes-dos-orgaos-sociais-dia-25-de-outubro-2025" target="_blank" rel="noopener noreferrer">Regulamento Eleitoral — Eleições 2025 (publicado 03/09/2025)</a>
+              <div class="mini-bar"><span class="fill-warn" style="width:28%"></span></div>
+            </td>
+            <td class="num">25</td>
+            <td class="num">152</td>
+            <td class="num">12</td>
+            <td class="col-status"><span class="st-warn"><span class="status-dot dot-gold"></span>1 erro + 1 conflito</span></td>
+          </tr>
+          <tr>
+            <td class="col-doc">
+              <span class="entity-label entity-clube">Clube</span>
+              <a href="https://www.slbenfica.pt/pt-pt/agora/noticias/2025/10/02/clube-benfica-regulamento-eleitoral-para-as-eleicoes-dos-orgaos-sociais-dia-25-de-outubro" target="_blank" rel="noopener noreferrer">Regulamento Eleitoral (texto de 2021 republicado em 02/10/2025)</a>
+              <div class="mini-bar"><span class="fill-red" style="width:29%"></span></div>
+            </td>
+            <td class="num">39</td>
+            <td class="num">156</td>
+            <td class="num">28</td>
+            <td class="col-status"><span class="st-err"><span class="status-dot dot-red"></span>5 erros</span></td>
+          </tr>
+          <tr>
+            <td class="col-doc">
+              <span class="entity-label entity-sad">SAD</span>
+              <a href="https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/estatutos-regulamentos/estatutos.pdf" target="_blank" rel="noopener noreferrer">Estatutos da SL Benfica – Futebol, SAD</a>
+              <div class="mini-bar"><span class="fill-sad" style="width:24%"></span></div>
+            </td>
+            <td class="num">33</td>
+            <td class="num">132</td>
+            <td class="num">19</td>
+            <td class="col-status"><span class="st-ok"><span class="status-dot dot-green"></span>0 erros</span></td>
+          </tr>
+          <tr>
+            <td class="col-doc">
+              <span class="entity-label entity-sad">SAD</span>
+              <a href="https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/estatutos-regulamentos/regulamento-conselho-administracao.pdf?v=1" target="_blank" rel="noopener noreferrer">Regulamento do Conselho de Administração (SAD)</a>
+              <div class="mini-bar"><span class="fill-sad" style="width:17%"></span></div>
+            </td>
+            <td class="num">15</td>
+            <td class="num">92</td>
+            <td class="num">8</td>
+            <td class="col-status"><span class="st-ok"><span class="status-dot dot-green"></span>0 erros</span></td>
+          </tr>
+          <tr>
+            <td class="col-doc">
+              <span class="entity-label entity-sad">SAD</span>
+              <a href="https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/estatutos-regulamentos/regulamento-comissao-executiva.pdf?v=1" target="_blank" rel="noopener noreferrer">Regulamento da Comissão Executiva (SAD)</a>
+              <div class="mini-bar"><span class="fill-sad" style="width:8%"></span></div>
+            </td>
+            <td class="num">12</td>
+            <td class="num">44</td>
+            <td class="num">0</td>
+            <td class="col-status"><span class="st-ok"><span class="status-dot dot-green"></span>0 erros</span></td>
+          </tr>
+          <tr>
+            <td class="col-doc">
+              <span class="entity-label entity-sad">SAD</span>
+              <a href="https://media.slbenfica.pt/-/media/BenficaDP/Images/Instituicao/SAD/estatutos-regulamentos/regulamento-conselho-fiscal.pdf" target="_blank" rel="noopener noreferrer">Regulamento do Conselho Fiscal (SAD)</a>
+              <div class="mini-bar"><span class="fill-sad" style="width:15%"></span></div>
+            </td>
+            <td class="num">11</td>
+            <td class="num">82</td>
+            <td class="num">5</td>
+            <td class="col-status"><span class="st-ok"><span class="status-dot dot-green"></span>0 erros</span></td>
+          </tr>
+          <tr>
+            <td class="col-doc">
+              <span class="entity-label entity-sad">SAD</span>
+              <a href="https://media.slbenfica.pt/-/media/BenficaDP/Images/pdf/instituicao/sad/estatutos-regulamentos/regulamento-da-comissao-de-controlo-interno-e-partes-relacionadas.pdf" target="_blank" rel="noopener noreferrer">Regulamento da Comissão de Controlo Interno e Partes Relacionadas (SAD)</a>
+              <div class="mini-bar"><span class="fill-sad" style="width:8%"></span></div>
+            </td>
+            <td class="num">12</td>
+            <td class="num">45</td>
+            <td class="num">2</td>
+            <td class="col-status"><span class="st-ok"><span class="status-dot dot-green"></span>0 erros</span></td>
+          </tr>
+          <tr>
+            <td class="col-doc">
+              <span class="entity-label entity-sad">SAD</span>
+              <a href="https://media.slbenfica.pt/-/media/BenficaDP/Images/pdf/instituicao/sad/estatutos-regulamentos/regulamento-transacoes-partes-relacionadas-conflitos-interesses-junho-2026.pdf" target="_blank" rel="noopener noreferrer">Regulamento sobre Transações com Partes Relacionadas e Prevenção de Conflitos de Interesses (SAD, junho 2026)</a>
+              <div class="mini-bar"><span class="fill-sad" style="width:12%"></span></div>
+            </td>
+            <td class="num">12</td>
+            <td class="num">63</td>
+            <td class="num">2</td>
+            <td class="col-status"><span class="st-ok"><span class="status-dot dot-green"></span>0 erros</span></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SIMULATOR -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>Testar as regras dos Estatutos 2025</h2>
+        <span class="sec-note">Simulação direta das normas formalizadas</span>
+      </div>
+
+      <div class="sim-shell">
+        <div class="tabs" role="tablist" aria-label="Escolher simulador">
+          <button class="tab-btn active" data-sim="votes">Calculadora de Votos · Art. 25.º</button>
+          <button class="tab-btn" data-sim="terms">Limite de Mandatos · Art. 50.º, n.º 1, b)</button>
+        </div>
+
+        <div id="sim-votes" class="sim-panel active">
+          <div class="sim-row">
+            <div>
+              <div class="control-label">
+                <span>Antiguidade de sócio (quotas em dia)</span>
+                <span id="yearsLabel">1,0 anos</span>
+              </div>
+              <input id="yearsSlider" type="range" min="0" max="40" step="0.5" value="1" aria-label="Anos de filiação" />
+              <div class="presets">
+                <button class="preset" data-years="1">1 ano exato</button>
+                <button class="preset" data-years="3">3 anos</button>
+                <button class="preset" data-years="8">8 anos</button>
+                <button class="preset" data-years="15">15 anos</button>
+                <button class="preset" data-years="26">26 anos</button>
+              </div>
+              <div class="tier-strip">
+                <div class="tier" id="tierA"><strong>3 votos</strong>1–5 anos</div>
+                <div class="tier" id="tierB"><strong>10 votos</strong>5–10 anos</div>
+                <div class="tier" id="tierC"><strong>20 votos</strong>10–25 anos</div>
+                <div class="tier" id="tierD"><strong>50 votos</strong>+25 anos</div>
+              </div>
+            </div>
+            <div class="sim-out">
+              <div class="sim-big" id="voteValue">0 votos</div>
+              <p class="sim-explain" id="voteExplain"></p>
+            </div>
+          </div>
+        </div>
+
+        <div id="sim-terms" class="sim-panel">
+          <div class="sim-row">
+            <div>
+              <div class="field">
+                <label for="pastRole">Cargo exercido nos últimos 3 mandatos seguidos (12 anos)</label>
+                <select id="pastRole">
+                  <option value="pres_dir">Presidente da Direção</option>
+                  <option value="pres_mag">Presidente da Mesa da Assembleia Geral</option>
+                  <option value="pres_cf">Presidente do Conselho Fiscal</option>
+                  <option value="vp_dir">Vice-Presidente da Direção</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="targetOrgan">Órgão a que se candidata no 4.º mandato</label>
+                <select id="targetOrgan">
+                  <option value="dir">Direção</option>
+                  <option value="mag" selected>Mesa da Assembleia Geral</option>
+                  <option value="cf">Conselho Fiscal</option>
+                  <option value="cr">Comissão de Remunerações</option>
+                </select>
+              </div>
+            </div>
+            <div class="sim-out" id="termOut"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rules-list">
+        <div class="rule-item">
+          <h4>Voto eletrónico exige unanimidade <span>Art. 48.º</span></h4>
+          <p>O voto presencial em urna é obrigatório. Basta <strong>uma única lista concorrente</strong> opor-se para que o voto eletrónico fique interdito.</p>
+        </div>
+        <div class="rule-item">
+          <h4>Empate 50–50 na 2.ª volta sem desempate <span>Art. 64.º</span></h4>
+          <p>Na 1.ª volta exige-se maioria absoluta estrita (no máximo um vencedor). Num empate exato na 2.ª volta, o texto não prevê regra de desempate.</p>
+        </div>
+        <div class="rule-item">
+          <h4>Teto de 0,5% e não-acumulação com a SAD <span>Art. 68.º</span></h4>
+          <p>A remuneração total da Direção não pode ultrapassar 0,5% da faturação consolidada das participadas, nem acumular com cargos remunerados na SAD.</p>
+        </div>
+        <div class="rule-item">
+          <h4>Controlo da SAD e revisões estatutárias <span>Art. 6.º · 88.º–89.º</span></h4>
+          <p>O Clube detém obrigatoriamente mais de 50% do capital e votos da SAD. Revisões exigem 8 anos (ou quórum de 50% dos sócios), 60 dias de aviso e maioria de 3/4.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <div>Projeto independente — não oficial, não constitui aconselhamento jurídico · Inspirado em <a href="https://github.com/microchipgnu/portugalean" target="_blank" rel="noopener noreferrer">portugalean</a></div>
+      <div><a href="https://github.com/antonio-mendes/benficalean" target="_blank" rel="noopener noreferrer">github.com/antonio-mendes/benficalean</a></div>
     </footer>
   </div>
 
   <script>
     // Filter findings
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const cards = document.querySelectorAll(".finding-card");
-    filterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const f = btn.dataset.filter;
-        cards.forEach((c) => {
-          c.classList.toggle("hidden", f !== "all" && c.dataset.category !== f);
-        });
+    const fTabs = document.querySelectorAll('[data-filter]');
+    const fItems = document.querySelectorAll('.finding');
+    fTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        fTabs.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.filter;
+        fItems.forEach((el) => el.classList.toggle('hidden', cat !== 'all' && el.dataset.category !== cat));
+      });
+    });
+
+    // Switch simulator tabs
+    const sTabs = document.querySelectorAll('[data-sim]');
+    const sPanels = document.querySelectorAll('.sim-panel');
+    sTabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        sTabs.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        sPanels.forEach((p) => p.classList.toggle('active', p.id === 'sim-' + btn.dataset.sim));
       });
     });
 
     // Voting calculator (Artigo 25.º)
-    const slider = document.getElementById("yearsSlider");
-    const yearsLabel = document.getElementById("yearsLabel");
-    const voteValue = document.getElementById("voteValue");
-    const voteExplain = document.getElementById("voteExplain");
+    const slider = document.getElementById('yearsSlider');
+    const yearsLabel = document.getElementById('yearsLabel');
+    const voteValue = document.getElementById('voteValue');
+    const voteExplain = document.getElementById('voteExplain');
     const tiers = {
-      A: document.getElementById("tierA"),
-      B: document.getElementById("tierB"),
-      C: document.getElementById("tierC"),
-      D: document.getElementById("tierD"),
+      A: document.getElementById('tierA'),
+      B: document.getElementById('tierB'),
+      C: document.getElementById('tierC'),
+      D: document.getElementById('tierD'),
     };
 
     function updateVotes(y) {
-      yearsLabel.textContent = y.toFixed(1).replace(".", ",") + " anos";
-      Object.values(tiers).forEach((el) => el.classList.remove("active"));
+      yearsLabel.textContent = y.toFixed(1).replace('.', ',') + ' anos';
+      Object.values(tiers).forEach((el) => el.classList.remove('active'));
       let votes = 0;
-      let msg = "";
+      let msg = '';
       if (y <= 1) {
         votes = 0;
         msg = y === 1
-          ? "Caso-limite provado: com exatamente 1 ano (365 dias) o sócio tem <strong>0 votos</strong> porque o Artigo 25.º exige «mais de um ano» (estrito)."
-          : "Com menos de 1 ano de filiação, o sócio ainda não tem capacidade eleitoral ativa (<strong>0 votos</strong>).";
+          ? 'Caso-limite verificado: com exatamente 1 ano (365 dias) o sócio tem <strong>0 votos</strong> porque o Artigo 25.º exige «mais de um ano» (estrito).'
+          : 'Com menos de 1 ano de filiação, o sócio ainda não tem direito de voto (<strong>0 votos</strong>).';
       } else if (y <= 5) {
         votes = 3;
-        tiers.A.classList.add("active");
-        msg = "Escalão a) (mais de 1 até 5 anos). São necessários <strong>3 334 sócios</strong> deste escalão para perfazer 10 000 votos.";
+        tiers.A.classList.add('active');
+        msg = 'Escalão a) — mais de 1 até 5 anos. São precisos <strong>3 334 sócios</strong> deste escalão para reunir 10 000 votos.';
       } else if (y <= 10) {
         votes = 10;
-        tiers.B.classList.add("active");
-        msg = "Escalão b) (mais de 5 até 10 anos). São necessários <strong>1 000 sócios</strong> deste escalão para perfazer 10 000 votos.";
+        tiers.B.classList.add('active');
+        msg = 'Escalão b) — mais de 5 até 10 anos. São precisos <strong>1 000 sócios</strong> deste escalão para reunir 10 000 votos.';
       } else if (y <= 25) {
         votes = 20;
-        tiers.C.classList.add("active");
-        msg = "Escalão c) (mais de 10 até 25 anos). São necessários <strong>500 sócios</strong> deste escalão para perfazer 10 000 votos.";
+        tiers.C.classList.add('active');
+        msg = 'Escalão c) — mais de 10 até 25 anos. São precisos <strong>500 sócios</strong> deste escalão para reunir 10 000 votos.';
       } else {
         votes = 50;
-        tiers.D.classList.add("active");
-        msg = "Escalão d) (mais de 25 anos). Bastam <strong>200 sócios</strong> deste escalão para perfazer o limiar de 10 000 votos.";
+        tiers.D.classList.add('active');
+        msg = 'Escalão d) — mais de 25 anos. Bastam <strong>200 sócios</strong> deste escalão para atingir o limiar de 10 000 votos.';
       }
-      voteValue.textContent = votes + (votes === 1 ? " voto" : " votos");
+      voteValue.textContent = votes + (votes === 1 ? ' voto' : ' votos');
       voteExplain.innerHTML = msg;
     }
 
-    slider.addEventListener("input", () => updateVotes(parseFloat(slider.value)));
-    document.querySelectorAll(".preset-btn").forEach((b) => {
-      b.addEventListener("click", () => {
+    slider.addEventListener('input', () => updateVotes(parseFloat(slider.value)));
+    document.querySelectorAll('.preset').forEach((b) => {
+      b.addEventListener('click', () => {
         const y = parseFloat(b.dataset.years);
         slider.value = y;
         updateVotes(y);
@@ -1274,31 +1184,33 @@ Art. 64.º, n.º 2: «...considerando-se eleitas as listas que obtiverem a maior
     });
     updateVotes(parseFloat(slider.value));
 
-    // Term limit simulator (Artigo 50.º, n.º 1, b))
-    const pastRole = document.getElementById("pastRole");
-    const targetOrgan = document.getElementById("targetOrgan");
-    const termBox = document.getElementById("termBox");
+    // Term limit tester (Artigo 50.º, n.º 1, b))
+    const pastRole = document.getElementById('pastRole');
+    const targetOrgan = document.getElementById('targetOrgan');
+    const termOut = document.getElementById('termOut');
 
-    function updateTermLimit() {
-      const past = pastRole.value;
+    function updateTerms() {
+      const map = { pres_dir: 'dir', pres_mag: 'mag', pres_cf: 'cf', vp_dir: null };
+      const barred = map[pastRole.value];
       const target = targetOrgan.value;
-      const mapOrgan = { pres_dir: "dir", pres_mag: "mag", pres_cf: "cf", vp_dir: null };
-      const barredOrgan = mapOrgan[past];
-      if (barredOrgan === null) {
-        termBox.className = "term-result term-allowed";
-        termBox.innerHTML = "<strong>PERMITIDO (lacuna provada):</strong> O Artigo 50.º, n.º 1, b) só limita mandatos de <em>Presidentes</em>. Um Vice-Presidente pode recandidatar-se sem limite.";
-      } else if (barredOrgan === target) {
-        termBox.className = "term-result term-blocked";
-        termBox.innerHTML = "<strong>IMPEDIDO:</strong> Após 3 mandatos consecutivos como Presidente deste órgão, o Artigo 50.º, n.º 1, b) impede qualquer candidatura ao mesmo órgão no 4.º mandato.";
+      if (barred === null) {
+        termOut.innerHTML =
+          '<div class="verdict-title verdict-allowed">Permitido</div>' +
+          '<p class="sim-explain">O Artigo 50.º, n.º 1, b) aplica-se apenas a <em>Presidentes</em>. Um Vice-Presidente pode recandidatar-se sem limite de mandatos.</p>';
+      } else if (barred === target) {
+        termOut.innerHTML =
+          '<div class="verdict-title verdict-blocked">Impedido</div>' +
+          '<p class="sim-explain">Após 3 mandatos consecutivos como Presidente deste órgão, não pode candidatar-se ao mesmo órgão no 4.º mandato.</p>';
       } else {
-        termBox.className = "term-result term-allowed";
-        termBox.innerHTML = "<strong>PERMITIDO (rotação entre órgãos):</strong> Porque o texto restringe o impedimento «apenas ao órgão em que exerceram o mandato», o Presidente pode rodar imediatamente para outro órgão social.";
+        termOut.innerHTML =
+          '<div class="verdict-title verdict-allowed">Permitido (rotação)</div>' +
+          '<p class="sim-explain">Como o texto limita o impedimento «apenas ao órgão em que exerceram o mandato», pode candidatar-se de imediato a outro órgão social.</p>';
       }
     }
 
-    pastRole.addEventListener("change", updateTermLimit);
-    targetOrgan.addEventListener("change", updateTermLimit);
-    updateTermLimit();
+    pastRole.addEventListener('change', updateTerms);
+    targetOrgan.addEventListener('change', updateTerms);
+    updateTerms();
   </script>
 </body>
 </html>

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Generate a self-contained, SL Benfica-styled Portuguese HTML visualizer at docs/index.html."""
+"""Generate a clean, editorial SL Benfica-styled Portuguese HTML visualizer at docs/index.html."""
 
 from __future__ import annotations
 
+import base64
 import html
 import json
 from pathlib import Path
@@ -10,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = ROOT / "data" / "manifest.json"
 PARSED_PATH = ROOT / "data" / "parsed.json"
+CREST_SVG = ROOT / "docs" / "assets" / "slb-logo.svg"
 OUT_HTML = ROOT / "docs" / "index.html"
 
 
@@ -17,13 +19,23 @@ def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
+def pt_int(n: int) -> str:
+    return f"{n:,}".replace(",", "\u202f")
+
+
+def load_crest_data_uri() -> str:
+    raw = CREST_SVG.read_bytes()
+    b64 = base64.b64encode(raw).decode("ascii")
+    return f"data:image/svg+xml;base64,{b64}"
+
+
 def build_html(manifest: list[dict], parsed: dict) -> str:
     summary = parsed["summary"]
     by_status = summary["by_status"]
     provs = parsed["provisions"]
     refs = parsed["references"]
+    crest_uri = load_crest_data_uri()
 
-    # Per-document stats
     doc_stats = []
     max_provs = 1
     for d in manifest:
@@ -51,144 +63,192 @@ def build_html(manifest: list[dict], parsed: dict) -> str:
     total_articles = sum(x["articles"] for x in doc_stats)
     total_valid = by_status.get("valid", 0)
     total_refs = summary["references"]
-    total_defects = by_status.get("missing_target", 0) + by_status.get("self_citation", 0) + summary["numbering_anomalies"]
+    total_anomalies = (
+        by_status.get("missing_target", 0)
+        + by_status.get("self_citation", 0)
+        + summary["numbering_anomalies"]
+        + 1  # formal 48h vs 24h norm conflict
+    )
 
-    # Curated plain-Portuguese findings cards (backed 1-to-1 by Lean 4 theorems)
     findings = [
         {
-            "id": "F-01",
+            "num": "01",
             "category": "estatutos",
-            "badge": "Numeração + Remissão Quebrada",
-            "badge_class": "badge-red",
-            "doc": "Estatutos 2025 · Artigo 67.º e Artigo 69.º, n.º 3",
-            "title": "O Artigo 67.º tem dois números «1.» seguidos — e quebra a remissão do Artigo 69.º",
-            "plain": "Na redação oficial do Artigo 67.º (Constituição da Direção), aparecem dois parágrafos consecutivos numerados como «1.» seguidos de «2.». Por causa desse salto, não existe n.º 3. Dois artigos depois, o Artigo 69.º, n.º 3 remete para a «alínea a) do n.º 3 do artigo 67.º» para indicar quem substitui o Presidente da Direção — uma norma que não existe sob esse número.",
-            "quote_bad": "Artigo 67.º: «1. A Direção é constituída (...) 1. O Presidente da Direção terá obrigatoriamente (...) 2. (...) a) Designar o Vice-Presidente que substitua o presidente...»\nArtigo 69.º, n.º 3: «...substituído pelo Vice-Presidente, designado nos termos da alínea a) do n.º 3 do artigo 67.º»",
-            "fix": "Renumerar o segundo «1.» do Artigo 67.º para «2.» e o atual «2.» para «3.», restaurando automaticamente a validade da remissão no Artigo 69.º, n.º 3.",
-            "lean": "BenficaLean.Audit.Proofs.anomaly_N_001 · defect_R_0039",
+            "kind": "Numeração & Remissão Quebrada",
+            "severity": "error",
+            "citation": "Estatutos 2025 · Art. 67.º e Art. 69.º, n.º 3",
+            "title": "O Artigo 67.º repete o número «1.» — e deixa a remissão do Artigo 69.º a apontar para o vazio",
+            "body": (
+                "No texto oficial do Artigo 67.º (Constituição da Direção), surgem dois parágrafos consecutivos "
+                "numerados como «1.», seguidos de «2.». Por causa desse erro tipográfico, não existe n.º 3. "
+                "Dois artigos à frente, o Artigo 69.º, n.º 3 remete para a «alínea a) do n.º 3 do artigo 67.º» "
+                "para definir quem substitui o Presidente da Direção nas suas ausências — norma que, na versão "
+                "impressa, ficou sob o n.º 2."
+            ),
+            "quote": (
+                "«...sendo, nas suas faltas e impedimentos, substituído pelo Vice-Presidente, designado nos termos da "
+                "<mark>alínea a) do n.º 3 do artigo 67.º</mark>» — Estatutos 2025, Artigo 69.º, n.º 3"
+            ),
+            "fix": "Renumerar o segundo «1.» do Artigo 67.º para «2.» e o atual «2.» para «3.».",
+            "lean": "BenficaLean.Audit.Proofs.anomaly_N_001 · defect_R_0039 · defect_R_0039_target_absent",
         },
         {
-            "id": "F-02",
+            "num": "02",
             "category": "estatutos",
-            "badge": "Autorreferência Errada",
-            "badge_class": "badge-red",
-            "doc": "Estatutos 2025 · Artigo 69.º, n.º 2",
+            "kind": "Autorreferência Errada",
+            "severity": "error",
+            "citation": "Estatutos 2025 · Art. 69.º, n.º 2",
             "title": "O Artigo 69.º cita-se a si próprio em vez do Artigo 70.º (Vinculação do Clube)",
-            "plain": "O Artigo 69.º regula o «Modo de funcionamento e deliberações» da Direção. No seu n.º 2, para salvaguardar quando o Clube fica validamente obrigado perante terceiros, o texto remete para o próprio «artigo 69.º» — quando as regras de vinculação do Clube estão no artigo seguinte, o Artigo 70.º.",
-            "quote_bad": "Artigo 69.º, n.º 2: «...sem prejuízo do Clube ficar validamente vinculado, nos termos do disposto no artigo 69.º destes Estatutos.»",
-            "fix": "Corrigir «artigo 69.º» para «artigo 70.º» (Vinculação do SPORT LISBOA E BENFICA).",
+            "body": (
+                "O Artigo 69.º regula apenas o modo de funcionamento e deliberações da Direção. Ao salvaguardar "
+                "quando o Clube fica validamente obrigado perante terceiros, o n.º 2 remete para o próprio "
+                "«artigo 69.º» — quando o artigo sobre a vinculação do Sport Lisboa e Benfica é o artigo seguinte, "
+                "o Artigo 70.º."
+            ),
+            "quote": (
+                "«...sem prejuízo do Clube ficar validamente vinculado, nos termos do disposto no "
+                "<mark>artigo 69.º</mark> destes Estatutos.» — Estatutos 2025, Artigo 69.º, n.º 2"
+            ),
+            "fix": "Substituir «artigo 69.º» por «artigo 70.º» (Vinculação do SPORT LISBOA E BENFICA).",
             "lean": "BenficaLean.Audit.Proofs.defect_R_0037",
         },
         {
-            "id": "F-03",
+            "num": "03",
             "category": "eleitoral2025",
-            "badge": "Conflito Normativo",
-            "badge_class": "badge-gold",
-            "doc": "Estatutos 2025 (Art. 64.º, n.º 5) vs. Reg. Eleitoral 2025 (Art. 5.º, n.º 8)",
-            "title": "Prazo para corrigir candidaturas: Estatutos dão 48 horas, Regulamento Eleitoral só dá 24 horas",
-            "plain": "Existe uma contradição direta entre a lei fundamental do Clube e o Regulamento Eleitoral publicado a 3 de setembro de 2025. Se uma candidatura tiver uma irregularidade formal e a corrigir ao fim de 36 horas, está dentro do prazo pelos Estatutos mas fora do prazo pelo Regulamento.",
-            "quote_bad": "Estatutos 2025, Art. 64.º, n.º 5: «...dando um prazo de quarenta e oito horas para a correção de qualquer deficiência...»\nReg. Eleitoral 2025, Art. 5.º, n.º 8: «Em caso de irregularidades formais, a mesa concederá um prazo de 24 horas...»",
-            "fix": "Sendo os Estatutos hierarquicamente superiores, o Regulamento Eleitoral deve alinhar o prazo de correção para 48 horas.",
-            "lean": "BenficaLean.Rules.Elections.cure_deadline_conflict (testemunha: 36h)",
+            "kind": "Conflito Normativo",
+            "severity": "warn",
+            "citation": "Estatutos 2025 (Art. 64.º, n.º 5) vs. Reg. Eleitoral 2025 (Art. 5.º, n.º 8)",
+            "title": "Prazo para corrigir candidaturas: 48 horas nos Estatutos contra apenas 24 horas no Regulamento Eleitoral",
+            "body": (
+                "Os Estatutos de 2025 garantem às listas 48 horas para corrigir deficiências na apresentação das "
+                "candidaturas. O Regulamento Eleitoral publicado a 3 de setembro de 2025 reduz esse prazo para metade "
+                "(24 horas). Uma lista que corrija uma falha formal às 36 horas cumpre os Estatutos mas é excluída pelo "
+                "Regulamento."
+            ),
+            "quote": (
+                "Estatutos, Art. 64.º, n.º 5: «...prazo de <mark>quarenta e oito horas</mark> para a correção...»<br>"
+                "Reg. Eleitoral 2025, Art. 5.º, n.º 8: «...a mesa concederá um prazo de <mark>24 horas</mark>...»"
+            ),
+            "fix": "Prevalecendo os Estatutos, o Regulamento Eleitoral deve repor o prazo de 48 horas.",
+            "lean": "BenficaLean.Rules.Elections.cure_deadline_conflict (testemunha construtiva: 36 horas)",
         },
         {
-            "id": "F-04",
+            "num": "04",
             "category": "eleitoral2025",
-            "badge": "Remissão Inexistente",
-            "badge_class": "badge-red",
-            "doc": "Regulamento Eleitoral 2025 (03/09/2025) · Artigo 5.º, n.º 4",
-            "title": "Regulamento Eleitoral cita um «Artigo 47.º, n.º 4» dos Estatutos de 2025 que não existe",
-            "plain": "Ao exigir que cada lista de candidatura seja subscrita por sócios que representem pelo menos 10 000 votos, o Regulamento Eleitoral de 2025 invoca o «artigo 47.º, n.º 4 dos Estatutos de 2025». Porém, o Artigo 47.º (Órgãos sociais) só tem dois números (n.º 1 e n.º 2).",
-            "quote_bad": "Reg. Eleitoral 2025, Art. 5.º, n.º 4: «...representando na sua totalidade, pelo menos, 10 000 votos, nos termos do artigo 47.º, n.º 4 dos Estatutos de 2025.»",
-            "fix": "A norma dos 10 000 votos para propositura de candidaturas consta no Artigo 64.º, n.º 7 dos Estatutos de 2025.",
+            "kind": "Remissão Inexistente",
+            "severity": "error",
+            "citation": "Regulamento Eleitoral 2025 (03/09/2025) · Art. 5.º, n.º 4",
+            "title": "O Regulamento Eleitoral invoca um «Artigo 47.º, n.º 4» dos Estatutos de 2025 que não existe",
+            "body": (
+                "Para fundamentar a exigência de subscrição por sócios que representem pelo menos 10 000 votos, "
+                "o Regulamento Eleitoral de 2025 remete para o «artigo 47.º, n.º 4 dos Estatutos de 2025». "
+                "Contudo, o Artigo 47.º (Órgãos sociais) só tem dois números (n.º 1 e n.º 2)."
+            ),
+            "quote": (
+                "«Cada lista deve ser subscrita por sócios (...) representando na sua totalidade, pelo menos, "
+                "10 000 votos, nos termos do <mark>artigo 47.º, n.º 4</mark> dos Estatutos de 2025.»"
+            ),
+            "fix": "Corrigir a remissão para o Artigo 64.º, n.º 7 dos Estatutos de 2025.",
             "lean": "BenficaLean.Audit.Proofs.defect_R_0056 · defect_R_0056_target_absent",
         },
         {
-            "id": "F-05",
+            "num": "05",
             "category": "repub2021",
-            "badge": "Texto Desatualizado (5 erros)",
-            "badge_class": "badge-dark",
-            "doc": "slbenfica.pt (publicado a 02/10/2025) · Artigos 5.º, 6.º, 31.º e 35.º",
+            "kind": "Publicação Desatualizada (5 erros)",
+            "severity": "muted",
+            "citation": "slbenfica.pt (02/10/2025) · Artigos 5.º, 6.º, 31.º e 35.º",
             "title": "A página de 2 de outubro de 2025 para as eleições de 25 de outubro republicou o regulamento de 2021",
-            "plain": "Numa publicação oficial de 02/10/2025 intitulada para as eleições de 25 de outubro de 2025, o corpo do texto corresponde ainda ao Regulamento Eleitoral de 2021 (chegando a referir «9 de outubro de 2021»). Face aos Estatutos de 2025, falham 4 remissões (Artigos 29.º, 54.º n.º 1 c) e 55.º n.º 2 a)), além de um erro interno no Artigo 31.º alínea c), que cita «o número anterior» num artigo sem números.",
-            "quote_bad": "Preâmbulo (02/10/2025): «...visa regular as próximas eleições (...) a realizar no dia 9 de outubro de 2021...»\nArt. 31.º, c): «...como previsto no número anterior...» (o Artigo 31.º só tem alíneas a) a e), não tem números).",
-            "fix": "Substituir ou arquivar a página de 02/10/2025, apontando os sócios apenas para o Regulamento Eleitoral de 2025.",
+            "body": (
+                "Uma publicação oficial de 02/10/2025 dedicada às eleições de 25 de outubro de 2025 contém no corpo "
+                "o texto antigo de 2021 (chegando a referir «9 de outubro de 2021»). Face aos Estatutos de 2025, "
+                "quebram 4 remissões (Artigos 29.º, 54.º n.º 1 c) e 55.º n.º 2 a)). O próprio texto de 2021 tem ainda "
+                "um defeito interno no Artigo 31.º, alínea c), que cita «o número anterior» num artigo sem números."
+            ),
+            "quote": (
+                "Preâmbulo: «...visa regular as próximas eleições (...) a realizar no dia <mark>9 de outubro de 2021</mark>...»<br>"
+                "Art. 31.º, c): «...terminado o apuramento dos votos como previsto <mark>no número anterior</mark>...»"
+            ),
+            "fix": "Substituir ou sinalizar a página de 02/10/2025, remetendo os sócios para o Regulamento Eleitoral de 2025.",
             "lean": "BenficaLean.Audit.Proofs.defect_R_0069 · R_0074 · R_0075 · R_0092 · R_0094",
         },
         {
-            "id": "F-06",
+            "num": "06",
             "category": "lacunas",
-            "badge": "Lacuna Lógica Provada",
-            "badge_class": "badge-gold",
-            "doc": "Estatutos 2025 · Artigo 50.º, n.º 1, alínea b) e Artigo 64.º, n.º 2–3",
-            "title": "Três lacunas estruturais encontradas na formalização matemática das regras",
-            "plain": "Ao traduzir as regras dos Estatutos de 2025 para matemática pura, o Lean 4 construiu contraexemplos concretos para três situações não fechadas no texto: (1) um Presidente com 3 mandatos consecutivos na Direção pode candidatar-se logo no 4.º mandato à Presidência da Mesa da AG, Conselho Fiscal ou Comissão de Remunerações; (2) Vice-Presidentes não têm qualquer limite de mandatos; (3) um empate exato 50%–50% numa 2.ª volta eleitoral não tem critério de desempate previsto no Artigo 64.º.",
-            "quote_bad": "Art. 50.º, n.º 1, b): «...sendo que o impedimento apenas abrange candidaturas ao órgão em que exerceram o mandato.»\nArt. 64.º, n.º 2: «...considerando-se eleitas as listas que obtiverem a maioria absoluta dos votos validamente expressos.»",
-            "fix": "Decisões de desenho estatutário a clarificar numa futura revisão ou no Regulamento Eleitoral (em especial o desempate em 2.ª volta).",
-            "lean": "Governance.three_term_direcao_president_may_run_for_mag · Elections.round2_exact_tie_has_no_absolute_majority",
+            "kind": "Lacunas Estruturais Provadas",
+            "severity": "warn",
+            "citation": "Estatutos 2025 · Art. 50.º, n.º 1, b) e Art. 64.º, n.º 2–3",
+            "title": "Rotação de Presidentes entre órgãos, Vice-Presidentes sem limite e empate 50–50 sem desempate",
+            "body": (
+                "A formalização matemática das regras comprovou três casos-limite que o texto atual deixa em aberto: "
+                "(1) após 3 mandatos seguidos como Presidente da Direção, a restrição aplica-se apenas «ao órgão em que "
+                "exerceram o mandato», permitindo candidatura imediata à Presidência da Mesa da AG, Conselho Fiscal ou "
+                "Comissão de Remunerações; (2) o limite abrange apenas Presidentes, deixando Vice-Presidentes sem teto; "
+                "(3) num empate exato 50%–50% na 2.ª volta, o Artigo 64.º não define critério de desempate."
+            ),
+            "quote": (
+                "Art. 50.º, n.º 1, b): «...sendo que o impedimento <mark>apenas abrange candidaturas ao órgão em que "
+                "exerceram o mandato</mark>.»"
+            ),
+            "fix": "Pontos de desenho estatutário a clarificar numa futura revisão ou em sede regulamentar.",
+            "lean": "Governance.three_term_direcao_president_may_run_for_mag · three_term_vp_not_barred · Elections.round2_exact_tie_has_no_absolute_majority",
         },
     ]
 
-    findings_html_parts = []
+    findings_markup = []
     for f in findings:
-        findings_html_parts.append(
+        dot_cls = {"error": "dot-red", "warn": "dot-gold", "muted": "dot-muted"}[f["severity"]]
+        findings_markup.append(
             f"""
-        <article class="finding-card" data-category="{esc(f['category'])}">
-          <div class="finding-head">
-            <span class="badge {esc(f['badge_class'])}">{esc(f['badge'])}</span>
-            <span class="finding-doc">{esc(f['doc'])}</span>
+        <article class="finding" data-category="{esc(f['category'])}">
+          <div class="finding-rail">
+            <span class="finding-num">{f['num']}</span>
           </div>
-          <h3>{esc(f['title'])}</h3>
-          <p class="finding-plain">{esc(f['plain'])}</p>
-          <div class="compare-grid">
-            <div class="quote-box quote-bad">
-              <div class="quote-label">Texto oficial encontrado</div>
-              <pre>{esc(f['quote_bad'])}</pre>
+          <div class="finding-main">
+            <div class="finding-kicker">
+              <span class="status-dot {dot_cls}"></span>
+              <span class="finding-kind">{esc(f['kind'])}</span>
+              <span class="sep">·</span>
+              <span class="finding-cit">{esc(f['citation'])}</span>
             </div>
-            <div class="quote-box quote-fix">
-              <div class="quote-label">Diagnóstico / Correção</div>
-              <p>{esc(f['fix'])}</p>
-            </div>
-          </div>
-          <div class="lean-foot">
-            <span class="lean-pill">Lean 4 verificado</span>
-            <code>{esc(f['lean'])}</code>
+            <h3>{esc(f['title'])}</h3>
+            <p class="finding-body">{esc(f['body'])}</p>
+            <blockquote class="excerpt">{f['quote']}</blockquote>
+            <p class="finding-fix"><strong>Correção sugerida:</strong> {esc(f['fix'])}</p>
+            <details class="proof-details">
+              <summary>Ver prova técnica (Lean 4)</summary>
+              <code>{esc(f['lean'])}</code>
+            </details>
           </div>
         </article>"""
         )
 
-    corpus_rows = []
+    table_rows = []
     for ds in doc_stats:
         pct = max(4, round((ds["provisions"] / max_provs) * 100))
         if ds["defects"] == 0 and not ds["has_conflict"]:
-            status_badge = '<span class="status-ok">0 erros</span>'
-            bar_cls = "bar-sad" if ds["entity"] == "SAD" else "bar-ok"
+            status_html = '<span class="st-ok"><span class="status-dot dot-green"></span>0 erros</span>'
+            bar_cls = "fill-sad"
         elif ds["has_conflict"]:
-            status_badge = f'<span class="status-warn">{ds["defects"]} erro + 1 conflito</span>'
-            bar_cls = "bar-warn"
+            status_html = f'<span class="st-warn"><span class="status-dot dot-gold"></span>{ds["defects"]} erro + 1 conflito</span>'
+            bar_cls = "fill-warn"
         else:
             lbl = "erro" if ds["defects"] == 1 else "erros"
-            status_badge = f'<span class="status-err">{ds["defects"]} {lbl}</span>'
-            bar_cls = "bar-err"
+            status_html = f'<span class="st-err"><span class="status-dot dot-red"></span>{ds["defects"]} {lbl}</span>'
+            bar_cls = "fill-red"
 
-        ent_cls = "ent-clube" if ds["entity"] == "Clube" else "ent-sad"
-        corpus_rows.append(
+        table_rows.append(
             f"""
-          <div class="doc-row">
-            <div class="doc-meta">
-              <div class="doc-title-line">
-                <span class="ent-tag {ent_cls}">{esc(ds['entity'])}</span>
-                <a href="{esc(ds['url'])}" target="_blank" rel="noopener noreferrer">{esc(ds['title'])}</a>
-              </div>
-              <div class="doc-sub">{ds['articles']} artigos · {ds['provisions']} disposições · {ds['refs']} remissões</div>
-            </div>
-            <div class="doc-bar-wrap">
-              <div class="doc-bar-track">
-                <div class="doc-bar-fill {bar_cls}" style="width: {pct}%"></div>
-              </div>
-              <div class="doc-status">{status_badge}</div>
-            </div>
-          </div>"""
+          <tr>
+            <td class="col-doc">
+              <span class="entity-label entity-{ds['entity'].lower()}">{esc(ds['entity'])}</span>
+              <a href="{esc(ds['url'])}" target="_blank" rel="noopener noreferrer">{esc(ds['title'])}</a>
+              <div class="mini-bar"><span class="{bar_cls}" style="width:{pct}%"></span></div>
+            </td>
+            <td class="num">{ds['articles']}</td>
+            <td class="num">{pt_int(ds['provisions'])}</td>
+            <td class="num">{ds['refs']}</td>
+            <td class="col-status">{status_html}</td>
+          </tr>"""
         )
 
     return f"""<!DOCTYPE html>
@@ -199,26 +259,18 @@ def build_html(manifest: list[dict], parsed: dict) -> str:
   <title>benficalean — Auditoria Formal aos Estatutos e Regulamentos do SL Benfica</title>
   <style>
     :root {{
-      --slb-red: #D4001A;
-      --slb-red-dark: #8B0010;
-      --slb-red-deep: #5A000A;
-      --slb-gold: #C9A23F;
-      --slb-gold-soft: #F7F1DF;
-      --slb-ink: #171416;
-      --slb-muted: #5C5559;
-      --slb-surface: #FFFFFF;
-      --slb-surface-2: #FBF9F7;
-      --slb-border: #E8E1DF;
-      --slb-ok: #137333;
-      --slb-ok-bg: #E6F4EA;
-      --slb-warn: #8A5A00;
-      --slb-warn-bg: #FEF6E0;
-      --slb-err-bg: #FDECEE;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --slb-red: #E30613;
+      --slb-red-ink: color-mix(in srgb, #E30613 84%, var(--foreground, #161414) 16%);
+      --slb-gold: color-mix(in srgb, #C4972F 85%, var(--foreground, #161414) 15%);
+      --ink: var(--foreground, #161414);
+      --ink-2: var(--muted-foreground, #5A5452);
+      --line: var(--border, #E3DCD8);
+      --surface: var(--card, #F7F4F1);
+      --surface-alt: var(--secondary, #F0ECE8);
+      --ok: var(--success, #1A7F37);
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --font-sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+      --font-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
     }}
 
     * {{ box-sizing: border-box; }}
@@ -227,968 +279,932 @@ def build_html(manifest: list[dict], parsed: dict) -> str:
       margin: 0;
       padding: 0;
       font-family: var(--font-sans);
-      color: var(--slb-ink);
-      line-height: 1.55;
+      color: var(--ink);
+      line-height: 1.58;
       -webkit-font-smoothing: antialiased;
     }}
 
-    .page {{
-      max-width: 980px;
+    .wrap {{
+      max-width: 920px;
       margin: 0 auto;
-      padding: 8px 0 28px;
+      padding: 4px 0 28px;
     }}
 
-    /* ===== HERO ===== */
-    .hero {{
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--slb-red) 0%, var(--slb-red-dark) 58%, var(--slb-red-deep) 100%);
-      color: #FFFFFF;
-      border-radius: var(--radius-lg);
-      padding: 26px 26px 22px;
-      border-bottom: 4px solid var(--slb-gold);
-      box-shadow: 0 10px 28px rgba(139, 0, 16, 0.22);
+    /* ===== MASTHEAD ===== */
+    .masthead {{
+      border-top: 3px solid var(--slb-red);
+      padding-top: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
     }}
 
-    .hero-top {{
+    .masthead-row {{
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: nowrap;
+      align-items: center;
+      gap: 18px;
     }}
 
-    .hero-copy {{
+    .crest {{
+      width: 68px;
+      height: auto;
+      flex-shrink: 0;
+      display: block;
+    }}
+
+    .masthead-copy {{
       min-width: 0;
       flex: 1;
     }}
 
-    .hero-eyebrow {{
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .eyebrow {{
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: #F8E5A8;
-      margin-bottom: 8px;
+      color: var(--slb-red-ink);
+      margin-bottom: 4px;
     }}
 
-    .hero-eyebrow .dot {{
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--slb-gold);
-      display: inline-block;
-    }}
-
-    .hero h1 {{
-      margin: 0 0 8px;
-      font-family: var(--font-serif);
-      font-size: clamp(24px, 4vw, 34px);
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      color: #FFFFFF;
-    }}
-
-    .hero-lead {{
+    .masthead h1 {{
       margin: 0;
-      max-width: 650px;
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3.8vw, 34px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }}
+
+    .dek {{
+      margin: 6px 0 0;
       font-size: 14.5px;
-      color: rgba(255, 255, 255, 0.92);
+      color: var(--ink-2);
+      max-width: 680px;
     }}
 
-    .shield-mark {{
-      flex-shrink: 0;
-      width: 58px;
-      height: 66px;
-      opacity: 0.95;
-    }}
-
-    .kpi-grid {{
+    /* ===== METRICS STRIP ===== */
+    .metrics {{
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 20px;
+      border-bottom: 1px solid var(--line);
     }}
 
-    .kpi-card {{
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: var(--radius-md);
-      padding: 12px 13px;
-      backdrop-filter: blur(4px);
+    .metric {{
+      padding: 14px 12px 14px 0;
+      border-right: 1px solid var(--line);
     }}
 
-    .kpi-num {{
+    .metric:not(:first-child) {{
+      padding-left: 14px;
+    }}
+
+    .metric:last-child {{
+      border-right: none;
+      padding-right: 0;
+    }}
+
+    .metric-val {{
       font-family: var(--font-serif);
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 700;
       line-height: 1.1;
-      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
     }}
 
-    .kpi-num.gold {{ color: #FCE49C; }}
+    .metric-val.accent {{
+      color: var(--slb-red-ink);
+    }}
 
-    .kpi-label {{
-      font-size: 12px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.95);
+    .metric-lbl {{
       margin-top: 3px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
     }}
 
-    .kpi-sub {{
+    .metric-sub {{
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.74);
-      margin-top: 2px;
+      color: var(--ink-2);
+      margin-top: 1px;
     }}
 
-    /* ===== SECTIONS ===== */
-    .section {{
-      margin-top: 20px;
-      background: var(--slb-surface);
-      border: 1px solid var(--slb-border);
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
+    /* ===== EDITORIAL INTRO ===== */
+    .intro-grid {{
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
     }}
 
-    .section-head {{
+    .intro-grid h2 {{
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }}
+
+    .intro-grid p {{
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }}
+
+    .intro-grid p:last-child {{ margin-bottom: 0; }}
+
+    .takeaway {{
+      border-left: 2px solid var(--slb-red);
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }}
+
+    .takeaway-item {{
+      font-size: 13px;
+      color: var(--ink-2);
+    }}
+
+    .takeaway-item strong {{
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink);
+      margin-bottom: 1px;
+    }}
+
+    /* ===== SECTION HEADINGS ===== */
+    .sec {{
+      padding-top: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }}
+
+    .sec-head {{
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #F2ECEA;
     }}
 
-    .section-head h2 {{
+    .sec-head h2 {{
       margin: 0;
       font-family: var(--font-serif);
       font-size: 20px;
-      color: var(--slb-ink);
-      display: flex;
-      align-items: center;
-      gap: 9px;
+      font-weight: 700;
+      color: var(--ink);
     }}
 
-    .section-head h2::before {{
-      content: "";
-      width: 4px;
-      height: 18px;
-      border-radius: 2px;
-      background: var(--slb-red);
-      display: inline-block;
-    }}
-
-    .section-kicker {{
+    .sec-note {{
       font-size: 12px;
-      color: var(--slb-muted);
+      color: var(--ink-2);
     }}
 
-    /* ===== PLAIN EXPLAINER ===== */
-    .steps-grid {{
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-    }}
-
-    .step-box {{
-      background: var(--slb-surface-2);
-      border: 1px solid var(--slb-border);
-      border-top: 3px solid var(--slb-gold);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
-    }}
-
-    .step-num {{
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--slb-red-dark);
+    /* ===== UNDERLINE TABS ===== */
+    .tabs {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      border-bottom: 1px solid var(--line);
       margin-bottom: 4px;
     }}
 
-    .step-box h3 {{
-      margin: 0 0 5px;
-      font-size: 14.5px;
-      color: var(--slb-ink);
+    .tab-btn {{
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      padding: 8px 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }}
 
-    .step-box p {{
+    .tab-btn:hover {{
+      color: var(--ink);
+    }}
+
+    .tab-btn.active {{
+      color: var(--slb-red-ink);
+      border-bottom-color: var(--slb-red);
+    }}
+
+    /* ===== FINDINGS LIST ===== */
+    .finding {{
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: 14px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }}
+
+    .finding:last-child {{
+      border-bottom: none;
+      padding-bottom: 0;
+    }}
+
+    .finding.hidden {{ display: none; }}
+
+    .finding-num {{
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--slb-red-ink);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }}
+
+    .finding-kicker {{
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+      margin-bottom: 5px;
+    }}
+
+    .status-dot {{
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }}
+
+    .dot-red {{ background: var(--slb-red); }}
+    .dot-gold {{ background: var(--slb-gold); }}
+    .dot-green {{ background: var(--ok); }}
+    .dot-muted {{ background: var(--ink-2); }}
+
+    .finding-kind {{
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+    }}
+
+    .sep {{ color: var(--ink-2); }}
+
+    .finding-cit {{
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+    }}
+
+    .finding h3 {{
+      margin: 0 0 7px;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--ink);
+    }}
+
+    .finding-body {{
+      margin: 0 0 11px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }}
+
+    .excerpt {{
+      margin: 0 0 10px;
+      padding: 8px 0 8px 14px;
+      border-left: 2px solid var(--slb-red);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13.2px;
+      line-height: 1.5;
+      color: var(--ink);
+    }}
+
+    .excerpt mark {{
+      background: rgba(227, 6, 19, 0.14);
+      color: inherit;
+      padding: 1px 3px;
+      border-radius: 2px;
+      font-style: normal;
+      font-weight: 600;
+    }}
+
+    .finding-fix {{
       margin: 0;
       font-size: 13px;
-      color: var(--slb-muted);
+      color: var(--ink);
     }}
 
-    /* ===== FILTERS & FINDINGS ===== */
-    .filter-bar {{
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 14px;
+    .proof-details {{
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--ink-2);
     }}
 
-    .filter-btn {{
-      appearance: none;
-      border: 1px solid var(--slb-border);
-      background: var(--slb-surface-2);
-      color: var(--slb-ink);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
+    .proof-details summary {{
       cursor: pointer;
-      transition: all 0.15s ease;
+      user-select: none;
+      display: inline-block;
+      font-weight: 600;
     }}
 
-    .filter-btn:hover {{
-      border-color: var(--slb-red);
+    .proof-details summary:hover {{
       color: var(--slb-red);
     }}
 
-    .filter-btn.active {{
-      background: var(--slb-red);
-      border-color: var(--slb-red);
-      color: #FFFFFF;
-    }}
-
-    .findings-list {{
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }}
-
-    .finding-card {{
-      background: var(--slb-surface-2);
-      border: 1px solid var(--slb-border);
-      border-left: 4px solid var(--slb-red);
-      border-radius: var(--radius-md);
-      padding: 15px 16px;
-    }}
-
-    .finding-card[data-category="lacunas"] {{
-      border-left-color: var(--slb-gold);
-    }}
-
-    .finding-card[data-category="repub2021"] {{
-      border-left-color: #3A3438;
-    }}
-
-    .finding-card.hidden {{ display: none; }}
-
-    .finding-head {{
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 7px;
-    }}
-
-    .badge {{
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }}
-
-    .badge-red {{ background: var(--slb-err-bg); color: var(--slb-red-dark); }}
-    .badge-gold {{ background: var(--slb-warn-bg); color: var(--slb-warn); }}
-    .badge-dark {{ background: #ECE9EB; color: #2B2629; }}
-
-    .finding-doc {{
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--slb-muted);
-    }}
-
-    .finding-card h3 {{
-      margin: 0 0 6px;
-      font-size: 15.5px;
-      line-height: 1.3;
-      color: var(--slb-ink);
-    }}
-
-    .finding-plain {{
-      margin: 0 0 11px;
-      font-size: 13.5px;
-      color: #352F33;
-    }}
-
-    .compare-grid {{
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 10px;
-    }}
-
-    .quote-box {{
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-    }}
-
-    .quote-bad {{
-      background: #FFFFFF;
-      border: 1px solid #F0C9CE;
-    }}
-
-    .quote-fix {{
-      background: var(--slb-gold-soft);
-      border: 1px solid #E5D4A1;
-    }}
-
-    .quote-label {{
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 5px;
-      color: var(--slb-red-dark);
-    }}
-
-    .quote-fix .quote-label {{ color: #745300; }}
-
-    .quote-box pre {{
-      margin: 0;
-      white-space: pre-wrap;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 12.5px;
-      color: #2B2528;
-      line-height: 1.45;
-    }}
-
-    .quote-box p {{
-      margin: 0;
-      color: #2B2528;
-    }}
-
-    .lean-foot {{
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 11.5px;
-      color: var(--slb-muted);
-    }}
-
-    .lean-pill {{
-      background: var(--slb-ok-bg);
-      color: var(--slb-ok);
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 10.5px;
-    }}
-
-    .lean-foot code {{
+    .proof-details code {{
+      display: block;
+      margin-top: 5px;
       font-family: var(--font-mono);
       font-size: 11px;
-      background: #F1ECEB;
-      padding: 2px 6px;
-      border-radius: 5px;
-      color: #3D3539;
+      padding: 6px 9px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius, 4px);
+      color: var(--ink);
       word-break: break-all;
     }}
 
-    /* ===== CORPUS CHART ===== */
-    .corpus-list {{
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    /* ===== CORPUS TABLE ===== */
+    .table-wrap {{
+      width: 100%;
+      overflow-x: auto;
     }}
 
-    .doc-row {{
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 14px;
-      align-items: center;
-      padding: 9px 11px;
-      border-radius: 8px;
-      background: var(--slb-surface-2);
-      border: 1px solid #EFEAE8;
+    table.corpus {{
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      font-variant-numeric: tabular-nums;
     }}
 
-    .doc-title-line {{
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      font-weight: 600;
+    table.corpus th {{
+      text-align: left;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-2);
+      padding: 8px 6px 8px 0;
+      border-bottom: 2px solid var(--ink);
     }}
 
-    .doc-title-line a {{
-      color: var(--slb-ink);
+    table.corpus th.num,
+    table.corpus td.num {{
+      text-align: right;
+      white-space: nowrap;
+      padding-left: 6px;
+      padding-right: 6px;
+    }}
+
+    table.corpus td {{
+      padding: 10px 6px 10px 0;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }}
+
+    table.corpus tr:last-child td {{
+      border-bottom: none;
+    }}
+
+    .col-doc a {{
+      color: var(--ink);
       text-decoration: none;
+      font-weight: 500;
     }}
 
-    .doc-title-line a:hover {{
+    .col-doc a:hover {{
       color: var(--slb-red);
       text-decoration: underline;
     }}
 
-    .ent-tag {{
+    .entity-label {{
       font-size: 10px;
       font-weight: 800;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 2px 6px;
-      border-radius: 4px;
+      margin-right: 7px;
+      vertical-align: 1px;
     }}
 
-    .ent-clube {{ background: var(--slb-red); color: #FFFFFF; }}
-    .ent-sad {{ background: #262124; color: #F5DF98; }}
+    .entity-clube {{ color: var(--slb-red-ink); }}
+    .entity-sad {{ color: var(--slb-gold); }}
 
-    .doc-sub {{
-      font-size: 11.5px;
-      color: var(--slb-muted);
-      margin-top: 2px;
+    .mini-bar {{
+      margin-top: 5px;
+      height: 3px;
+      width: 100%;
+      max-width: 240px;
+      background: var(--line);
     }}
 
-    .doc-bar-wrap {{
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }}
-
-    .doc-bar-track {{
-      flex: 1;
-      height: 10px;
-      background: #EAE3E1;
-      border-radius: 999px;
-      overflow: hidden;
-    }}
-
-    .doc-bar-fill {{
+    .mini-bar span {{
+      display: block;
       height: 100%;
-      border-radius: 999px;
     }}
 
-    .bar-sad {{ background: linear-gradient(90deg, #C9A23F, #A88022); }}
-    .bar-ok {{ background: var(--slb-ok); }}
-    .bar-warn {{ background: #D9822B; }}
-    .bar-err {{ background: var(--slb-red); }}
+    .fill-red {{ background: var(--slb-red); }}
+    .fill-warn {{ background: var(--slb-gold); }}
+    .fill-sad {{ background: var(--ink-2); opacity: 0.55; }}
 
-    .doc-status {{
-      min-width: 118px;
+    .col-status {{
+      white-space: nowrap;
       text-align: right;
-      font-size: 11.5px;
-      font-weight: 700;
+      padding-right: 0 !important;
+      font-size: 12px;
+      font-weight: 600;
     }}
 
-    .status-ok {{
-      background: var(--slb-ok-bg);
-      color: var(--slb-ok);
-      padding: 3px 8px;
-      border-radius: 999px;
+    .col-status .status-dot {{ margin-right: 6px; }}
+    .st-ok {{ color: var(--ok); }}
+    .st-warn {{ color: var(--slb-gold); }}
+    .st-err {{ color: var(--slb-red-ink); }}
+
+    /* ===== INTERACTIVE SIMULATOR ===== */
+    .sim-shell {{
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius, 6px);
+      padding: 16px;
     }}
 
-    .status-warn {{
-      background: var(--slb-warn-bg);
-      color: var(--slb-warn);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }}
+    .sim-panel {{ display: none; padding-top: 14px; }}
+    .sim-panel.active {{ display: block; }}
 
-    .status-err {{
-      background: var(--slb-err-bg);
-      color: var(--slb-red-dark);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }}
-
-    /* ===== INTERACTIVE SIMULATORS ===== */
-    .sim-grid {{
+    .sim-row {{
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: start;
     }}
 
-    .sim-panel {{
-      background: var(--slb-surface-2);
-      border: 1px solid var(--slb-border);
-      border-radius: var(--radius-md);
-      padding: 15px 16px;
-    }}
-
-    .sim-panel h3 {{
-      margin: 0 0 4px;
-      font-size: 15px;
-      color: var(--slb-ink);
-    }}
-
-    .sim-desc {{
-      margin: 0 0 12px;
+    .control-label {{
       font-size: 12.5px;
-      color: var(--slb-muted);
-    }}
-
-    .slider-row {{
+      font-weight: 600;
+      color: var(--ink);
       display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
+      justify-content: space-between;
+      margin-bottom: 6px;
     }}
 
     input[type="range"] {{
-      flex: 1;
+      width: 100%;
       accent-color: var(--slb-red);
       cursor: pointer;
     }}
 
-    .preset-row {{
+    .presets {{
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }}
-
-    .preset-btn {{
-      font-size: 11.5px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--slb-border);
-      background: #FFFFFF;
-      color: var(--slb-ink);
-      cursor: pointer;
-      font-weight: 600;
-    }}
-
-    .preset-btn:hover {{
-      border-color: var(--slb-red);
-      color: var(--slb-red);
-    }}
-
-    .vote-result {{
-      background: #FFFFFF;
-      border: 1px solid var(--slb-border);
-      border-left: 4px solid var(--slb-red);
-      border-radius: 8px;
-      padding: 11px 13px;
-    }}
-
-    .vote-big {{
-      font-family: var(--font-serif);
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--slb-red-dark);
-    }}
-
-    .vote-detail {{
-      font-size: 12.5px;
-      color: #352F33;
-      margin-top: 4px;
-    }}
-
-    .tiers-mini {{
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       margin-top: 10px;
     }}
 
-    .tier-chip {{
-      text-align: center;
-      padding: 6px 4px;
-      border-radius: 6px;
-      background: #F1ECEB;
-      font-size: 11px;
-      color: var(--slb-muted);
-      border: 1px solid transparent;
+    .preset {{
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      color: var(--ink-2);
+      cursor: pointer;
     }}
 
-    .tier-chip strong {{ display: block; font-size: 13px; color: var(--slb-ink); }}
-    .tier-chip.active {{
-      background: var(--slb-red);
-      color: #FFFFFF;
-      border-color: var(--slb-red-dark);
-    }}
-    .tier-chip.active strong {{ color: #FCE49C; }}
-
-    .select-group {{
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
+    .preset:hover {{
+      border-color: var(--slb-red);
+      color: var(--slb-red);
     }}
 
-    .select-group label {{
-      font-size: 12px;
+    .sim-out {{
+      border-left: 2px solid var(--slb-red);
+      padding-left: 14px;
+    }}
+
+    .sim-big {{
+      font-family: var(--font-serif);
+      font-size: 28px;
       font-weight: 700;
-      color: var(--slb-ink);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      line-height: 1.1;
+      color: var(--ink);
     }}
 
-    .select-group select {{
+    .sim-explain {{
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--ink-2);
+    }}
+
+    .tier-strip {{
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }}
+
+    .tier {{
+      font-size: 11px;
+      color: var(--ink-2);
+      padding: 5px 6px;
+      border-top: 2px solid transparent;
+    }}
+
+    .tier strong {{
+      display: block;
+      font-size: 13px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }}
+
+    .tier.active {{
+      border-top-color: var(--slb-red);
+    }}
+
+    .tier.active strong {{
+      color: var(--slb-red);
+    }}
+
+    .field {{
+      margin-bottom: 10px;
+    }}
+
+    .field label {{
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }}
+
+    .field select {{
+      width: 100%;
       font-family: var(--font-sans);
       font-size: 13px;
       padding: 7px 9px;
-      border-radius: 7px;
-      border: 1px solid var(--slb-border);
-      background: #FFFFFF;
-      color: var(--slb-ink);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--background, #FFFFFF);
+      color: var(--ink);
     }}
 
-    .term-result {{
-      border-radius: 8px;
-      padding: 11px 13px;
-      font-size: 13px;
+    .verdict-title {{
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
     }}
 
-    .term-blocked {{
-      background: var(--slb-err-bg);
-      border: 1px solid #F0C9CE;
-      color: var(--slb-red-dark);
-    }}
+    .verdict-blocked {{ color: var(--slb-red); }}
+    .verdict-allowed {{ color: var(--slb-gold); }}
 
-    .term-allowed {{
-      background: var(--slb-warn-bg);
-      border: 1px solid #E5D4A1;
-      color: #6B4700;
-    }}
-
-    /* ===== RULES GRID ===== */
-    .rules-grid {{
+    /* ===== PROVED RULES SUMMARY ===== */
+    .rules-list {{
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 14px;
+      gap: 16px 24px;
+      margin-top: 18px;
     }}
 
-    .rule-tile {{
-      background: var(--slb-surface-2);
-      border: 1px solid var(--slb-border);
-      border-radius: var(--radius-md);
-      padding: 13px 14px;
+    .rule-item {{
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
     }}
 
-    .rule-tile h4 {{
-      margin: 0 0 5px;
-      font-size: 14px;
-      color: var(--slb-red-dark);
+    .rule-item h4 {{
+      margin: 0 0 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
     }}
 
-    .rule-tile p {{
+    .rule-item h4 span {{
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--slb-red);
+      margin-left: 6px;
+    }}
+
+    .rule-item p {{
       margin: 0;
       font-size: 12.8px;
-      color: #352F33;
+      color: var(--ink-2);
     }}
 
-    /* ===== FOOTER ===== */
-    .footer {{
-      margin-top: 18px;
-      padding: 14px 18px;
-      border-radius: var(--radius-md);
-      background: #1B1719;
-      color: rgba(255, 255, 255, 0.85);
+    /* ===== COLOPHON ===== */
+    .colophon {{
+      padding-top: 16px;
       font-size: 12px;
+      color: var(--ink-2);
       display: flex;
       justify-content: space-between;
-      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      border-top: 3px solid var(--slb-gold);
     }}
 
-    .footer a {{
-      color: #FCE49C;
-      text-decoration: none;
-      font-weight: 600;
+    .colophon a {{
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--slb-red);
+      text-underline-offset: 2px;
     }}
 
-    .footer a:hover {{ text-decoration: underline; }}
-
-    @media (max-width: 520px) {{
-      .hero-top {{ flex-wrap: wrap; }}
-    }}
-
-    @media (max-width: 680px) {{
-      .kpi-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
-      .steps-grid {{ grid-template-columns: 1fr; }}
-      .compare-grid {{ grid-template-columns: 1fr; }}
-      .doc-row {{ grid-template-columns: 1fr; }}
-      .sim-grid {{ grid-template-columns: 1fr; }}
-      .rules-grid {{ grid-template-columns: 1fr; }}
-      .doc-status {{ text-align: left; }}
+    @media (max-width: 640px) {{
+      .masthead-row {{ align-items: flex-start; gap: 12px; }}
+      .crest {{ width: 52px; }}
+      .metrics {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }}
+      .metric {{ border-right: none; padding: 10px 0 !important; border-bottom: 1px solid var(--line); }}
+      .intro-grid {{ grid-template-columns: 1fr; gap: 16px; }}
+      .finding {{ grid-template-columns: 1fr; gap: 4px; }}
+      .sim-row {{ grid-template-columns: 1fr; }}
+      .rules-list {{ grid-template-columns: 1fr; }}
     }}
   </style>
 </head>
 <body>
-  <div class="page">
-    <!-- HERO -->
-    <header class="hero">
-      <div class="hero-top">
-        <div class="hero-copy">
-          <div class="hero-eyebrow"><span class="dot"></span> E Pluribus Unum · Auditoria Formal Independente</div>
+  <div class="wrap">
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-row">
+        <img class="crest" src="{crest_uri}" alt="Emblema do Sport Lisboa e Benfica" />
+        <div class="masthead-copy">
+          <div class="eyebrow">Sport Lisboa e Benfica · Auditoria Formal Independente</div>
           <h1>benficalean</h1>
-          <p class="hero-lead">
-            Radiografia matemática aos Estatutos e Regulamentos oficiais do <strong>Sport Lisboa e Benfica</strong> (Clube e Futebol, SAD) —
-            cada remissão quebrada, conflito de prazos e lacuna nas regras é verificada por computador com rigor matemático.
+          <p class="dek">
+            Análise exaustiva aos Estatutos e Regulamentos oficiais do Clube e da Futebol, SAD —
+            com cada remissão quebrada, conflito de prazos e lacuna nas regras verificada matematicamente.
           </p>
-        </div>
-        <svg class="shield-mark" viewBox="0 0 64 74" fill="none" aria-label="Escudo estilizado SLB">
-          <path d="M32 3L59 13V34C59 52 47 64 32 71C17 64 5 52 5 34V13L32 3Z" fill="rgba(255,255,255,0.12)" stroke="#E3C167" stroke-width="2.5"/>
-          <path d="M32 9L53 17V34C53 48 43 58 32 64C21 58 11 48 11 34V17L32 9Z" fill="rgba(139,0,16,0.55)" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
-          <path d="M12 31H52" stroke="#E3C167" stroke-width="2"/>
-          <path d="M32 14L44 26H20L32 14Z" fill="#E3C167" opacity="0.92"/>
-          <text x="32" y="49" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, serif" font-size="14" font-weight="700" letter-spacing="1">SLB</text>
-        </svg>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-num">{summary['documents']}</div>
-          <div class="kpi-label">Documentos Oficiais</div>
-          <div class="kpi-sub">3 do Clube · 6 da SAD</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-num">{f"{summary['provisions']:,}".replace(",", " ")}</div>
-          <div class="kpi-label">Disposições Indexadas</div>
-          <div class="kpi-sub">{total_articles} artigos · n.ºs e alíneas</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-num">{total_valid} / {total_refs}</div>
-          <div class="kpi-label">Remissões Válidas</div>
-          <div class="kpi-sub">0 erros nos 6 docs da SAD</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-num gold">{total_defects + 1}</div>
-          <div class="kpi-label">Anomalias &amp; Conflitos</div>
-          <div class="kpi-sub">{by_status.get('missing_target', 0) + by_status.get('self_citation', 0)} remissões · 1 numeração · 1 conflito</div>
         </div>
       </div>
     </header>
 
-    <!-- PLAIN-LANGUAGE EXPLAINER -->
-    <section class="section">
-      <div class="section-head">
-        <h2>Como funciona esta verificação?</h2>
-        <span class="section-kicker">Explicado sem linguagem técnica</span>
+    <!-- METRICS STRIP -->
+    <div class="metrics" role="region" aria-label="Resumo quantitativo">
+      <div class="metric">
+        <div class="metric-val">{summary['documents']}</div>
+        <div class="metric-lbl">Documentos oficiais</div>
+        <div class="metric-sub">3 do Clube · 6 da SAD</div>
       </div>
-      <div class="steps-grid">
-        <div class="step-box">
-          <div class="step-num">Passo 1 · Leitura</div>
-          <h3>Catálogo completo dos textos</h3>
-          <p>Descarregámos os 9 documentos públicos de <strong>slbenfica.pt</strong> e separámos cada artigo, número e alínea em 1 307 peças identificadas.</p>
+      <div class="metric">
+        <div class="metric-val">{pt_int(summary['provisions'])}</div>
+        <div class="metric-lbl">Disposições indexadas</div>
+        <div class="metric-sub">{total_articles} artigos, n.ºs e alíneas</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">{total_valid} / {total_refs}</div>
+        <div class="metric-lbl">Remissões válidas</div>
+        <div class="metric-sub">0 erros nos 6 docs da SAD</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val accent">{total_anomalies}</div>
+        <div class="metric-lbl">Anomalias verificadas</div>
+        <div class="metric-sub">8 remissões · 1 numeração · 1 conflito</div>
+      </div>
+    </div>
+
+    <!-- PLAIN-LANGUAGE NOTE -->
+    <div class="intro-grid">
+      <div>
+        <h2>O que é esta análise?</h2>
+        <p>
+          Os regulamentos de um clube funcionam como um mapa: um artigo remete para outro
+          (<em>«nos termos da alínea a) do n.º 3 do artigo 67.º»</em>) e fixa regras numéricas de votos, prazos e mandatos.
+          Após uma revisão estatutária profunda como a de 2025, é fácil ficarem pontas soltas.
+        </p>
+        <p>
+          Descarregámos os 9 documentos públicos de <strong>slbenfica.pt</strong> e submetemos todas as ligações e regras
+          ao <strong>Lean 4</strong> — um verificador matemático que valida cada conclusão sem margem para erro de leitura humana.
+        </p>
+      </div>
+      <div class="takeaway">
+        <div class="takeaway-item">
+          <strong>Clube (Estatutos &amp; Reg. Eleitoral 2025)</strong>
+          3 defeitos de texto/remissão, 1 conflito direto de prazos (48h vs. 24h) e 1 página oficial de outubro de 2025 ainda com o regulamento de 2021.
         </div>
-        <div class="step-box">
-          <div class="step-num">Passo 2 · Prova Matemática</div>
-          <h3>Um «árbitro» que não se engana</h3>
-          <p>Usámos o <strong>Lean 4</strong> (um verificador matemático de provas) para testar cada <em>«nos termos do artigo X»</em>. Se o Lean aceita a prova, o erro está mesmo no texto.</p>
-        </div>
-        <div class="step-box">
-          <div class="step-num">Passo 3 · Teste às Regras</div>
-          <h3>Caça a conflitos e lacunas</h3>
-          <p>Traduzimos regras de votos, eleições, mandatos e remunerações para equações lógicas para ver onde os documentos se contradizem ou deixam buracos.</p>
+        <div class="takeaway-item">
+          <strong>Benfica SAD (6 documentos)</strong>
+          Limpeza estrutural total: 0 remissões quebradas nos Estatutos da SAD e nos 5 regulamentos internos (incluindo o de junho de 2026).
         </div>
       </div>
-    </section>
+    </div>
 
     <!-- FINDINGS -->
-    <section class="section">
-      <div class="section-head">
-        <h2>Principais Descobertas</h2>
-        <span class="section-kicker">Cada ponto com prova verificada em Lean 4</span>
+    <section class="sec">
+      <div class="sec-head">
+        <h2>Principais descobertas</h2>
+        <span class="sec-note">Todas comprovadas sem exceção pelo verificador matemático</span>
       </div>
 
-      <div class="filter-bar" role="tablist" aria-label="Filtrar descobertas">
-        <button class="filter-btn active" data-filter="all">Todas (6)</button>
-        <button class="filter-btn" data-filter="estatutos">Estatutos 2025 (2)</button>
-        <button class="filter-btn" data-filter="eleitoral2025">Reg. Eleitoral 2025 (2)</button>
-        <button class="filter-btn" data-filter="repub2021">Republicação 2021 (1)</button>
-        <button class="filter-btn" data-filter="lacunas">Lacunas Lógicas (1)</button>
+      <div class="tabs" role="tablist" aria-label="Filtrar descobertas">
+        <button class="tab-btn active" data-filter="all">Todas (6)</button>
+        <button class="tab-btn" data-filter="estatutos">Estatutos 2025 (2)</button>
+        <button class="tab-btn" data-filter="eleitoral2025">Reg. Eleitoral 2025 (2)</button>
+        <button class="tab-btn" data-filter="repub2021">Republicação 2021 (1)</button>
+        <button class="tab-btn" data-filter="lacunas">Lacunas (1)</button>
       </div>
 
-      <div class="findings-list">
-        {"".join(findings_html_parts)}
-      </div>
-    </section>
-
-    <!-- CORPUS COVERAGE -->
-    <section class="section">
-      <div class="section-head">
-        <h2>O que foi analisado (Clube vs. SAD)</h2>
-        <span class="section-kicker">Dimensão em disposições e estado das remissões</span>
-      </div>
-      <div class="corpus-list">
-        {"".join(corpus_rows)}
+      <div>
+        {"".join(findings_markup)}
       </div>
     </section>
 
-    <!-- INTERACTIVE SIMULATORS -->
-    <section class="section">
-      <div class="section-head">
-        <h2>Simulador das Regras dos Estatutos 2025</h2>
-        <span class="section-kicker">Experimente diretamente as fórmulas formalizadas em Lean 4</span>
+    <!-- CORPUS TABLE -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>Os 9 documentos analisados</h2>
+        <span class="sec-note">Fontes oficiais em slbenfica.pt</span>
+      </div>
+      <div class="table-wrap">
+        <table class="corpus">
+          <thead>
+            <tr>
+              <th>Documento</th>
+              <th class="num">Artigos</th>
+              <th class="num">Disposições</th>
+              <th class="num">Remissões</th>
+              <th class="num" style="padding-right:0">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            {"".join(table_rows)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SIMULATOR -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>Testar as regras dos Estatutos 2025</h2>
+        <span class="sec-note">Simulação direta das normas formalizadas</span>
       </div>
 
-      <div class="sim-grid">
-        <!-- Voting calculator -->
-        <div class="sim-panel">
-          <h3>Calculadora de Votos (Artigo 25.º)</h3>
-          <p class="sim-desc">Veja como a antiguidade define os votos de um sócio efetivo/correspondente com quotas em dia.</p>
+      <div class="sim-shell">
+        <div class="tabs" role="tablist" aria-label="Escolher simulador">
+          <button class="tab-btn active" data-sim="votes">Calculadora de Votos · Art. 25.º</button>
+          <button class="tab-btn" data-sim="terms">Limite de Mandatos · Art. 50.º, n.º 1, b)</button>
+        </div>
 
-          <div class="slider-row">
-            <input id="yearsSlider" type="range" min="0" max="40" step="0.5" value="1" aria-label="Anos de filiação" />
-            <strong id="yearsLabel" style="min-width:74px; text-align:right; font-size:13px;">1,0 anos</strong>
-          </div>
-
-          <div class="preset-row">
-            <button class="preset-btn" data-years="1">1 ano exato</button>
-            <button class="preset-btn" data-years="3">3 anos</button>
-            <button class="preset-btn" data-years="8">8 anos</button>
-            <button class="preset-btn" data-years="15">15 anos</button>
-            <button class="preset-btn" data-years="26">26 anos</button>
-          </div>
-
-          <div class="vote-result">
-            <div class="vote-big" id="voteValue">0 votos</div>
-            <div class="vote-detail" id="voteExplain">
-              Caso-limite provado: com exatamente 1 ano (365 dias) o sócio tem <strong>0 votos</strong> porque o Artigo 25.º exige «mais de um ano» (estrito).
+        <div id="sim-votes" class="sim-panel active">
+          <div class="sim-row">
+            <div>
+              <div class="control-label">
+                <span>Antiguidade de sócio (quotas em dia)</span>
+                <span id="yearsLabel">1,0 anos</span>
+              </div>
+              <input id="yearsSlider" type="range" min="0" max="40" step="0.5" value="1" aria-label="Anos de filiação" />
+              <div class="presets">
+                <button class="preset" data-years="1">1 ano exato</button>
+                <button class="preset" data-years="3">3 anos</button>
+                <button class="preset" data-years="8">8 anos</button>
+                <button class="preset" data-years="15">15 anos</button>
+                <button class="preset" data-years="26">26 anos</button>
+              </div>
+              <div class="tier-strip">
+                <div class="tier" id="tierA"><strong>3 votos</strong>1–5 anos</div>
+                <div class="tier" id="tierB"><strong>10 votos</strong>5–10 anos</div>
+                <div class="tier" id="tierC"><strong>20 votos</strong>10–25 anos</div>
+                <div class="tier" id="tierD"><strong>50 votos</strong>+25 anos</div>
+              </div>
+            </div>
+            <div class="sim-out">
+              <div class="sim-big" id="voteValue">0 votos</div>
+              <p class="sim-explain" id="voteExplain"></p>
             </div>
           </div>
-
-          <div class="tiers-mini">
-            <div class="tier-chip" id="tierA"><strong>3</strong>1–5 anos</div>
-            <div class="tier-chip" id="tierB"><strong>10</strong>5–10 anos</div>
-            <div class="tier-chip" id="tierC"><strong>20</strong>10–25 anos</div>
-            <div class="tier-chip" id="tierD"><strong>50</strong>+25 anos</div>
-          </div>
         </div>
 
-        <!-- Term limit simulator -->
-        <div class="sim-panel">
-          <h3>Teste ao Limite de Mandatos (Artigo 50.º, n.º 1, b))</h3>
-          <p class="sim-desc">Após 3 mandatos consecutivos (12 anos), o sócio pode recandidatar-se no 4.º mandato?</p>
-
-          <div class="select-group">
-            <label>
-              Cargo exercido nos últimos 3 mandatos:
-              <select id="pastRole">
-                <option value="pres_dir">Presidente da Direção</option>
-                <option value="pres_mag">Presidente da Mesa da AG</option>
-                <option value="pres_cf">Presidente do Conselho Fiscal</option>
-                <option value="vp_dir">Vice-Presidente da Direção</option>
-              </select>
-            </label>
-            <label>
-              Órgão a que se candidata no 4.º mandato:
-              <select id="targetOrgan">
-                <option value="dir">Direção</option>
-                <option value="mag" selected>Mesa da Assembleia Geral</option>
-                <option value="cf">Conselho Fiscal</option>
-                <option value="cr">Comissão de Remunerações</option>
-              </select>
-            </label>
+        <div id="sim-terms" class="sim-panel">
+          <div class="sim-row">
+            <div>
+              <div class="field">
+                <label for="pastRole">Cargo exercido nos últimos 3 mandatos seguidos (12 anos)</label>
+                <select id="pastRole">
+                  <option value="pres_dir">Presidente da Direção</option>
+                  <option value="pres_mag">Presidente da Mesa da Assembleia Geral</option>
+                  <option value="pres_cf">Presidente do Conselho Fiscal</option>
+                  <option value="vp_dir">Vice-Presidente da Direção</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label for="targetOrgan">Órgão a que se candidata no 4.º mandato</label>
+                <select id="targetOrgan">
+                  <option value="dir">Direção</option>
+                  <option value="mag" selected>Mesa da Assembleia Geral</option>
+                  <option value="cf">Conselho Fiscal</option>
+                  <option value="cr">Comissão de Remunerações</option>
+                </select>
+              </div>
+            </div>
+            <div class="sim-out" id="termOut"></div>
           </div>
-
-          <div id="termBox" class="term-result term-allowed"></div>
         </div>
       </div>
 
-      <div class="rules-grid">
-        <div class="rule-tile">
-          <h4>Voto Eletrónico · Veto de 1 Lista (Art. 48.º)</h4>
-          <p>O voto físico em urna é obrigatório. O voto eletrónico exige <strong>unanimidade</strong> de todas as listas concorrentes — basta <strong>uma única lista</strong> opor-se para ficar interdito.</p>
+      <div class="rules-list">
+        <div class="rule-item">
+          <h4>Voto eletrónico exige unanimidade <span>Art. 48.º</span></h4>
+          <p>O voto presencial em urna é obrigatório. Basta <strong>uma única lista concorrente</strong> opor-se para que o voto eletrónico fique interdito.</p>
         </div>
-        <div class="rule-tile">
-          <h4>2.ª Volta Eleitoral · Empate 50–50 (Art. 64.º)</h4>
-          <p>A 1.ª volta exige maioria absoluta estrita (garantindo no máximo 1 vencedor). Se duas listas empatarem exatamente 50%–50% na 2.ª volta, o texto <strong>não prevê critério de desempate</strong>.</p>
+        <div class="rule-item">
+          <h4>Empate 50–50 na 2.ª volta sem desempate <span>Art. 64.º</span></h4>
+          <p>Na 1.ª volta exige-se maioria absoluta estrita (no máximo um vencedor). Num empate exato na 2.ª volta, o texto não prevê regra de desempate.</p>
         </div>
-        <div class="rule-tile">
-          <h4>Remuneração da Direção &amp; SAD (Art. 68.º)</h4>
-          <p>O total de remunerações da Direção não pode exceder <strong>0,5%</strong> da faturação consolidada das sociedades participadas, e <strong>não é acumulável</strong> com remuneração de administrador da SAD.</p>
+        <div class="rule-item">
+          <h4>Teto de 0,5% e não-acumulação com a SAD <span>Art. 68.º</span></h4>
+          <p>A remuneração total da Direção não pode ultrapassar 0,5% da faturação consolidada das participadas, nem acumular com cargos remunerados na SAD.</p>
         </div>
-        <div class="rule-tile">
-          <h4>Controlo da SAD &amp; Revisão (Art. 6.º e 88.º–89.º)</h4>
-          <p>O Clube tem de deter sempre <strong>mais de 50%</strong> do capital e votos da SAD. Revisões estatutárias exigem <strong>8 anos</strong> (ou quórum extraordinário de 50% dos sócios), 60 dias de pré-aviso e maioria de <strong>3/4</strong>.</p>
+        <div class="rule-item">
+          <h4>Controlo da SAD e revisões estatutárias <span>Art. 6.º · 88.º–89.º</span></h4>
+          <p>O Clube detém obrigatoriamente mais de 50% do capital e votos da SAD. Revisões exigem 8 anos (ou quórum de 50% dos sócios), 60 dias de aviso e maioria de 3/4.</p>
         </div>
       </div>
     </section>
 
-    <footer class="footer">
-      <div>
-        <strong>benficalean</strong> · Projeto independente (não oficial, não constitui parecer jurídico) · Inspirado em
-        <a href="https://github.com/microchipgnu/portugalean" target="_blank" rel="noopener noreferrer">portugalean</a>
-      </div>
-      <div>
-        Código e provas Lean 4:
-        <a href="https://github.com/antonio-mendes/benficalean" target="_blank" rel="noopener noreferrer">github.com/antonio-mendes/benficalean</a>
-      </div>
+    <footer class="colophon">
+      <div>Projeto independente — não oficial, não constitui aconselhamento jurídico · Inspirado em <a href="https://github.com/microchipgnu/portugalean" target="_blank" rel="noopener noreferrer">portugalean</a></div>
+      <div><a href="https://github.com/antonio-mendes/benficalean" target="_blank" rel="noopener noreferrer">github.com/antonio-mendes/benficalean</a></div>
     </footer>
   </div>
 
   <script>
     // Filter findings
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const cards = document.querySelectorAll(".finding-card");
-    filterBtns.forEach((btn) => {{
-      btn.addEventListener("click", () => {{
-        filterBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const f = btn.dataset.filter;
-        cards.forEach((c) => {{
-          c.classList.toggle("hidden", f !== "all" && c.dataset.category !== f);
-        }});
+    const fTabs = document.querySelectorAll('[data-filter]');
+    const fItems = document.querySelectorAll('.finding');
+    fTabs.forEach((btn) => {{
+      btn.addEventListener('click', () => {{
+        fTabs.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.filter;
+        fItems.forEach((el) => el.classList.toggle('hidden', cat !== 'all' && el.dataset.category !== cat));
+      }});
+    }});
+
+    // Switch simulator tabs
+    const sTabs = document.querySelectorAll('[data-sim]');
+    const sPanels = document.querySelectorAll('.sim-panel');
+    sTabs.forEach((btn) => {{
+      btn.addEventListener('click', () => {{
+        sTabs.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        sPanels.forEach((p) => p.classList.toggle('active', p.id === 'sim-' + btn.dataset.sim));
       }});
     }});
 
     // Voting calculator (Artigo 25.º)
-    const slider = document.getElementById("yearsSlider");
-    const yearsLabel = document.getElementById("yearsLabel");
-    const voteValue = document.getElementById("voteValue");
-    const voteExplain = document.getElementById("voteExplain");
+    const slider = document.getElementById('yearsSlider');
+    const yearsLabel = document.getElementById('yearsLabel');
+    const voteValue = document.getElementById('voteValue');
+    const voteExplain = document.getElementById('voteExplain');
     const tiers = {{
-      A: document.getElementById("tierA"),
-      B: document.getElementById("tierB"),
-      C: document.getElementById("tierC"),
-      D: document.getElementById("tierD"),
+      A: document.getElementById('tierA'),
+      B: document.getElementById('tierB'),
+      C: document.getElementById('tierC'),
+      D: document.getElementById('tierD'),
     }};
 
     function updateVotes(y) {{
-      yearsLabel.textContent = y.toFixed(1).replace(".", ",") + " anos";
-      Object.values(tiers).forEach((el) => el.classList.remove("active"));
+      yearsLabel.textContent = y.toFixed(1).replace('.', ',') + ' anos';
+      Object.values(tiers).forEach((el) => el.classList.remove('active'));
       let votes = 0;
-      let msg = "";
+      let msg = '';
       if (y <= 1) {{
         votes = 0;
         msg = y === 1
-          ? "Caso-limite provado: com exatamente 1 ano (365 dias) o sócio tem <strong>0 votos</strong> porque o Artigo 25.º exige «mais de um ano» (estrito)."
-          : "Com menos de 1 ano de filiação, o sócio ainda não tem capacidade eleitoral ativa (<strong>0 votos</strong>).";
+          ? 'Caso-limite verificado: com exatamente 1 ano (365 dias) o sócio tem <strong>0 votos</strong> porque o Artigo 25.º exige «mais de um ano» (estrito).'
+          : 'Com menos de 1 ano de filiação, o sócio ainda não tem direito de voto (<strong>0 votos</strong>).';
       }} else if (y <= 5) {{
         votes = 3;
-        tiers.A.classList.add("active");
-        msg = "Escalão a) (mais de 1 até 5 anos). São necessários <strong>3 334 sócios</strong> deste escalão para perfazer 10 000 votos.";
+        tiers.A.classList.add('active');
+        msg = 'Escalão a) — mais de 1 até 5 anos. São precisos <strong>3\u202f334 sócios</strong> deste escalão para reunir 10\u202f000 votos.';
       }} else if (y <= 10) {{
         votes = 10;
-        tiers.B.classList.add("active");
-        msg = "Escalão b) (mais de 5 até 10 anos). São necessários <strong>1 000 sócios</strong> deste escalão para perfazer 10 000 votos.";
+        tiers.B.classList.add('active');
+        msg = 'Escalão b) — mais de 5 até 10 anos. São precisos <strong>1\u202f000 sócios</strong> deste escalão para reunir 10\u202f000 votos.';
       }} else if (y <= 25) {{
         votes = 20;
-        tiers.C.classList.add("active");
-        msg = "Escalão c) (mais de 10 até 25 anos). São necessários <strong>500 sócios</strong> deste escalão para perfazer 10 000 votos.";
+        tiers.C.classList.add('active');
+        msg = 'Escalão c) — mais de 10 até 25 anos. São precisos <strong>500 sócios</strong> deste escalão para reunir 10\u202f000 votos.';
       }} else {{
         votes = 50;
-        tiers.D.classList.add("active");
-        msg = "Escalão d) (mais de 25 anos). Bastam <strong>200 sócios</strong> deste escalão para perfazer o limiar de 10 000 votos.";
+        tiers.D.classList.add('active');
+        msg = 'Escalão d) — mais de 25 anos. Bastam <strong>200 sócios</strong> deste escalão para atingir o limiar de 10\u202f000 votos.';
       }}
-      voteValue.textContent = votes + (votes === 1 ? " voto" : " votos");
+      voteValue.textContent = votes + (votes === 1 ? ' voto' : ' votos');
       voteExplain.innerHTML = msg;
     }}
 
-    slider.addEventListener("input", () => updateVotes(parseFloat(slider.value)));
-    document.querySelectorAll(".preset-btn").forEach((b) => {{
-      b.addEventListener("click", () => {{
+    slider.addEventListener('input', () => updateVotes(parseFloat(slider.value)));
+    document.querySelectorAll('.preset').forEach((b) => {{
+      b.addEventListener('click', () => {{
         const y = parseFloat(b.dataset.years);
         slider.value = y;
         updateVotes(y);
@@ -1196,31 +1212,33 @@ def build_html(manifest: list[dict], parsed: dict) -> str:
     }});
     updateVotes(parseFloat(slider.value));
 
-    // Term limit simulator (Artigo 50.º, n.º 1, b))
-    const pastRole = document.getElementById("pastRole");
-    const targetOrgan = document.getElementById("targetOrgan");
-    const termBox = document.getElementById("termBox");
+    // Term limit tester (Artigo 50.º, n.º 1, b))
+    const pastRole = document.getElementById('pastRole');
+    const targetOrgan = document.getElementById('targetOrgan');
+    const termOut = document.getElementById('termOut');
 
-    function updateTermLimit() {{
-      const past = pastRole.value;
+    function updateTerms() {{
+      const map = {{ pres_dir: 'dir', pres_mag: 'mag', pres_cf: 'cf', vp_dir: null }};
+      const barred = map[pastRole.value];
       const target = targetOrgan.value;
-      const mapOrgan = {{ pres_dir: "dir", pres_mag: "mag", pres_cf: "cf", vp_dir: null }};
-      const barredOrgan = mapOrgan[past];
-      if (barredOrgan === null) {{
-        termBox.className = "term-result term-allowed";
-        termBox.innerHTML = "<strong>PERMITIDO (lacuna provada):</strong> O Artigo 50.º, n.º 1, b) só limita mandatos de <em>Presidentes</em>. Um Vice-Presidente pode recandidatar-se sem limite.";
-      }} else if (barredOrgan === target) {{
-        termBox.className = "term-result term-blocked";
-        termBox.innerHTML = "<strong>IMPEDIDO:</strong> Após 3 mandatos consecutivos como Presidente deste órgão, o Artigo 50.º, n.º 1, b) impede qualquer candidatura ao mesmo órgão no 4.º mandato.";
+      if (barred === null) {{
+        termOut.innerHTML =
+          '<div class="verdict-title verdict-allowed">Permitido</div>' +
+          '<p class="sim-explain">O Artigo 50.º, n.º 1, b) aplica-se apenas a <em>Presidentes</em>. Um Vice-Presidente pode recandidatar-se sem limite de mandatos.</p>';
+      }} else if (barred === target) {{
+        termOut.innerHTML =
+          '<div class="verdict-title verdict-blocked">Impedido</div>' +
+          '<p class="sim-explain">Após 3 mandatos consecutivos como Presidente deste órgão, não pode candidatar-se ao mesmo órgão no 4.º mandato.</p>';
       }} else {{
-        termBox.className = "term-result term-allowed";
-        termBox.innerHTML = "<strong>PERMITIDO (rotação entre órgãos):</strong> Porque o texto restringe o impedimento «apenas ao órgão em que exerceram o mandato», o Presidente pode rodar imediatamente para outro órgão social.";
+        termOut.innerHTML =
+          '<div class="verdict-title verdict-allowed">Permitido (rotação)</div>' +
+          '<p class="sim-explain">Como o texto limita o impedimento «apenas ao órgão em que exerceram o mandato», pode candidatar-se de imediato a outro órgão social.</p>';
       }}
     }}
 
-    pastRole.addEventListener("change", updateTermLimit);
-    targetOrgan.addEventListener("change", updateTermLimit);
-    updateTermLimit();
+    pastRole.addEventListener('change', updateTerms);
+    targetOrgan.addEventListener('change', updateTerms);
+    updateTerms();
   </script>
 </body>
 </html>
