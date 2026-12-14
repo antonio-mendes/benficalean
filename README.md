@@ -2,6 +2,8 @@
 
 Verificação formal e análise estática de remissões nos estatutos e regulamentos do **Sport Lisboa e Benfica** (Clube e Futebol, SAD) em **Lean 4**.
 
+**[Visualizador Interativo (GitHub Pages)](https://antonio-mendes.github.io/benficalean/)** · **[Relatório Completo](reports/audit_report.md)**
+
 Inspirado no projeto [portugalean](https://github.com/microchipgnu/portugalean), o `benficalean` combina duas camadas de verificação formal — ambas validadas diretamente pelo *kernel* do Lean 4 com **zero `sorry`**, **zero `native_decide`** e **zero axiomas personalizados**:
 
 1. **Auditoria Estrutural de Remissões (`BenficaLean.Audit`)**: Analisa 9 documentos oficiais públicos do Clube e da SAD (`1 307` disposições em `256` artigos), extrai todas as remissões internas e entre documentos, indexa todas as normas numa árvore binária de pesquisa equilibrada e prova cada remissão válida, referência quebrada, autorreferência e anomalia de numeração no *kernel* do Lean 4.

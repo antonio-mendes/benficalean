@@ -31,10 +31,26 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: var(--foreground, #F3F0EE);
+        --ink-2: var(--muted-foreground, #A8A09C);
+        --line: var(--border, #2C2726);
+        --surface: var(--card, #1A1716);
+        --surface-alt: var(--secondary, #231F1E);
+        --ok: var(--success, #3FB950);
+      }
+      body { background: var(--background, #0E0C0C); }
+    }
+
+    @media (prefers-color-scheme: light) {
+      body { background: var(--background, #FAF9F7); }
+    }
+
     .wrap {
       max-width: 920px;
       margin: 0 auto;
-      padding: 4px 0 28px;
+      padding: 20px 20px 44px;
     }
 
     /* ===== MASTHEAD ===== */
